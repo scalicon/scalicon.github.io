@@ -1,0 +1,18 @@
+{% set summary = config.extra.repository_summary %}
+<a href="{{ config.repo_url }}" title="Open repository on GitHub" class="md-source">
+  <div class="md-source__icon md-icon">{% include ".icons/fontawesome/brands/github.svg" %}</div>
+  <div class="md-source__repository">
+    {{ config.repo_name }}
+    <ul class="md-source__facts">
+      {% if summary.version %}
+      <li class="md-source__fact md-source__fact--version" title="{{ summary.version_label }}">{{ summary.version }}</li>
+      {% endif %}
+      {% if summary.stars is defined %}
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="{{ summary.stars }} stars">{{ summary.stars }}</li>
+      {% endif %}
+      {% if summary.forks is defined %}
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="{{ summary.forks }} forks">{{ summary.forks }}</li>
+      {% endif %}
+    </ul>
+  </div>
+</a>

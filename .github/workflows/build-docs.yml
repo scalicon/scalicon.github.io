@@ -1,0 +1,135 @@
+name: Build and publish documentation
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: GitHub owner/repository
+        required: true
+        type: string
+      tag:
+        description: Git tag in the source repository
+        required: true
+        type: string
+      title:
+        description: Documentation site title
+        required: true
+        type: string
+      organization:
+        description: Organization profile in docs-build/organizations
+        required: true
+        type: string
+        default: scalicon
+
+      publish_path:
+        description: Pages path without leading or trailing slash (e.g. openai-erlang/sdk)
+        type: string
+        required: true
+      promote_latest:
+        description: Make this tag the latest documentation
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: documentation-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - name: Check out the documentation publisher
+        uses: actions/checkout@v7
+      - name: Check out the source repository at the selected tag
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.repository }}
+          ref: refs/tags/${{ inputs.tag }}
+          token: ${{ secrets.DOCS_SOURCE_TOKEN || github.token }}
+          path: _checkout/source
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r docs-build/requirements.txt
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+      - name: Build versioned documentation
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_SOURCE_TOKEN || github.token }}
+          DOCS_REPOSITORY: ${{ inputs.repository }}
+          DOCS_TAG: ${{ inputs.tag }}
+          DOCS_PUBLISH_PATH: ${{ inputs.publish_path }}
+          DOCS_TITLE: ${{ inputs.title }}
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          DOCS_ORGANIZATION: ${{ inputs.organization }}
+        run: |
+          if [[ ! "$DOCS_REPOSITORY" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*/[a-zA-Z0-9][a-zA-Z0-9._-]*$ ||
+                ! "$DOCS_TAG" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ||
+                ! "$DOCS_PUBLISH_PATH" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*(/[a-zA-Z0-9][a-zA-Z0-9._-]*)*$ ]]; then
+            echo "Repository, tag, and publish path must be URL-safe."
+            exit 1
+          fi
+          mkdir -p _checkout/build
+          cd _checkout/build
+          printf '%s\n' '[project.extra.version]' 'provider = "mike"' 'default = "latest"' > versions.toml
+          python ../../docs-build/build-docs.py --source ../source \
+            --organization "$DOCS_ORGANIZATION" --repository "$DOCS_REPOSITORY" \
+            --title "$DOCS_TITLE" --version "$DOCS_TAG" \
+            --site-url "${PAGES_BASE_URL%/}/$DOCS_PUBLISH_PATH/$DOCS_TAG/" \
+            --versions versions.toml
+      - uses: actions/upload-artifact@v7
+        with:
+          name: documentation
+          path: _checkout/build/site
+          if-no-files-found: error
+      - name: Preserve published versions and add this build
+        env:
+          DOCS_REPOSITORY: ${{ inputs.repository }}
+          DOCS_TAG: ${{ inputs.tag }}
+          DOCS_PUBLISH_PATH: ${{ inputs.publish_path }}
+          PROMOTE_LATEST: ${{ inputs.promote_latest }}
+        run: |
+          snapshot=_checkout/pages
+          if git ls-remote --exit-code origin refs/heads/gh-pages > /dev/null; then
+            git fetch --no-tags origin refs/heads/gh-pages
+            git worktree add --detach "$snapshot" FETCH_HEAD
+          else
+            status=$?
+            if [[ "$status" != 2 ]]; then exit "$status"; fi
+            git worktree add --detach "$snapshot" HEAD
+            git -C "$snapshot" switch --orphan "pages-snapshot-$GITHUB_RUN_ID"
+          fi
+          python docs-build/publish-version.py --site _checkout/build/site \
+            --pages "$snapshot" --repository "$DOCS_REPOSITORY" \
+            --publish-path "$DOCS_PUBLISH_PATH" \
+            --tag "$DOCS_TAG" --promote "$PROMOTE_LATEST"
+          git -C "$snapshot" add --all
+          if ! git -C "$snapshot" diff --cached --quiet; then
+            git -C "$snapshot" -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+              commit -m "Publish $DOCS_REPOSITORY documentation for $DOCS_TAG"
+            git -C "$snapshot" push origin HEAD:refs/heads/gh-pages
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _checkout/pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

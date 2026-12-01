@@ -1,0 +1,18 @@
+copyright = '© 2026 <a href="https://scalicon.com/">Scalicon Inc.</a>'
+extra_css = ["assets/brand.css"]
+
+[project.theme]
+logo = "assets/scalicon-logo.svg"
+
+[project.theme.palette]
+scheme = "default"
+
+[project.markdown_extensions]
+pymdownx.superfences = {}
+
+[project.theme.font]
+text = false
+code = false
+
+[project.extra]
+generator = false

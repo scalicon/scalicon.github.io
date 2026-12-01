@@ -1,0 +1,7 @@
+[project.theme]
+custom_dir = "overrides"
+variant = "modern"
+features = ["content.code.copy", "navigation.top", "navigation.footer", "search.highlight"]
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
