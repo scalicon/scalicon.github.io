@@ -1,0 +1,2809 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/CONTRACTS/">
+      
+      
+      
+      
+        <link rel="prev" href="../API/">
+      
+      
+        <link rel="next" href="../CONTRIBUTING/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.4">
+    
+    
+      
+        <title>Public contracts - OpenAI Erlang SDK</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=False:300,300i,400,400i,500,500i,700,700i%7CFalse:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"False";--md-code-font:"False"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/brand.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OpenAI Erlang SDK" class="md-header__button md-logo" aria-label="OpenAI Erlang SDK" data-md-component="logo">
+      
+  <img src="../../assets/scalicon-logo.svg" alt="OpenAI Erlang SDK">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenAI Erlang SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Public contracts
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        
+<a href="https://github.com/scalicon/openai-erlang" title="Open repository on GitHub" class="md-source">
+  <div class="md-source__icon md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg></div>
+  <div class="md-source__repository">
+    GitHub
+    <ul class="md-source__facts">
+      
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="0 stars">0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="0 forks">0</li>
+      
+    </ul>
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenAI Erlang SDK" class="md-nav__button md-logo" aria-label="OpenAI Erlang SDK" data-md-component="logo">
+      
+  <img src="../../assets/scalicon-logo.svg" alt="OpenAI Erlang SDK">
+
+    </a>
+    OpenAI Erlang SDK
+  </label>
+  
+    <div class="md-nav__source">
+      
+<a href="https://github.com/scalicon/openai-erlang" title="Open repository on GitHub" class="md-source">
+  <div class="md-source__icon md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg></div>
+  <div class="md-source__repository">
+    GitHub
+    <ul class="md-source__facts">
+      
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="0 stars">0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="0 forks">0</li>
+      
+    </ul>
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OpenAI Erlang SDK
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LICENSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Apache License
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Docs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public contracts
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public contracts
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-scope-and-openapi-differences" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reference scope and OpenAPI differences
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifetime-ownership-and-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lifetime, ownership and cleanup
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lifetime, ownership and cleanup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#http-context-capacity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        HTTP context capacity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#close-confirmation-and-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Close confirmation and failures
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#body-cache-close-and-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Body cache, close and release
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-and-precedence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuration and precedence
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration and precedence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment-and-copy-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Environment and copy rules
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#residency-and-destination-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Residency and destination selection
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requests-urls-and-transport-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Requests, URLs and transport security
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Requests, URLs and transport security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encoding-headers-and-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Encoding, headers and query
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-and-redirect-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        URL and redirect boundaries
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-and-proxy-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TLS and proxy isolation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#values-presence-and-serialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Values, presence and serialization
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bytes-decoding-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bytes, decoding and limits
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timeouts-and-retries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Timeouts and retries
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Timeouts and retries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#retry-decisions-and-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Retry decisions and replay
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Event streams
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Event streams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#responses-completion-and-heartbeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Responses completion and heartbeat
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chat-and-media-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chat and media streams
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pagination" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pagination
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multipart-sources-and-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multipart sources and replay
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Authentication
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Authentication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#api-keys-admin-credentials-and-callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        API keys, admin credentials and callbacks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provider-selection-and-native-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Provider selection and native credentials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subject-exchange-and-shared-refresh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Subject exchange and shared refresh
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#x509-workload-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        X.509 workload identity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured-parsing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Structured parsing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resource-specific-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Resource-specific behavior
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webhook-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Webhook verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raw-realtime-websockets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Raw Realtime WebSockets
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Raw Realtime WebSockets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#routing-and-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Routing and authentication
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#budgets-and-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Budgets and outcomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remaining-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remaining limitations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HELPERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public helpers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PYTHON-ERLANG-API-MAPPING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python and Erlang API mapping
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release notes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TRANSPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transport dependencies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Client examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-scope-and-openapi-differences" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reference scope and OpenAPI differences
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifetime-ownership-and-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lifetime, ownership and cleanup
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lifetime, ownership and cleanup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#http-context-capacity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        HTTP context capacity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#close-confirmation-and-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Close confirmation and failures
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#body-cache-close-and-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Body cache, close and release
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-and-precedence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuration and precedence
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration and precedence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment-and-copy-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Environment and copy rules
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#residency-and-destination-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Residency and destination selection
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requests-urls-and-transport-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Requests, URLs and transport security
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Requests, URLs and transport security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encoding-headers-and-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Encoding, headers and query
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-and-redirect-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        URL and redirect boundaries
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-and-proxy-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TLS and proxy isolation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#values-presence-and-serialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Values, presence and serialization
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bytes-decoding-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bytes, decoding and limits
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timeouts-and-retries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Timeouts and retries
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Timeouts and retries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#retry-decisions-and-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Retry decisions and replay
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Event streams
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Event streams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#responses-completion-and-heartbeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Responses completion and heartbeat
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chat-and-media-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chat and media streams
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pagination" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pagination
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multipart-sources-and-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multipart sources and replay
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Authentication
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Authentication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#api-keys-admin-credentials-and-callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        API keys, admin credentials and callbacks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provider-selection-and-native-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Provider selection and native credentials
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subject-exchange-and-shared-refresh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Subject exchange and shared refresh
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#x509-workload-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        X.509 workload identity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured-parsing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Structured parsing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resource-specific-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Resource-specific behavior
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webhook-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Webhook verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raw-realtime-websockets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Raw Realtime WebSockets
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Raw Realtime WebSockets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#routing-and-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Routing and authentication
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#budgets-and-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Budgets and outcomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remaining-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Remaining limitations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="public-contracts">Public contracts</h1>
+<p>This reference describes guarantees, limitations and intentional differences of
+the current Erlang SDK. Use <a href="../API/">API.md</a> for parameters, modes and defaults,
+<a href="../HELPERS/">HELPERS.md</a> for composed workflows, and the
+<a href="../PYTHON-ERLANG-API-MAPPING/">API mapping</a> for public methods and source links.
+<a href="../TRANSPORT/">TRANSPORT.md</a> covers architecture and developer build commands.
+The behavioral reference is OpenAI Python SDK <strong>3.52.0</strong>, pinned to
+<a href="https://github.com/openai/openai-python/tree/311924f055110122991cc23b988a1836793551a1"><code>311924f055110122991cc23b988a1836793551a1</code></a>.
+Implementation, local/reference checks and positive live coverage are distinct.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#reference-scope-and-openapi-differences">Reference scope and OpenAPI differences</a></li>
+<li><a href="#lifetime-ownership-and-cleanup">Lifetime, ownership and cleanup</a></li>
+<li><a href="#configuration-and-precedence">Configuration and precedence</a></li>
+<li><a href="#requests-urls-and-transport-security">Requests, URLs and transport security</a></li>
+<li><a href="#values-presence-and-serialization">Values, presence and serialization</a></li>
+<li><a href="#bytes-decoding-and-limits">Bytes, decoding and limits</a></li>
+<li><a href="#timeouts-and-retries">Timeouts and retries</a></li>
+<li><a href="#event-streams">Event streams</a></li>
+<li><a href="#pagination">Pagination</a></li>
+<li><a href="#multipart-sources-and-replay">Multipart sources and replay</a></li>
+<li><a href="#authentication">Authentication</a></li>
+<li><a href="#structured-parsing">Structured parsing</a></li>
+<li><a href="#resource-specific-behavior">Resource-specific behavior</a></li>
+<li><a href="#webhook-verification">Webhook verification</a></li>
+<li><a href="#raw-realtime-websockets">Raw Realtime WebSockets</a></li>
+<li><a href="#remaining-limitations">Remaining limitations</a></li>
+</ul>
+<h2 id="reference-scope-and-openapi-differences">Reference scope and OpenAPI differences</h2>
+<p>The pinned SDK contract is retained where it differs from the reviewed OpenAPI
+snapshot (SHA-256 <code>dafa58d27d20c67c4c479a463599929a386cbf11bb2a04ec91f073a10abab944</code>).
+The static comparison covered 224 explicitly enumerated operations, not every
+public API, nested schema or response contract. It is not a full OpenAPI audit
+or a claim of complete conformance. The <a href="../RELEASE_NOTES/">deprecated API exclusion</a>
+is a separate release-scope decision.</p>
+<table>
+<thead>
+<tr>
+<th>Erlang method / field</th>
+<th>Reviewed OpenAPI snapshot</th>
+<th>Pinned Python 3.52.0</th>
+<th>Current Erlang contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai_conversations:create/2,3</code> — <code>safety_identifier</code></td>
+<td>Field is present in <code>CreateConversationBody</code></td>
+<td>No named parameter</td>
+<td>No named parameter; pass the wire field through <code>extra_body</code> in Options</td>
+</tr>
+<tr>
+<td><code>openai_admin_organization_spend_limit:update/2,3</code> — <code>notification_channel</code></td>
+<td>Field is present in the update body</td>
+<td>No named parameter</td>
+<td>No named parameter; pass the wire field through <code>extra_body</code> in Options</td>
+</tr>
+<tr>
+<td><code>openai_admin_organization_projects_spend_limit:update/3,4</code> — <code>notification_channel</code></td>
+<td>Field is present in the update body</td>
+<td>No named parameter</td>
+<td>No named parameter; pass the wire field through <code>extra_body</code> in Options</td>
+</tr>
+<tr>
+<td><code>openai_skills:create/2,3</code> — <code>files</code></td>
+<td>Required by <code>CreateSkillBody</code></td>
+<td>May be omitted before sending the request</td>
+<td>May be omitted before sending the request; no local required-field rejection</td>
+</tr>
+<tr>
+<td><code>openai_skills_versions:create/3,4</code> — <code>files</code></td>
+<td>Required by <code>CreateSkillVersionBody</code></td>
+<td>May be omitted before sending the request</td>
+<td>May be omitted before sending the request; no local required-field rejection</td>
+</tr>
+</tbody>
+</table>
+<p>For the first three methods, unknown keys directly in Params are rejected with
+<code>invalid_argument</code>, including binary spellings such as <code>&lt;&lt;"safety_identifier"&gt;&gt;</code>
+and <code>&lt;&lt;"notification_channel"&gt;&gt;</code>. Use the existing <code>extra_body</code> key in Options,
+for example <code>#{extra_body =&gt; #{&lt;&lt;"safety_identifier"&gt;&gt; =&gt; &lt;&lt;"user_example"&gt;&gt;}}</code>;
+this is a wire extension, not a named typed parameter or a guarantee of server
+acceptance. Other required parameters still apply. Allowing omission of <code>files</code>
+likewise does not establish that the server accepts an empty Skill upload.</p>
+<h2 id="lifetime-ownership-and-cleanup">Lifetime, ownership and cleanup</h2>
+<p>Handles and values are opaque. Their representation is not a public API.
+An Error is an extensible map; its <code>kind</code> is an SDK atom and <code>message</code> a safe
+UTF-8 binary. External names never create atoms.</p>
+<table>
+<thead>
+<tr>
+<th>Value or handle</th>
+<th>Lifetime and ownership</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client</td>
+<td>Survives its creating process. <code>openai:close/1</code> closes its HTTP context; application shutdown initiates cleanup of all contexts. <code>openai:copy/2</code> and <code>openai:with_options/2</code> share that context. Use <code>openai:new/1</code> for independent lifetimes.</td>
+</tr>
+<tr>
+<td>Active HTTP request</td>
+<td>Belongs to its calling process; caller death, cancellation, Client close or application shutdown initiates cleanup. Sharing a Client does not transfer request ownership to its creator.</td>
+</tr>
+<tr>
+<td>Response / loaded Page</td>
+<td>Immutable, shareable values without a process. Data, metadata and serialization survive Client close and Body release. Fetching another Page requires the originating live HTTP context.</td>
+</tr>
+<tr>
+<td>Body / Reader</td>
+<td>The creating consumer owns read/parse/iterator pulls. Metadata, cached-only content and close/release need not be called by that owner. Owner death/application shutdown releases associated resources. Client close ends network I/O, not a complete cache.</td>
+</tr>
+<tr>
+<td>Stream</td>
+<td>The opening consumer owns reads. Any holder may close it. Owner death, Client close and application shutdown initiate cleanup, including retained completed cursors.</td>
+</tr>
+<tr>
+<td>Realtime Connection</td>
+<td>The opening process owns reads; other holders may send/close. Survives HTTP Client close, but owner death/application shutdown initiates its own cleanup. Closing it does not close the Client or neighboring sessions.</td>
+</tr>
+<tr>
+<td>Explicit Auth</td>
+<td>Independent owned context, shared only by opt-in. Survives its creator. Borrowing Client close does not close Auth, and Auth close does not close Clients. Application shutdown cleans Auth jobs/I/O.</td>
+</tr>
+</tbody>
+</table>
+<p>Start the <code>openai</code> application before Client work. Concurrent callers use separate
+Erlang processes. A request blocks its caller,
+not the VM; no separate async client is needed. Join workers before closing their
+shared Client if their results are required. Client creation makes no network
+request and has no hard overall startup deadline; suspended supervision can delay
+it. A shutdown race may return a closed handle or a normalized unavailable error.
+Contexts are not automatically restarted; old handles do not revive after restart.
+Forgotten live Clients require explicit close or application shutdown.
+<code>openai:is_closed/1</code> reports false while running and true while closing/dead,
+including stale handles after restart. It is neither atomic request admission
+nor historical cleanup confirmation; invalid/unconfirmed queries fail safely.</p>
+<h3 id="http-context-capacity">HTTP context capacity</h3>
+<p>The current implementation fixes <code>MAX_LEASES</code> at 8: each HTTP context admits up
+to eight ordinary HTTP requests and tracks up to eight connection entries.
+Exhaustion returns <code>capacity_exceeded</code> immediately; there is no waiting pool or
+public capacity setting. This is not a limit on conversations or on the number
+of Clients in an application. <code>openai:copy/2</code> and <code>openai:with_options/2</code> share
+these budgets with the original Client; each <code>openai:new/1</code> creates a separate
+context.</p>
+<p>Request admission occurs before credential resolution or connection checkout,
+so pending authentication also occupies request capacity. A buffered request
+remains admitted until its driver has terminated and no longer owns connection
+or authentication resources. An open Body/Stream
+keeps admission while its driver owns a connection or authentication resources;
+returning the handle to the caller does not free it. After I/O finishes and
+check-in or destructive release is confirmed, a reported streaming driver no
+longer consumes request admission even if its cursor remains. A retained complete
+Body cache or materialized Response/Page is not itself an active request slot.
+<code>openai_body:close/1</code> and <code>openai_stream:close/1</code> terminate their network I/O;
+<code>openai_body:release/1</code> also frees its cache and cursor resources. Cleanup must be
+confirmed; merely requesting cancellation or observing an HTTP result does not
+prove admission has been released.</p>
+<p>Connection capacity is separate: connecting, busy, idle and stopping entries all
+count. Successful check-in makes a connection idle and reusable by a request with
+matching destination/transport settings; it does not remove that connection
+entry. An idle connection for different settings is not automatically evicted
+to make room. Destructive release removes the entry only after its worker and
+Gun process termination are confirmed. Internal authentication I/O has separate
+request-admission accounting to avoid deadlock behind ordinary requests; it does
+not increase the public request budget or remove the connection-entry limit.</p>
+<h3 id="close-confirmation-and-failures">Close confirmation and failures</h3>
+<p>For a live Client, successful <code>openai:close/1</code> confirms its owned HTTP resources
+and coordinator have terminated. An already-dead context returns idempotent <code>ok</code>
+without proving historical cleanup. Independent Realtime Connections are excluded.
+Concurrent close is safe. Acceptance timeout reports <code>phase =&gt; acceptance</code> and
+<code>close_state =&gt; unconfirmed</code>; accepted-but-unfinished close reports
+<code>phase =&gt; termination</code> and <code>close_state =&gt; closing</code>. Cleanup continues, new work
+is rejected, and repeated close can wait for completion. A timeout never reopens
+the context or proves cleanup. Active-close failures are normalized.</p>
+<p>Application shutdown initiates cancellation and resource release with finite
+supervision budgets; its return or forced termination alone is not a per-resource
+graceful-cleanup acknowledgement. Monitored termination and the resource's cleanup
+acknowledgement are distinct from sending a cancellation or receiving an EXIT.
+Close uses cancellation, not implicit graceful draining. HTTP cleanup has its
+separate finite budget; <code>cleanup_timeout</code> means unconfirmed cleanup.</p>
+<p>Owner-only operations return safe <code>not_owner</code>/<code>concurrent_read</code> errors rather
+than raw process/Gun exits. No ownership transfer is promised. Once Stream close
+is accepted, new read, metadata and protocol-state operations return <code>closed</code>,
+including while a validator runs or cleanup is pending. Close waiters cannot be
+mistaken for readers or replaced by new operations. Joined close callers do not
+restart cleanup's budget; successful close still requires confirmed driver DOWN,
+including races with natural EOF/check-in. Closing one Stream cancels only its
+request, not neighboring requests.</p>
+<h3 id="body-cache-close-and-release">Body cache, close and release</h3>
+<p><code>openai_body:close/1</code> confirms network-driver cleanup while retaining complete
+cache and already-received parser/Reader buffers. It permits no new network read.
+<code>openai_body:release/1</code> additionally closes associated cursors, frees cache and
+confirms cache-owner DOWN. There is no implicit TTL, eviction or global registry.
+Release explicitly, normally in <code>try/after</code>.</p>
+<p>A full read caches decoded bytes separately from entity bytes. Cached
+read/text/json/parse and decoded byte/text/line iteration remain available after
+Body/Client close until release. Partial iteration creates no complete cache;
+full read/ordinary parse afterward returns <code>stream_consumed</code>, without replay,
+rewind or another HTTP request. Closing unread I/O yields <code>closed</code>. Reader
+continuations carry a generation: use the returned Reader, not an older copy.
+Raw iteration is consumed after full read even though the decoded cache can replay.
+Original entity bytes remain stored independently.</p>
+<p>Semantic SSE parse retains one cursor. After Body close, packed buffered events
+can drain; a split event needing another network read cannot. An unread closed
+Body fails closed. <code>openai_stream:close/1</code> finally closes that cursor regardless
+of buffered events. Repeated Body parse returns the same cursor, including its
+closed state; release never destroys already materialized Response/Page values.
+Page Body parsing retains its post-parser and rejects unsupported alternate casts.</p>
+<p>Parsed-raw helpers alone return a buffered Body: bytes and network cleanup are
+complete before return, validation is lazy. A successful parse is cached; errors
+are not. Reentrant parsing fails with <code>concurrent_read</code>, foreign parsing with
+<code>not_owner</code>. Close invalidates an in-flight cache commit; release ends cache
+ownership. Complete cache/success survives Body/Client close, not release.
+Callbacks run in the consumer; there is no new timer or forced termination of
+arbitrary caller code. Ordinary raw Response values need no release and are
+repeatably parsed without I/O. These are different contracts.</p>
+<p><code>openai_body:with/2</code>, <code>openai_body:fold/3</code> and file helpers finally release on
+success, early halt and
+consumer exceptions. <strong>Currently they use <code>ok = release(Body)</code> in <code>after</code>: a
+cleanup error can raise <code>badmatch</code> and replace the result or original exception.</strong>
+See <a href="../HELPERS/#iteration-and-lifetime-helpers">helper cleanup behavior</a>.
+<code>openai_body:text/1</code> racing release returns decoded text or a safe closed error,
+never a badmap exception. File helpers do not create missing parent directories;
+write/truncate is local,
+and a partial destination remains after an error.</p>
+<p>Local cleanup never deletes remote objects. Record newly created IDs before later
+work and arrange remote cleanup separately, including on unknown outcomes.
+Delete acknowledgement, GET404 and physical data erasure are different claims.</p>
+<h2 id="configuration-and-precedence">Configuration and precedence</h2>
+<p>Supported keys, types and defaults are in <a href="../API/#options">API Options</a>.
+Unknown options, binary spellings of Client control keys and unsupported
+<code>null</code>/<code>omit</code> positions fail explicitly. There is no caller-injected HTTP client,
+replacement transport, mutable configuration property or configurable waiting pool.</p>
+<p>Request overrides win over immutable derived settings, then original Client
+settings. Missing/<code>undefined</code> inherits where supported. Replacement settings replace
+the whole value: a complete timeout map is not a per-phase merge. Header/query
+replacement clears custom defaults, not generated SDK defaults. Original and
+sibling handles remain unchanged.</p>
+<h3 id="environment-and-copy-rules">Environment and copy rules</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Construction</th>
+<th>Copy / derivation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API key / base URL</td>
+<td>Absent/null/undefined uses environment, then the documented fallback; explicit invalid input never falls back</td>
+<td>Effective value is inherited without re-reading its environment; null/empty follows the option's inheritance rule</td>
+</tr>
+<tr>
+<td>Organization / project</td>
+<td>Absent/null/undefined reads its environment; binary, including empty, wins; <code>omit</code> suppresses the generated header</td>
+<td>Absent/undefined/null/omit/empty inherits; only nonempty binary replaces. Inherited null re-reads environment; inherited empty/omit stays. Neither copy null nor omit is a general clearing operation</td>
+</tr>
+<tr>
+<td>Admin key / webhook secret</td>
+<td>Absent/null/undefined reads its own environment; explicit binary, including empty, wins</td>
+<td>Absent/undefined/null/empty inherits; inherited null re-reads environment, inherited empty stays. No callable or omit value</td>
+</tr>
+<tr>
+<td>Custom headers</td>
+<td>Read <code>OPENAI_CUSTOM_HEADERS</code>, then overlay explicit/inherited pairs</td>
+<td>Environment is re-read on each derivation; old matching values remain, new environment names can appear. Empty replacement permits current environment values to apply</td>
+</tr>
+<tr>
+<td>Default query</td>
+<td>No environment source; shallow logical map</td>
+<td>Merge or whole replacement; empty map clears inherited defaults</td>
+</tr>
+<tr>
+<td>TLS</td>
+<td>Snapshot explicit settings or eligible certificate environment</td>
+<td>Empty copy inherits snapshot; only explicit TLS replacement re-reads eligible environment</td>
+</tr>
+</tbody>
+</table>
+<p>An empty <code>openai:with_options/2</code> can therefore observe changed header or
+organization/project/admin/secret environment and can fail if it is invalid.
+Organization and project resolve independently. Invalid credential/account text
+is rejected eagerly without echoing values. Handle/config printing and VM
+introspection can expose secrets despite controlled diagnostics redaction.</p>
+<p>Header defaults merge by exact, case-sensitive names and preserve dictionary
+positions. Generated account headers are inserted between custom-header passes;
+canonical custom <code>OpenAI-Organization</code>/<code>OpenAI-Project</code> can override them, while a
+differently cased earlier entry can lose to the later generated entry. Only the
+final wire merge is case-insensitive. Request headers override or omit last;
+omitted headers are not regenerated. Header environment splits at LF and the
+first colon, trims surrounding whitespace, ignores colonless lines, and replaces
+repeated exact names in place. Malformed/forbidden headers fail safely.</p>
+<p>Default header/query null adds no constructor values and inherits on copy;
+<code>set_default_*</code> null also inherits. Use empty replacements to clear. Merge and
+replacement controls cannot both supply effective values. Custom headers are
+ready binary bytes, including non-UTF-8; credential/account text has stricter
+validation. This is not pinned SDK Unicode-header wire parity.</p>
+<h3 id="residency-and-destination-selection">Residency and destination selection</h3>
+<p><code>data_residency</code> selects an HTTP base URL, not a storage/compliance guarantee.
+The supported regions/URLs are in <a href="../API/#options">API</a>. A region overrides an
+inherited URL and <code>OPENAI_BASE_URL</code>, even if that environment is invalid.
+It adds no credential, header, query or body field. Explicit <code>base_url</code>, even
+null or the same URL, conflicts with a non-null region before normalization;
+absent/undefined does not. Null residency means no new selection, not global reset.
+Unknown/case-mismatched names and omit fail. Copies can select another region or
+an explicit root without mutating siblings. No mutable region property exists.
+Regional routing does not itself prove delivery/storage location. WebSocket and
+X.509 routing have additional rules below.</p>
+<h2 id="requests-urls-and-transport-security">Requests, URLs and transport security</h2>
+<p>Request shape/mode/options validate before credential evaluation and checkout,
+subject to the documented multipart-selector edge below. Known named fields and
+binary JSON keys are method-specific; duplicate atom/binary spellings fail.
+Required presence is not server policy/range validation: explicit null is supplied,
+omit/undefined absent. Model IDs remain open binaries. Unknown API data belongs
+in documented extras; no API response creates new atoms.</p>
+<h3 id="encoding-headers-and-query">Encoding, headers and query</h3>
+<p>JSON is compact UTF-8 with binary keys/text. Whole-body missing/null/undefined/omit
+sends no JSON body; nested null is encoded. Raw body and present JSON are mutually
+exclusive, including GET. The generated Content-Type is application/json even
+without a body or with raw bytes, unless overridden/omitted. JSON map key order
+is not Python insertion order. Body/query extras shallowly replace named objects;
+top-level supported omit removes, undefined adds no override, explicit null remains.
+Arbitrary dictionaries/arrays do not recursively prune sentinels or shorten arrays.</p>
+<p>Host, Content-Length, Transfer-Encoding and Connection are reserved. Other
+outbound names/values reject malformed names and NUL/CR/LF without exposing data.
+Late generated retry-count/read-timeout headers override Client defaults; explicit
+request values/omit win, undefined inherits. Read-timeout is emitted in seconds
+only for non-null read settings. Platform headers identify Erlang/OTP and the
+actual package version, not Python; missing application version is <code>unknown</code>.
+<code>X-Stainless-Async: false</code> describes returning functions, not a ban on concurrency.
+Omitting User-Agent leaves none on the Erlang wire; Python's backend may add its own.</p>
+<p>Queries merge logical values before encoding. Top-level omit removes inherited
+values; null replaces and emits nothing; undefined inherits. Empty lists/maps
+emit nothing, empty strings remain. Nested nulls are omitted, nested sentinels
+rejected. Arrays use bracketed repeated names; nested objects use bracket names.
+Ordered request pairs preserve scalar repetitions/order and replace all defaults
+of the same name. Duplicate keys mixed with omit/undefined reject as ambiguous.
+Map order is deterministic Erlang order, not Python insertion order.</p>
+<h3 id="url-and-redirect-boundaries">URL and redirect boundaries</h3>
+<p>Public HTTP requires absolute HTTPS base URLs without userinfo/query/fragment;
+request URLs additionally permit query. Relative paths join the effective base
+path; absolute URLs use their own path (empty becomes <code>/</code>). Unicode is URI-encoded,
+valid assembled percent escapes retained, literal/encoded dot segments rejected.
+Raw path IDs are nonempty UTF-8 binaries escaped exactly once: slash/percent are
+data, and <code>%2e</code> becomes <code>%252e</code>. No invented ID-prefix validation is applied.
+Scheme-relative and non-HTTPS request URLs are unsupported.</p>
+<p>A direct absolute foreign origin requires explicit final <strong>request</strong> Authorization
+omit; Client-only omission or a replacement value does not qualify. Origin means
+scheme, case-insensitive host and effective port (443 if absent), not DNS aliases.
+Rejection happens before credential callback/checkout. Allowed foreign requests
+still evaluate a selected ordinary bearer callback; its failure prevents sending.
+They do not inherit Client custom/account headers or target client certificates;
+explicit request headers remain caller-controlled and CA verification remains.
+An explicitly configured Client base URL itself defines the trusted destination.
+This restriction is intentionally stricter than Python forwarding credentials.</p>
+<p>If effective structured query is empty, embedded URL query bytes remain untouched.
+Otherwise URL query becomes a mapping (first repeated value wins), structured
+defaults/overrides merge, then encoding runs. Omit is removed before this URL
+merge, so it cannot erase a same-named embedded parameter; null can replace it
+then disappear in encoding. Clear inherited query and add no structured values
+when preserving a signed URL. No signature repair or anonymous mode is implied.</p>
+<p>Redirects follow the configured <code>max_redirects</code> limit (default 20). Relative Location uses
+the current URL. 301 POST, 302 except HEAD/QUERY, and 303 except HEAD become GET
+without a body; 307/308 preserve method/body. Headers come from the previous wire
+request, not rebuilt credentials/query. Cross-origin Authorization/account and
+inherited custom headers are stripped and not restored on return to the original
+origin; target client certificates are removed. The preceding connection is
+released with confirmation before acquiring another. Invalid/downgrade Location
+fails with <code>invalid_redirect</code>, exhausted hops with <code>too_many_redirects</code>. Redirects
+share the original total deadline; they are not transport retries. Cookie jars,
+Set-Cookie processing and redirect-cookie parity are absent.</p>
+<h3 id="tls-and-proxy-isolation">TLS and proxy isolation</h3>
+<p>Peer and hostname verification are mandatory. Explicit trust wins over
+<code>SSL_CERT_FILE</code>, then <code>SSL_CERT_DIR</code> when <code>trust_env</code> permits. Default OTP system
+trust loads lazily; a CA directory eagerly loads valid matching OpenSSL-style
+<code>subject_hash.N</code> PEM files in deterministic order, ignoring unhashed files.
+Certificate/key/password values are immutable snapshots loaded before context
+initialization; changing a file does not mutate a handle. TLS replacement changes
+connection identity; API keys do not. Transport mTLS alone is not workload token
+exchange or special mTLS endpoint selection.</p>
+<p>HTTPS CONNECT proxies have independent trust, client certificates, headers/auth.
+Proxy credentials go only to CONNECT; API credentials go only inside target TLS.
+Proxy <code>gun_up</code> is not target readiness: a correlated tunnel-up is required.
+Reuse is confined to the same context, origin and effective target/proxy TLS/auth
+identity. There is no direct fallback or automatic reconnect. HTTP/SOCKS proxies,
+proxy-environment/NO_PROXY routing and WSS proxy integration are unsupported.
+Pending CONNECT cleanup can exceed close confirmation budget; no timeout proves
+tunnel-process termination. Blocked-send guarantees remain limited as stated below.</p>
+<h2 id="values-presence-and-serialization">Values, presence and serialization</h2>
+<p>Response values retain API data, field presence, finite descriptors and separate
+HTTP metadata. JSON objects use binary-key maps, arrays lists, strings UTF-8
+binaries, numbers integers/floats, booleans true/false and JSON null <code>null</code>.
+Date strings remain binaries, not Python datetime objects. Non-object JSON can
+remain JSON-native; successful text fallback is not an artificial model/map.
+Supported model coercions can change scalar types: raw bytes remain independent.</p>
+<p>Missing, null, undefined and omit are distinct. Missing preserves absence;
+<code>maps:find/2</code> distinguishes it from null. Sentinels act only at documented SDK
+merge/TypedDict positions. Unsupported sentinel positions fail explicitly.
+Older Responses named Params require known atom keys; finite builders may accept
+known binary spellings too. API JSON keys themselves are never renamed globally.</p>
+<p>Supported map projections use <code>native</code> (default) or <code>json</code>, not <code>python</code>.
+<code>mode =&gt; python</code> and <code>exclude_none</code> fail with <code>unsupported_option</code>; no aliases.
+Use <code>exclude_null</code>. Ordinary Responses retain their own supported-option boundary;
+a selector name does not enable unavailable nested projections. <code>openai_response:to_json/1,2</code>
+accepts no mode option, supports documented indentation, and promises neither
+Python key order nor byte-identical float/JSON formatting.</p>
+<p>Default serialization uses API names, excludes unset fields, retains defaults
+when explicitly set, and retains null. <code>exclude_unset =&gt; false</code> exposes known
+missing defaults (including null for required fields in loose construction).
+<code>exclude_defaults</code> compares declared defaults; <code>exclude_null</code> acts on supported
+model fields, not arbitrary dictionary entries or array elements. Presence is
+not mutated. Unavailable descriptor traversal returns <code>unsupported_option</code>;
+opaque branches retain JSON under default serialization rather than pretending
+to implement a complete schema namespace.
+For ordinary Responses this includes remaining tool/input unions, annotations,
+logprobs/misalignment and fields such as access_programs, non-string instructions,
+conversation, image, input_transformations, moderation, prompt, prompt_cache_diagnostics,
+prompt_cache_options, tool_usage, tool_choice and tools. Their model-specific
+aliases/defaults/exclusions are not implied by JSON retention; scalar/null/empty-list
+branches need no unavailable nested traversal.</p>
+<p>API-name serialization preserves unknown extras, including literal model-name
+keys such as <code>async_=false</code> on a function call with unknown status. This retention
+is an intentional difference from pinned Python projection. Named view
+<code>use_api_names =&gt; false</code> is potentially lossy: <code>schema</code>/<code>schema_</code> and
+<code>async</code>/<code>async_</code> collisions can overwrite values or omit extras depending on the
+checked/loose branch. A lone <code>schema_</code> does not establish presence of wire <code>schema</code>;
+when both arrive, API-name output keeps both, while named view can keep only the
+extra value under <code>schema_</code>. Extra nulls follow their supported exclusion rule.</p>
+<p>Finite union selection checks required fields, enums, scalar/container kinds and
+nested alternatives. Failed checks choose loose construction, not response
+rejection. A matching original scalar kind wins over earlier coercible branches:
+file-search attribute booleans remain boolean, while a float branch converts an
+integer to float. Nested containers use the same selection. Native/JSON projection
+can still differ (a filter <code>[2,null]</code> can retain integer native but emit float JSON).
+An <code>Any</code> alternative can retain an unconverted object beyond model-only exclusions.
+No general Pydantic validation or Python-object framework is provided.</p>
+<p><code>openai_response:output_text/1</code> concatenates non-null text of output_text content
+in message output items, in order without separators; no matches gives <code>&lt;&lt;&gt;&gt;</code>.
+Malformed selected text/messages return <code>invalid_response</code>. It is not a generic
+accessor for every resource or for compaction/count models.</p>
+<p>Metadata is never API JSON. Headers retain repetitions as binary pairs;
+request-ID lookup is case-insensitive, absent ID is undefined. Top-level values
+receive originating metadata, nested objects do not inherit request IDs; each
+Page fetch has its own metadata. Stream metadata stays outside events and remains
+available after natural completion while the cursor lives, not after explicit
+close or lifecycle cleanup.</p>
+<p>Errors are not response models. Without an HTTP response they invent no status,
+headers or body. HTTP classification unwraps a JSON <code>error</code> field; otherwise body
+is decoded JSON or trimmed non-JSON text/binary. <code>raw_body</code> independently retains
+original bytes, including whitespace. Non-UTF-8 remains binary. Error <code>code</code> keeps
+its JSON type, including arrays/objects/null; missing stays absent. This differs
+from pinned Python's string projection of non-null codes. The separate finite
+Page continuation formatter is unchanged. Messages expose status/safe categories,
+not appended payloads, credentials, headers or callback reason/stack; explicit
+data fields remain available for deliberate inspection, not automatic logging.</p>
+<h2 id="bytes-decoding-and-limits">Bytes, decoding and limits</h2>
+<p>Entity bytes mean bytes after HTTP transfer framing but before Content-Encoding.
+Decoded bytes are separate. Resource binary results return decoded bytes; ordinary
+generic Client binary mode retains an opaque buffered Response. Raw containers
+retain entity bytes/metadata and parse to the endpoint's selected result.
+<code>openai_response:body/1</code> does not re-encode model JSON or return decoded text.
+Finite None casts consume/retain bytes as applicable and return null for any
+successful body, including empty/non-JSON/non-UTF-8. HTTP errors classify first.</p>
+<p>JSON media types ending in <code>json</code> require valid JSON. Other/missing Content-Type
+returns text in JSON mode; model modes try JSON, then text fallback. JSON detection
+uses byte encoding/BOM, not HTTP charset. Non-JSON fallback decodes original bytes
+with HTTP charset, without prior JSON transcoding. Final error-body text decoding
+precedes JSON error classification.</p>
+<p>Supported text families are UTF-8/UTF-8-SIG, ASCII, Latin-1, UTF-16 and UTF-32,
+including their current finite aliases and generic BOM/explicit LE/BE forms.
+Lookup normalizes case/hyphens/underscores only. Missing charset means UTF-8;
+explicit unsupported/non-text charset returns <code>unsupported_option</code>, even on an
+empty body, unlike Python's unknown-charset UTF-8 fallback. Invalid/truncated
+text uses replacement characters; generic UTF-16/32 requires a BOM. Known codecs
+emit complete characters promptly; only incomplete BOM/multibyte sequences wait.
+Text chunk sizes count characters; line splitting handles CRLF/separators/EOF.
+SSE UTF-8 framing is strict instead of replacement decoding.</p>
+<p>Identity/gzip/deflate decode incrementally, in reverse supported coding order,
+with raw-deflate fallback. Unknown coding labels follow pinned ignore-unknown
+behavior. Only gzip/deflate are advertised; optional br/zstd are unsupported.
+Forcing them can fail later JSON/UTF-8 parsing. Buffered/SSE decoding retains its
+five-supported-layer bound; lazy Body has no added five-layer cap. These are
+CAP-0041 boundaries, not a full codec registry or total-memory guarantee.</p>
+<table>
+<thead>
+<tr>
+<th>Path / limit</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legacy buffered normal/raw</td>
+<td>Internal accumulated-body and buffered decoder limit of 1 MiB. Responses create does not apply explicit <code>body_limits</code> identically to Body. Media list Pages retain the generic buffered boundary. CAP-0042 remains open.</td>
+</tr>
+<tr>
+<td>Body / materialized media</td>
+<td>No default aggregate byte cap; full read/text/json/parse intentionally materializes. Media wire normal/raw/header-raw can use Body internally without changing generic text paths.</td>
+</tr>
+<tr>
+<td>Request <code>body_limits</code></td>
+<td>Optional cumulative raw_bytes before coding, decoded_bytes after coding, line_bytes in returned UTF-8 excluding delimiters. Missing/undefined/null is unbounded; zero permits zero bytes. Invalid key/type/negative rejects before credentials/HTTP on supported paths.</td>
+</tr>
+<tr>
+<td>SSE <code>stream_limits</code></td>
+<td>Optional UTF-8 line bytes excluding terminators, retained event field/data bytes, and snapshot budgets; no default queue or byte cap. Snapshot bound applies independently to each retained snapshot, final Response and ordered completed-item collection, including parsed values/extras but excluding metadata; duplicate representations are not summed. Zero rejects nonempty values.</td>
+</tr>
+<tr>
+<td>HTTP context admission</td>
+<td>Fixed 8 ordinary requests and 8 connection entries per shared context; the two budgets have different release/reuse rules. Immediate <code>capacity_exceeded</code>, no waiting pool. See <a href="#http-context-capacity">HTTP context capacity</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>Body overflow returns <code>body_too_large</code>; SSE overflow <code>stream_limit_exceeded</code>.
+Neither retries nor fabricates complete results. Final non-2xx bodies are fully
+read/decoded/classified; a user limit failure must not present a truncated error
+body as complete. Intermediate retryable responses may close without reading.
+Both explicit and header-selected parsed-raw enforce raw/decoded limits, including
+gzip, before publishing cache; no validator runs on refusal. Header-selected
+parsed-raw starts from an already buffered legacy result; explicit parsed-raw can
+reject during network reading. Those limits are not equal peak-memory bounds.</p>
+<p>Gun credits count messages, not bytes; a chunk/in-flight data can overshoot a
+remaining budget. Incremental decoding quantum, admission and flow control do
+not bound total VM memory, mailbox/transient calls or all retained views.</p>
+<p>Without an explicit Body mode, the exact effective marker
+<code>X-Stainless-Raw-Response: true</code> selects the buffered raw path; absent/empty does
+not. Other nonempty modern raw-marker values are unsupported on this ordinary
+buffered path.</p>
+<p>Explicit Body mode follows a different selection after the final header merge:
+the canonical <code>stream</code> marker returns a lazy Body; effective <code>true</code> escapes to
+the existing raw wrapper; an empty marker returns the ordinary result. For
+non-SSE requests, other nonempty markers return a fully read Body that still
+requires <code>openai_body:release/1</code>, rather than an unsupported-option error.
+See <a href="../API/#lazy-http-bodies">Body marker behavior</a>.</p>
+<p>Wrappers replace their exact canonical marker in place or append it before the
+final case-insensitive merge; later differently cased values can still win.
+Parsed-raw/header-selected parsed-raw has its separate buffered Body contract
+in <a href="#structured-parsing">parsing</a>, not the ordinary raw Response contract.</p>
+<h2 id="timeouts-and-retries">Timeouts and retries</h2>
+<p>HTTP time units are integer milliseconds; <a href="../API/#options">API</a> lists defaults
+and accepted settings. Phase map replacement requires all four fields; scalar
+sets all phases, null disables them, missing/undefined inherits. Request settings
+win over derived/original Client settings. No timeout environment variable applies.</p>
+<p><code>total_timeout_ms</code> is a separate optional monotonic operation deadline, disabled
+by default. It starts at operation entry and covers preparation, admission,
+credentials, redirects, attempts, reading and retry backoff. Progress never
+renews it. Disabling phase timeouts does not disable an inherited total deadline.
+The existing <code>timeout_ms</code> spelling aliases total timeout; both spellings together
+reject, even with undefined. No implicit overall checkout cap replaces HTTP phase
+settings or the explicitly selected total deadline.</p>
+<p>Each DNS/TCP/TLS operation gets its connect budget; proxy TLS and target TLS are
+separate. CONNECT sends use write, CONNECT response waits use read, and reuse
+skips completed connection phases. Read waiting starts after transport send and
+resets on observable response start/headers/nonempty data, not service messages.
+It measures Gun event/data progress, not every raw socket byte or total transfer.
+For streams it does not charge paused consumer idle time; enabled total deadline
+still covers idle time until natural I/O completion disarms operation timers.</p>
+<p>Write timing spans the transport send, not the return of asynchronous request
+submission. Send acknowledgement never proves peer receipt. <strong>SDK write timeout,
+cancellation and confirmed cleanup under blocked HTTPS CONNECT send remain
+integration-unverified</strong>, including finite/disabled write timeouts. <strong>Autonomous
+direct blocked-write TLS child/socket cleanup is separately unverified.</strong> Neither
+multipart ordering nor a suspended-sender check proves real TCP backpressure
+cleanup. Failed/timed-out connections are excluded from reuse.</p>
+<p>Zero expires at phase entry; a reused ready connection skips connect. Credential
+callbacks precede phases, so only an enabled total deadline/lifecycle cancellation
+bounds arbitrary callback code. With all timers disabled a request can wait
+indefinitely. Pool timeout is inapplicable to HTTP admission without a queue;
+capacity refusal is not PoolTimeout. Native Google refresh-lock waiting is a
+separate documented use of that setting. Timeout errors expose phase
+connect/read/write/total, not private callback/peer state. Cleanup has its own
+finite 2000ms budget; timeout is not cleanup confirmation.</p>
+<h3 id="retry-decisions-and-replay">Retry decisions and replay</h3>
+<p><code>max_retries</code> counts additional attempts; zero disables. Null, negative, float
+and boolean values fail (Python's bool-as-int is not adopted). Statuses
+408/409/429/500–599 retry by default. Exact <code>x-should-retry: true</code> can permit
+other errors, false suppresses; values are case-sensitive, names insensitive.
+Successful 2xx never retry. A finite parsed server delay above 120 seconds vetoes
+retry before that hint.</p>
+<p>Delay priority is Retry-After-ms, numeric Retry-After, then HTTP date. Parsed
+zero/negative/nonfinite numeric selects backoff without trying lower-priority
+headers; invalid numbers may fall through. Positive numeric overflow vetoes,
+literal inf/nan selects backoff. Positive finite delays up to 120 seconds are
+honored without jitter. Otherwise use <code>min(500 * 2^retry_index, 8000)</code> ms reduced
+by uniform 0–25% jitter, rounded upward to milliseconds. Dates use wall time;
+waiting uses monotonic time. Existing numeric leniency is unchanged.</p>
+<p>Connection failures and connect/read/write timeouts can retry. Redirect-hop
+exhaustion can retry the original operation, retaining <code>too_many_redirects</code> on
+exhaustion. Validation/security/callback errors, cancellation, close, total
+deadline, capacity/byte limits and unconfirmed cleanup do not retry. Malformed
+successful JSON/model parsing does not retry HTTP. Exhaustion returns the last
+HTTP result or transport error, not an invented exhaustion wrapper.</p>
+<p>Attempts restart the original prepared request/effective configuration, refresh
+ordinary bearer callbacks, and restart actual phase budgets, never the total
+deadline. Redirect hops within an attempt do not reevaluate callbacks. Every
+verb, including POST, can retry; replayability is not exactly-once execution.
+No automatic idempotency header is generated. Explicit Idempotency-Key persists
+subject to redirect isolation; retry-count is zero-based and unchanged per hop.
+The previous connection must be checked in or destructively released with
+confirmation before backoff. Backoff holds request admission, not a busy connection;
+total deadline and lifecycle cancellation remain active. After successful Body
+headers/Stream opening, read/decode errors never replay the request.</p>
+<h2 id="event-streams">Event streams</h2>
+<p>Raw SSE and high-level helpers share transport/admission/auth/opening retries.
+Repeated raw parse returns the same cursor, without HTTP or rewind. The SDK does
+not record an entire SSE body for <code>openai_response:body/1</code>. There is no ready-event
+queue: consume the decoded/unparsed tail before granting more data credit.
+See <a href="#lifetime-ownership-and-cleanup">canonical ownership</a> and
+<a href="#bytes-decoding-and-limits">limits</a>.</p>
+<p>SSE handles CR/LF/CRLF, multiline data, comments, persistent IDs and retry fields
+after Content-Encoding decoding. EOF validates the last buffered UTF-8 line,
+including split multibyte sequences, but does not dispatch an unfinished event.
+Invalid/incomplete UTF-8 returns <code>invalid_response</code>, adapting UnicodeDecodeError.
+Transport/decode/protocol errors are reported once, then the cursor is exhausted.
+<code>[DONE]</code> stops parsing without replaying trailing bytes. Python sync close is
+the mapping; async background draining for connection reuse is not emulated.</p>
+<h3 id="responses-completion-and-heartbeat">Responses completion and heartbeat</h3>
+<p>Failed/incomplete responses are events followed by normal <code>eos</code>, not completion.
+<code>openai_responses_stream:until_done/1</code> drains; its final getter requires a genuine
+completed event or returns <code>response_not_completed</code>. Completed alone does not
+stop reading before EOF/[DONE]. New drain errors propagate; an already observed
+error does not erase an existing completed cache. Partial snapshots never satisfy
+completion. The high-level accumulator requires response.created before domain
+events, unlike raw forward-compatible event delivery.</p>
+<p>One narrow adaptation skips a confirmed service heartbeat without changing state:
+exactly type=keepalive plus nonnegative integer sequence_number, SSE event name
+absent or keepalive, no extra fields. Raw preserves it. Pinned Python raises
+before created and exposes it afterward; this adaptation is intentional.
+Malformed JSON, unknown types, extra/domain payload and mismatched event names
+retain normal delivery/error behavior. Heartbeat is not completed and does not
+disable total deadline/cancellation or add a timer.</p>
+<p>With high-level starting_after, domain events need an integer sequence_number;
+missing/null/float/bool/other values fail safely through cleanup. Numbers are
+not renumbered. This is stricter than Python's non-strict comparison. Without
+filtering, unknown events retain forward-compatible delivery. Four high-level
+wrappers rebuild their pinned fields and can drop extras; raw event roots pass
+through. This event-wrapper projection is distinct from model extras retention.</p>
+<h3 id="chat-and-media-streams">Chat and media streams</h3>
+<p>Chat uses a separate pure accumulator, not Responses sequence/completed rules.
+It merges indexed choices/tools, refusal/content/logprobs and usage-only chunks;
+chunk events precede derived deltas/done events in reference order. Valid EOF
+can return the available snapshot, not proof of a finish reason. Empty input,
+malformed JSON/UTF-8 and length/content-filter cases retain their typed/plain
+error distinctions; available completion is an immutable error data field.
+Only tools addressed by the current delta receive partial-argument updates;
+other tools keep previously validated results.</p>
+<p>Partial JSON is pure Erlang. Parsed NaN/Infinity/-Infinity use json_nan,
+json_positive_infinity and json_negative_infinity; Chat native maps retain them,
+Chat JSON projection/to_json emits null. Raw content/argument bytes never change;
+requests reject these markers. Partial parsed snapshots are not schema validation.</p>
+<p>Semantic transcription/image streams reuse the SSE cursor with finite event
+models but no snapshot accumulator; snapshot_bytes has no retained view to bound.
+Unknown events/extras and non-map JSON non-strict values remain; malformed data
+still errors. Speech stream_format=sse remains binary/Body bytes/text/lines,
+not a typed speech event stream.  Inconsistent
+high-level opening via an independently requested raw-header wrapper is closed
+and rejected; explicit supported resource raw modes remain available.</p>
+<h2 id="pagination">Pagination</h2>
+<p>Pages are immutable and have no owner process, prefetch or new page limit.
+Traversal visits loaded data first and fetches only when continuing; early halt
+issues no next request. Consumer exceptions propagate without an active retained
+HTTP request. Traversing twice can fetch subsequent pages twice.</p>
+<table>
+<thead>
+<tr>
+<th>Page kind</th>
+<th>Continuation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>single</td>
+<td>None</td>
+</tr>
+<tr>
+<td>cursor</td>
+<td>Last model item's non-null id becomes after; empty binary remains a candidate. JSON-mode maps do not implement Python attribute access</td>
+</tr>
+<tr>
+<td>conversation_cursor</td>
+<td>Truthy last_id becomes after</td>
+</tr>
+<tr>
+<td>next_cursor</td>
+<td>Truthy next becomes after</td>
+</tr>
+<tr>
+<td>token</td>
+<td>Truthy next becomes page</td>
+</tr>
+</tbody>
+</table>
+<p>Falsy data stops traversal. Cursor kinds construct supported non-strict has_more
+booleans from booleans, numeric 0/1 and case-insensitive strings 0/1, false/true,
+f/t, off/on, n/y, no/yes. Whitespace is not trimmed; invalid values stay as received.
+Predicates and serialization use that effective value. Effective false stops
+iteration, but direct <code>openai_page:next_page_info/1</code>/<code>openai_page:get_next_page/1</code>
+consult continuation independently and can fetch despite has_more=false.
+No continuation returns <code>no_next_page</code> without HTTP, instead of RuntimeError.</p>
+<p>Non-strict data iteration preserves the original serialization/continuation data:
+falsy values yield no items, strings yield Unicode-character binaries, objects
+yield binary keys in Erlang map order; truthy non-iterables yield invalid_response.
+This is not arbitrary Python-object emulation.</p>
+<p>Parameter continuation shallow-merges retained query; JSON continuation merges
+mapping bodies only. URL continuation overwrites same-named query, takes the first
+repeated value, collapses retained arrays/repetitions, drops empty arrays and
+turns null/bare keys into empty strings using the existing finite Python-style
+scalar/container formatter. Erlang object order differs. Unrelated ordered pairs
+survive parameter continuation. Each fetch retains original method/body/security/
+options with a fresh operation timeout/retry/auth evaluation; it does not derive
+a Client or re-read environment.</p>
+<p>Following a raw Page selects ordinary Page mode and removes a truthy canonical
+request raw marker. A Client-default marker can remain and return another raw
+wrapper; parse it explicitly. Folds fail safely on this edge rather than claiming
+to have traversed ordinary Pages. Repeated raw parse itself performs no HTTP.</p>
+<h2 id="multipart-sources-and-replay">Multipart sources and replay</h2>
+<p>Descriptors and workflow use are in <a href="../API/#multipart-and-upload-sources">API</a>
+and <a href="../HELPERS/#chunked-uploads">HELPERS</a>. Binary sources retain exact bytes;
+path snapshots read eagerly in the cancellable source worker before credentials/
+network, while file sources open lazily and are SDK-owned. Borrowed opaque IO
+objects and arbitrary iterables are unsupported. Producer callbacks run in the
+source worker; caller-created external resources remain caller responsibility.</p>
+<p>Names/filenames are UTF-8 with HTTPX-compatible escaping. Cowlib MIME inference
+is finite, not a host Python registry: for example .md can become octet-stream
+rather than text/markdown. Explicit part headers override tuple MIME; null/empty
+filename omits inferred Content-Type, unknown suffix uses octet-stream. Ordered
+file pairs retain order/repetition; map form fields have Erlang map order.</p>
+<p>The effective multipart Content-Type marker is selected after header merge.
+Without a boundary it generates one; explicit boundary stays. Only that marker
+converts an ordinary JSON map into form fields, even without files. Raw body plus
+that marker rejects; an ordinary credential callback can run before this specific
+rejection, but no source opens. Files can still encode multipart without silently
+rewriting an unrelated JSON body or explicit non-multipart header. Omitted
+Content-Type is supplied by the encoder. Arrays use bracketed fields, including
+the pinned initial-empty-repeat replacement. Endpoint-specific encoded JSON/text
+parts shallow-merge extras, preserve nested/null data, prune supported sentinels
+and use raw fallback only for the sole eligible field without existing files.</p>
+<p>One source descriptor is retained per logical request; retries do not reopen a
+possibly replaced path. Seekable files begin at zero. Binary/path snapshots replay
+prepared bytes; producer reset promises identical bytes. Confirm network cleanup
+before reset and before new credentials/checkout/headers. Check all sources for
+replayability before any reset. Reset/source errors do not become transport retries.
+Body-changing redirects discard the source; preserving redirects require reset.
+Non-replayable producer redirects/auth replay return <code>body_not_replayable</code> rather
+than a second send, an intentional difference from HTTPX exhausted-part behavior.
+On non-replayable retry/exhaustion, the previous HTTP status remains available.</p>
+<p>Known length uses Content-Length, unknown length chunked HTTP/1. Declared length
+is checked. Operational pulls up to 64 KiB wait for same-sender Gun ordering
+after preceding data; this orders direct TLS/CONNECT transport sends, not peer
+receipt, HTTP/2 backpressure or total memory. Total/lifecycle bounds source code;
+write applies during sending, read after request completion. SigV4 streaming
+requires incremental prehash/reset and replayability, never unsigned fallback.</p>
+<p>Successful cleanup needs source close/worker DOWN plus network acknowledgement.
+A blocked/failed close can yield cleanup_timeout; killing a worker does not prove
+release of arbitrary external resources it created. SDK-owned OTP files close
+with that worker. This adds no hidden source cap or new timeout default and does
+not resolve the separate blocked-send cleanup limitations.</p>
+<h2 id="authentication">Authentication</h2>
+<h3 id="api-keys-admin-credentials-and-callbacks">API keys, admin credentials and callbacks</h3>
+<p>Construction requires a regular or admin credential. Admin-only Client is valid;
+an absent/empty regular environment permits it when admin is available, but an
+explicit invalid regular key never falls back. Webhook secret alone is not auth.
+Credential callback runs lazily once per enabled bearer attempt, including header
+override/omit, not during Client creation/copy or each redirect hop. Its monitored
+worker observes total deadline/cancellation, not a new callback phase timer.
+Failure returns credential_provider_failed without reason/stack/value/environment
+fallback. Worker DOWN does not cover arbitrary child processes started by user code.</p>
+<p>Generic security defaults enable bearer and admin; an explicit security map
+replaces them and absent flags in it mean false. With both enabled nonempty bearer
+wins, then admin if bearer is absent/empty. Bearer-only never falls back to admin;
+admin-only skips bearer callbacks/providers. Resources select their pinned auth
+explicitly, never by URL. Checkpoint permissions select bearer, administration
+selects admin. Ordinary Responses reject caller security override.</p>
+<p>Generated Authorization participates in normal header merging. Only explicit
+request Authorization omit permits final absence. Client-only omission without
+that exemption returns missing_credentials before network (Python can raise
+TypeError); a later request header can restore it. Empty callback result permits
+admin fallback only when enabled, unlike a callback exception. Foreign-origin
+isolation applies equally to admin credentials. Connections are keyed by origin/
+TLS, not API/admin key. These flags do not implement provider/workload WSS auth.</p>
+<h3 id="provider-selection-and-native-credentials">Provider selection and native credentials</h3>
+<p>Factories are immutable definitions, not credential processes/registries. Vertex
+captures explicit truthy project/location or their environment, unless an explicit
+HTTPS root bypasses those fields; global/regional host selection differs. It owns
+Authorization, rejects final account/project/api-key headers, confines auth to
+its origin and disables redirects. Supplied token must be nonempty printable ASCII
+without spaces. Erlang follows sync timing: total/cancellation bounds callback,
+HTTP read begins afterward. Pinned async applies read timeout to callback too;
+no full timing parity is claimed, including read=0.</p>
+<p>Bedrock distinguishes Mantle/Runtime and partitions. Bearer, token callback and
+explicit AWS modes are mutually exclusive. Absent factory api_key can select
+AWS_BEARER_TOKEN_BEDROCK; explicit null suppresses it. Selection is captured but
+selected bearer environment is re-read per attempt. Factory base_url absence uses
+AWS_BEDROCK_BASE_URL; null suppresses it. Region resolves explicit, environment,
+then profile; files may be read at Client construction/copy but token acquisition
+is lazy. Canonical endpoint/region conflicts and empty explicit credentials fail.</p>
+<p>Providers reject top-level API/admin/workload/routing overrides and do not inherit
+account or custom-header environment. Explicit Client headers merge normally;
+changing provider clears inherited custom/account defaults, same-provider copy
+inherits. Custom Authorization must be absent before provider preparation;
+provider auth can restore it after omission, so omission does not disable it.
+SigV4 signs final method/URL/query/headers/body with frozen credentials and fresh
+UTC date per attempt, replacing signing headers. It includes attempt headers,
+supports session credentials and rejects redirect enabling. Supplied AWS callbacks
+are interruptible one-shot workers; static/binary paths need none.</p>
+<p>Native AWS covers environment/static profiles, legacy files, AssumeRole chains,
+web identity, legacy/session SSO/OIDC, Login/DPoP and ECS/IMDS. Explicit profile
+skips top-level environment credentials. Quoted profiles, indentation and nested
+service settings retain structure. Source selection/snapshots remain fixed on
+refresh; configured unsupported modes do not silently fall through. Static
+credentials cache per view; ordinary copy has independent lazy state. Expiring
+environment uses 15-minute advisory/10-minute mandatory windows: advisory failure
+can retain unexpired credentials, mandatory failure propagates. No idle eviction
+or chain reselection is introduced.</p>
+<p>Native service retries are separate from OpenAI retries: legacy five attempts,
+standard three with per-client quota, configurable native settings. Adaptive and
+AWS_NEW_RETRIES_2026 reject. Service endpoint/environment, STS regional/legacy
+signing region, partition/FIPS/dual-stack selection remain source-specific.
+MFA and executable AWS/Google discovery return unsupported_option before STS/input
+or process launch; supplied callbacks are separate, not native discovery.
+No terminal prompt, native helper or OS-child cleanup guarantee is implied.
+OTP port DOWN alone would not prove OS-child exit.</p>
+<p>ECS defaults to three 2-second attempts; IMDS to one 1-second attempt with its
+source environment controls. IMDSv2 precedes role retrieval; disabling v1 prevents
+fallback. Empty/invalid metadata JSON retries within source budget. IMDS expiry
+extension retains its 15-minute window plus 120–600-second jitter; ECS does not.
+Metadata never receives API credentials/certificates or falls through to bearer.</p>
+<p>Google file/info descriptors select finite credentials without arbitrary objects.
+Explicit source skips ADC; default discovery checks GOOGLE_APPLICATION_CREDENTIALS,
+Cloud SDK ADC, then basic GCE metadata. Configuration/updated refresh_token stays
+in a view rather than re-reading files on every cached request. A validated source
+survives first refresh failure; ordinary copy rediscovers independently. Default
+external-account ADC can perform Resource Manager project lookup using file quota
+project before environment override; explicit file/info construction does not.
+Impersonation source tokens cache separately from impersonated tokens. File loading
+requests cloud-platform scope, IAM source scopes for impersonation; quota project
+snapshots environment before file value and sends x-goog-user-project if nonempty.</p>
+<p>Covered flows include authorized-user OAuth, RS256 service accounts, external
+file/HTTPS text/JSON subjects and STS, external authorized-user, impersonation and
+ES256 GDCH. GDCH requires format1/key ID and uses its exchange CA without invented
+audience. Nondefault-universe service accounts use scoped self-signed JWTs.
+Subjects can use AWS signing, approved metadata or certificate sources. Workforce
+userProject applies only without Basic client auth. Certificate discovery freezes
+its own key/cert, never borrows API client certs. OAuth uses reference three-attempt
+retry conditions/jitter; external STS is one request. Google HTTPS redirects use
+the 30-hop Requests bound, verified HTTPS and no downgrade; metadata never redirects.
+Token-usage metrics retain the source credential type, not a Python runtime identity.
+Expiry absent/null is unbounded; refresh threshold is 225 seconds. A token with
+accepted zero expiry serves the current native call and refreshes next lookup;
+native token headers do not use the stricter supplied-Vertex-callback rule.</p>
+<p>GCE checks metadata flavor, obtains account info/scoped token, with none/default/
+strict mTLS selection and dedicated cert paths. Default can fall back to approved
+HTTP metadata after TLS/HTTP failure; strict cannot. Agent Identity obeys source
+opt-out and SPIFFE trust-domain validation; certificate startup polling is limited
+to its well-known directory and cancellable. No project/region is inferred from
+successful API calls. Waiting on another native Google refresh uses pool timeout
+as credential-lock budget, bounded by total; the active refresh uses connect/read.
+This lock is separate from HTTP admission, which has no pool queue. Explicitly
+shared Google Auth is opt-in and already scoped for Vertex; native-token access
+is internal and cannot be used as OpenAI workload identity.</p>
+<h3 id="subject-exchange-and-shared-refresh">Subject exchange and shared refresh</h3>
+<p>Subjects use supplied jwt/id callbacks or lazy Kubernetes files. Refresh reads
+the subject, performs a separate verified HTTPS JSON grant and caches token with
+monotonic expiry. Buffer defaults to 1200 seconds; delay is
+<code>max(expires_in - min(buffer, expires_in / 2), 0)</code>. Pinned boolean expiry behavior
+is retained; nonpositive expiry is unusable, nonfinite JSON numbers unsupported.
+Timing is represented in milliseconds. Subject exchange borrows no API credentials,
+custom headers or client certificates; it has separate trust/proxy and 10-second
+phases, no redirects/exchange retries, bounded by the API caller's total deadline.</p>
+<p>Ordinary identity/provider copies allocate independent views lazily. Used view
+cache/source/error data remains until shared HTTP context close, without idle
+processes/timers, eviction or an eight-view cap. Same-view callers share refresh;
+dead/deadline waiters detach, last waiter cancels. Replacement waits for job DOWN
+and tracked auth I/O cleanup. Private auth work shares resource tracking, not
+public admission slots, avoiding credential deadlock behind eight API requests.
+Explicit shared Auth ownership follows the canonical lifetime table; its close
+wait is two seconds after acceptance, ordinary Client close's wait one second.</p>
+<p>Only selected auth can exchange/replay. Explicit final Authorization or request
+omit bypasses subject acquisition; Client-only omission fails before acquisition;
+admin-only selects admin without subject. An authenticated 401 conditionally
+invalidates the actual token, confirms prior request cleanup and replays original
+request once inside that attempt. A second 401 invalidates its rejected token,
+without a third auth-driven send; next independent request refreshes. Stale 401
+must not discard a newer token. Ordinary retry limits/total deadline remain separate.</p>
+<p>The pinned subject-Client <code>copy(api_key="")</code> transition disables workload auth
+and sends literal Bearer workload-identity-auth, without subject callback/exchange
+or changing the original Client. That transition alone produces the placeholder;
+it is not an exchange credential, ordinary workload key or validation bypass.
+OAuth 400/401/403 returns oauth_error plus explicit body/raw_body/code when present,
+but a generic diagnostic message, not Python's error_description projection.</p>
+<p>Azure subject metadata is fixed to 169.254.169.254:80 and
+/metadata/identity/oauth2/token; GCP uses its fixed identity path on
+metadata.google.internal/169.254.169.254:80. They use direct approved-IP routing,
+no DNS retargeting, proxy/redirects, API/account auth, cookies or client certificates.
+Only source metadata headers/query are sent; unknown overrides reject. Independent
+source budgets default to 10000ms, null disables; API cancellation/total still
+applies. This narrow metadata exception does not enable arbitrary public HTTP.</p>
+<h3 id="x509-workload-identity">X.509 workload identity</h3>
+<p>Protected X.509 exchanges at https://mtls.auth.openai.com/oauth/token using the
+API Client's verified TLS/client certificate, stripped of API auth/headers/query.
+It sends x509 token type without subject_token. Phases are min(request phase,
+10000ms), disabled phases capped at 10000; retries min(Client max_retries,2), not
+request retry override. Delay hints allow zero through 120 seconds, no jitter.
+OAuth 400/401/403 does not retry and preserves explicit error-only body/raw bytes.
+Token/type/positive finite expiry validate. Transient proactive refresh failure
+can retain unexpired token and retry refresh after 500ms; terminal/expired cannot.</p>
+<p>API requests stay at configured origin, validate Host and reject API-key/proxy
+credential headers including underscore spellings. Explicit Authorization/omit
+bypasses exchange, not these checks; redirects are disabled. Ambient Authorization
+is filtered on construction/transition; explicit Client/request overrides remain.
+URL/residency provenance lets mode changes remap default/global/us/eu mTLS roots,
+without rewriting explicit roots. Certificates never become foreign credentials.
+Transport mTLS is not a substitute for this protocol; provider/workload WSS auth
+remains unimplemented.</p>
+<h2 id="structured-parsing">Structured parsing</h2>
+<p>Descriptor syntax, examples and helper composition are in
+<a href="../HELPERS/#buffered-structured-parsing">HELPERS</a>. Schema plus application validator
+replaces class-derived schema/Pydantic; the SDK does not validate arbitrary schemas
+or coerce JSON types to emulate objects. Validators own validation/defaults and
+must return JSON-native values or the supported nonfinite markers. Recursively
+invalid/truncated/overlong/surrogate UTF-8 strings or map keys fail safely with
+validator_failed, without private callback data. Raw binary transport is unaffected.</p>
+<p><code>openai_response:parsed/1</code> returns a separate ordered path/value component with
+zero-based original positions. False/zero/empty/null survive; applicable unparsed
+slots contain null and ordinary unparsed values give an empty list. It does not
+overwrite server parsed/output_parsed/parsed_arguments extras or metadata.
+Custom/unknown calls remain rather than being dropped as by pinned Chat parsing.
+Computed first-truthy output_parsed is not implemented or confused with a server
+extra/first-non-null getter. Parsed-raw cache/ownership is canonical above.</p>
+<p>HTTP errors classify before validation; parser/callback errors do not retry HTTP.
+Malformed envelopes give invalid_response; callback error/exception/bad return/
+non-JSON result gives validator_failed without reason/stack/text. Refusal/empty
+content skips content validation. Chat examines every choice for length/content
+filter; any retained completion is explicit immutable error data. Stream validation
+runs in the consumer, so another holder can still close transport while it blocks.
+No automatic tool execution occurs.</p>
+<p>Buffered Chat parse sends stream=false and requires strict=true function input
+tools. Root local parse callbacks are stripped from the wire; matched arguments
+otherwise decode JSON. Generated helper header can be overridden/omitted.
+Responses parse adds no such helper header, matches namespaces/deferred
+self-namespace, and parses only final_answer or absent/null phase, not commentary
+or unknown phase. Typed-tool callbacks validate independently of wire strict flag.</p>
+<p>Responses text_format conflicts with the format key in its text object, even
+null. Local output_parser absent/undefined inherits, null disables text parsing.
+Effective extra_body input participates in latest configuration_update: plain-text
+reset disables inferred parsing, explicit parser plus reset rejects, changed schema
+requires explicit parser or null. Other parser context uses original Params,
+independent of wire extras. Buffered failed/incomplete need not follow Stream's
+completed-only final rule. Buffered Responses parse with stream=true retains its
+buffered post-parser choice, not a semantic Stream; SSE/non-model envelopes fail
+safely. Supported high-level wrapper projections remain finite, not full schema closure.</p>
+<h2 id="resource-specific-behavior">Resource-specific behavior</h2>
+<p>Method catalogues, results and mode support are in <a href="../API/">API</a>, with composed
+polling/uploads in <a href="../HELPERS/">HELPERS</a>. The following differences affect how
+applications interpret results; they do not add server policy validation.</p>
+<ul>
+<li>Responses failed/incomplete HTTP success remains a successful Response value
+  with error/incomplete_details retained. Server cancellation is distinct from
+  local I/O cancellation; completion can win. No cancellation helper invents a
+  cancelled status, polls automatically or generates a replacement.</li>
+<li>Compaction is stateless; encrypted output stays opaque/in order and its ID is
+  not an ordinary stored Response ID. Count generates no answer/stored object and
+  is not a local tokenizer. Their distinct defaults/descriptors remain; unavailable
+  nested alias/exclusion traversal fails rather than pretending to be complete.
+  Body modes exist where documented; semantic SSE is not implied.</li>
+<li>Named Responses input/message/text/format/reasoning/prompt-cache TypedDict
+  positions support omission; other tool/input/conversation/annotation/logprob
+  unions can remain JSON pass-through. Schemas, metadata and arbitrary user
+  dictionaries are not recursively pruned. Extra-body GET data is allowed; delete
+  has no named body to prune. None delete parse cannot itself prove deletion.
+  Removed SDK DELETE Accept falls back to <em>/</em>; Authorization omission is separate.</li>
+<li>Embeddings with omitted encoding_format send base64 and auto-decode string
+  vectors into native-endian IEEE float32. Explicit float/base64/null never
+  auto-decodes; original named choice, not extra_body wire override, selects it.
+  Numeric vectors stay unchanged; malformed automatic buffers/null/empty data fail
+  safely. ASCII non-alphabet bytes are ignored, final padding required, decoding
+  stops at completed padding: AAAAAA= rejects, AAAAAA==garbage gives one zero float;
+  non-ASCII rejects. Native/json maps preserve nonfinite markers; to_json emits
+  null. This differs from Chat parsed-value JSON projection and never permits
+  those markers in requests.</li>
+<li>File create extracts its source before form extra-body merge; a file key in
+  extras can coexist rather than replacing it. Structured expires_after uses
+  bracketed form fields, without invented retention. Content returns decoded
+  bytes, unlike the Python legacy wrapper; upload permission does not imply
+  download permission. Explicit Body enables progressive reading.</li>
+<li>Audio text/srt/vtt uses decoded UTF-8 text and Body materialization for supported
+  normal/raw/header-raw/Body paths, not the generic text path's legacy cap.
+  Unknown formats use non-strict base fallback.
+  Voice create requires name+audio_sample+consent or name+prompt+type before
+  credentials/HTTP, without extra enum/account-policy validation. Base64 image
+  output remains a wire string, not an image decoder/player.</li>
+<li>Polling returns terminal models even on failed/cancelled status; inspect data.
+  Files wait checks retrieval errors, elapsed time, then subsequent terminal
+  status; a subsequent terminal response can still time out. Vector-store maximum
+  wait starts after create/upload/attach, zero prevents the first poll, and an
+  in-flight terminal result can survive clock expiry. Batch max wait is an explicit
+  Erlang extension. Only an explicitly supplied interval sets a custom-interval
+  header. Request overrides in creation
+  apply only there, not every poll. Full intervals/zero/default rules are in HELPERS.</li>
+<li>Bulk upload ordinary errors finish the queued uploads under the sync mapping;
+  cancellation/Client close starts no new uploads and confirms active cleanup.
+  Mailbox receive only handles its own aliases/monitors. Parent/composite IDs
+  validate before source opening/credentials/HTTP, intentionally earlier than Python.
+  upload_summary preserves original error, confirmed File IDs, unknown outcomes
+  and local cleanup status. No batch create follows upload failure; no remote rollback.</li>
+<li>Grader content supports singular/array text/image/audio variants. Optional image
+  detail stays unset by default, null only when missing defaults are requested;
+  no invented auto value. Vector-store content is a JSON Page, not File bytes.</li>
+<li>Conversation children require explicit deletion before parent. Skill default version must change before its
+  deletion; parent deletion may cascade but is not a per-child delete check.
+  Project archive is not deletion. No implicit grants, policy restoration or
+  remote rollback occurs. Issued secrets are private data; issuance alone does
+  not open a session or invent a revoke operation.</li>
+<li>Platform None casts yield null independently of successful body format; legacy
+  binary wrappers map to bytes plus existing raw/Body. Ordinary completion SSE
+  uses the shared Stream; repeated parse shares the cursor. Model output_text is
+  not a generic platform accessor. HTTP SDP uses raw SDP if session is omitted,
+  multipart for explicit null/present session. Computed Content-Type wins;
+  caller Accept can override/omit. No WebRTC media engine is included.</li>
+<li>Administrative auth is explicit even when a project-role path omits
+  /organization; regular callbacks do not run. External-key creation uses its
+  pinned alternative presence groups before credentials/HTTP. Certificate POST
+  Pages retain their method/body on continuation; usage/cost arrays can be model
+  values rather than Pages. Local success is not proof of remote privileges,
+  persistence or cleanup.</li>
+</ul>
+<h2 id="webhook-verification">Webhook verification</h2>
+<p>Verification uses the Client's immutable secret snapshot, including after HTTP
+close, without API-key callbacks/network. Explicit secret, even empty, overrides;
+absent/null/undefined inherits. Original UTF-8 payload bytes and ordered header
+pairs are required, not re-encoded JSON. Required header names are case-insensitive,
+first matching pair wins. Tolerance is integer seconds, default 300; inclusive
+Now±tolerance accepts, zero means current second and negative rejects all.
+Current timestamp parsing accepts signs/whitespace/leading zeroes, Unicode decimal
+digits and underscores; <strong>original text</strong> is used in signing. Stricter parsing is
+not implemented by this documentation change.</p>
+<p>Signed bytes join ID, original timestamp and body with dots. A whsec_ secret
+uses the existing permissive Base64 suffix decoder (ignored non-alphabet ASCII,
+surplus padding); malformed encoding is an input error. HMAC-SHA256/Base64 checks
+whitespace-split candidates in order after stripping a leading v1, per candidate;
+bare/other-version candidates are still compared. Equal-length ASCII content
+uses crypto:hash_equals/2; a reached non-ASCII candidate is an input error.
+Mismatch/window/timestamp failure is invalid_webhook_signature; missing/malformed
+inputs or unknown options invalid_argument, never private diagnostics. This is
+local verification, not unwrap, typed events, an HTTP receiver or proof of delivery.</p>
+<h2 id="raw-realtime-websockets">Raw Realtime WebSockets</h2>
+<p><code>openai_realtime:connect/2</code> opens the stable raw Realtime connection immediately,
+requiring a live Client config snapshot. Opening from a closed HTTP Client is an
+Erlang restriction. No deferred manager queue, typed event engine or reconnect.
+Connection lifetime is independent once opened; use the canonical ownership rules.</p>
+<h3 id="routing-and-authentication">Routing and authentication</h3>
+<p>Absent/null/undefined websocket_base_url derives from effective HTTP base/residency;
+empty constructor value yields relative routing, while copy empty/null/undefined
+inherits. A region conflicts with explicit non-null WS override, including empty,
+before normalization; regional copy clears inherited override. Explicit HTTPS/WSS
+selects its own credential destination, HTTPS becomes WSS; trailing slashes are
+stripped and /realtime appended before query. Relative nonempty URLs, WS/HTTP,
+userinfo/fragment and literal/encoded dot segments reject. No HTTP foreign-origin
+policy is applied to this explicitly configured destination. Handshake redirects
+are not followed/replayed; failure uses the HTTP error layer.</p>
+<p>WS defaults shallow-merge logical query with HTTP encoding, selected URL query
+overrides encoded keys, then per-call extra_query retires whole same-named defaults
+and overrides URL. Per-call null is blank and arrays repeat keys; default arrays
+use brackets. Ordered repetitions remain; ambiguous omit/undefined repeats reject.</p>
+<p>Bearer selection is independent of URL. Callback runs once at opening, even for
+Authorization override/omit, with the shared safe worker; admin never falls back.
+An empty callback/admin-only Client can reach the endpoint without Authorization,
+as pinned Realtime does. Platform/account/custom defaults then connection headers
+follow normal merge/omit rules; one final Authorization or none. Handshake secret
+configuration is discarded after upgrade. Provider/workload/X.509 auto-auth is absent.</p>
+<h3 id="budgets-and-outcomes">Budgets and outcomes</h3>
+<p>The fixed network-opening budget is 10000ms after callback, covering DNS/TCP/TLS/
+upgrade without progress resets. Optional total_timeout_ms starts at invocation
+and includes config/callback/startup/network; supervision queue waiting cannot be
+preempted. Config lookup retains 1000ms, worker registration/init 2000ms budgets.
+HTTP phase timeout/max_retries is not WS policy; callback without total can wait
+indefinitely until lifecycle cancellation.</p>
+<p>Send acknowledgement has a 10000ms queue/transport budget; one application send
+is in flight. Matching send completion means transport return, not peer receipt.
+Timeout/error closes the session without retry, even if bytes were already sent.
+A 12000ms caller guard aborts an unresponsive driver without claiming cleanup.
+Receive defaults unbounded; milliseconds/null/zero are extensions. The driver
+makes absolute timeout decisions and leaves undelivered data queued rather than
+losing late replies to a separate caller timer.</p>
+<p>Close defaults code 1000/empty UTF-8 reason, validates codes and ≤123 reason bytes.
+Peer-handshake budget is 10000ms, then separate 2000ms cleanup; shutdown skips
+peer wait. Active success needs worker/Gun termination and marked driver DOWN;
+unmarked failure is not success, dead close no-op no historical proof. Other
+operations fail safely while closing. Normal close returns closed with available
+ws_close code/reason; abnormal transport returns connection_error, preserving
+available close details without inventing them. Protocol/API error messages remain
+received data, not automatic transport failure or reconnection policy.</p>
+<p>Fixed limits: one message 1 MiB, incoming queue 16 messages/1 MiB, admitted outgoing
+queue 8 messages/1 MiB including in-flight work. Oversized/full outgoing work
+rejects without closing. Incoming message/queue overflow closes transport, fails
+waiters, retains already accepted bounded bytes for owner reads, then reports
+terminal error until explicit close. No silent drop/truncation. Credits replenish
+on consumption/closing; socket/in-flight data can overshoot queue budget, and
+mailboxes/parser/VM memory are not bounded. These are explicit Erlang restrictions,
+not Python's unbounded max_size or native WebSocket high-water semantics.</p>
+<p>websocket_connection_options must be empty; compression/extensions/subprotocol,
+proxy and transport mTLS reject before callback/network. Verified CA/hostname
+remains mandatory. Gun assembles messages and handles ping/pong; complete
+fragmentation/heartbeat/pong-timeout parity is unverified. No typed iterator,
+automatic reconnect/replay, cookies or other WS namespaces are implied.</p>
+<h2 id="remaining-limitations">Remaining limitations</h2>
+<p>The implemented method list is in the <a href="../PYTHON-ERLANG-API-MAPPING/">mapping</a>,
+not a promise of full pinned schema/Pydantic or positive live parity. Finite model
+coercion, named-view collisions, Page formatting/truthiness, timestamp/Retry-After
+leniency and charset aliases retain their current behavior. Optional codecs and
+buffered limits remain CAP-0041/CAP-0042 boundaries. CONNECT write validation and
+direct blocked-TLS cleanup remain separate CAP-0039/CAP-0040 concerns.</p>
+<p>Typed Realtime events/helpers/reconnect, webhook unwrap/event models, a dedicated
+Azure OpenAI client, native executable/MFA discovery and provider/workload WSS
+authentication are not implemented. Supplying credential callbacks is separate.
+No planned interface should be treated as an available call.</p>
+<p>Positive service coverage can require permissions, real consent recordings,
+cloud metadata/roles or an available endpoint. Deprecated operations excluded from
+the first release are recorded in <a href="../RELEASE_NOTES/">release notes</a>; complete
+reproduction of deprecated pinned SDK APIs is no longer a first-release goal.
+Historical evidence remains history, not positive coverage of the new release scope. Upload success does not establish download;
+completed-before-cancel does not establish cancellation; empty lists do not prove
+nonempty-list data behavior. Stored-lifecycle/attribute-consistency investigations
+do not justify a server-cause assumption or an SDK workaround. Historical local,
+reference and live evidence remain separate; these text changes close no live gap.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../API/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Public API reference">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Public API reference
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../CONTRIBUTING/" class="md-footer__link md-footer__link--next" aria-label="Next: Contributing">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Contributing
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 <a href="https://scalicon.com/">Scalicon Inc.</a>
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/scalicon/openai-erlang" target="_blank" rel="noopener" title="OpenAI Erlang SDK on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.top","navigation.footer","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

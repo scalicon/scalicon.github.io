@@ -1,0 +1,1821 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/HELPERS/">
+      
+      
+      
+      
+        <link rel="prev" href="../CONTRIBUTING/">
+      
+      
+        <link rel="next" href="../PYTHON-ERLANG-API-MAPPING/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.4">
+    
+    
+      
+        <title>Public helpers - OpenAI Erlang SDK</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=False:300,300i,400,400i,500,500i,700,700i%7CFalse:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"False";--md-code-font:"False"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/brand.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OpenAI Erlang SDK" class="md-header__button md-logo" aria-label="OpenAI Erlang SDK" data-md-component="logo">
+      
+  <img src="../../assets/scalicon-logo.svg" alt="OpenAI Erlang SDK">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenAI Erlang SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Public helpers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        
+<a href="https://github.com/scalicon/openai-erlang" title="Open repository on GitHub" class="md-source">
+  <div class="md-source__icon md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg></div>
+  <div class="md-source__repository">
+    GitHub
+    <ul class="md-source__facts">
+      
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="0 stars">0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="0 forks">0</li>
+      
+    </ul>
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenAI Erlang SDK" class="md-nav__button md-logo" aria-label="OpenAI Erlang SDK" data-md-component="logo">
+      
+  <img src="../../assets/scalicon-logo.svg" alt="OpenAI Erlang SDK">
+
+    </a>
+    OpenAI Erlang SDK
+  </label>
+  
+    <div class="md-nav__source">
+      
+<a href="https://github.com/scalicon/openai-erlang" title="Open repository on GitHub" class="md-source">
+  <div class="md-source__icon md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg></div>
+  <div class="md-source__repository">
+    GitHub
+    <ul class="md-source__facts">
+      
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="0 stars">0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="0 forks">0</li>
+      
+    </ul>
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OpenAI Erlang SDK
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LICENSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Apache License
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Docs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRACTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public contracts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public helpers
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public helpers
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#shared-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Shared rules
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#buffered-structured-parsing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Buffered structured parsing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responses-sse-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Responses SSE streams
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Responses SSE streams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#typed-text-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Typed text format
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#streaming-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Streaming retrieve
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat-streaming-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chat streaming helpers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#polling-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Polling comparison
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Files processing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chunked-uploads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chunked uploads
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vector-store-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Vector-store workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iteration-and-lifetime-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Iteration and lifetime helpers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pure-accumulators" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pure accumulators
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runnable-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runnable examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PYTHON-ERLANG-API-MAPPING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python and Erlang API mapping
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release notes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TRANSPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transport dependencies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Client examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#shared-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Shared rules
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#buffered-structured-parsing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Buffered structured parsing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responses-sse-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Responses SSE streams
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Responses SSE streams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#typed-text-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Typed text format
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#streaming-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Streaming retrieve
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat-streaming-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chat streaming helpers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#polling-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Polling comparison
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Files processing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chunked-uploads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chunked uploads
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vector-store-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Vector-store workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iteration-and-lifetime-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Iteration and lifetime helpers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pure-accumulators" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pure accumulators
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runnable-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runnable examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="public-helpers">Public helpers</h1>
+<p>Public workflows built on the <a href="../API/">resource and common SDK APIs</a>. These
+functions compose requests, iteration, parsing or resource lifetime. Basic
+Client/auth operations, Response parsing/accessors, Body readers, Stream pulls
+and Page accessors remain in API.md. A name containing <code>parse</code>, <code>stream</code> or
+<code>fold</code> alone does not determine the classification: <code>files:retrieve_content</code>
+performs one direct HTTP operation.</p>
+<ul>
+<li><a href="#buffered-structured-parsing">Buffered structured parsing</a></li>
+<li><a href="#responses-sse-streams">Responses SSE streams</a></li>
+<li><a href="#chat-streaming-helpers">Chat streaming helpers</a></li>
+<li><a href="#polling-comparison">Polling comparison</a></li>
+<li><a href="#files-processing">Files processing</a></li>
+<li><a href="#chunked-uploads">Chunked uploads</a></li>
+<li><a href="#vector-store-workflows">Vector-store workflows</a></li>
+<li><a href="#iteration-and-lifetime-helpers">Iteration and lifetime helpers</a></li>
+<li><a href="#pure-accumulators">Pure accumulators</a></li>
+</ul>
+<h2 id="shared-rules">Shared rules</h2>
+<p>Examples require a started <code>openai</code> application and an open <code>Client</code>
+created as shown in <a href="../API/#openainew1">Client setup</a>. <code>Params</code> means a
+caller-supplied valid parameter map for that method; IDs must name accessible
+resources, paths must exist, and download directories must already exist.
+Examples are independent, not one sequence to run against the same objects.
+They can create chargeable remote resources; local cleanup never implies
+remote deletion. No examples execute tools automatically.</p>
+<p>Helpers return safe <code>{error, openai:error()}</code> tuples for SDK failures unless
+otherwise stated. Application iteration callback exceptions propagate when
+cleanup succeeds; Body cleanup failure has the exception behavior described
+under <a href="#iteration-and-lifetime-helpers">iteration and lifetime helpers</a>.
+Validators instead produce a safe <code>validator_failed</code>. HTTP
+status/transport errors retain the shared <a href="../API/#error-values">error contract</a>.
+Use the core metadata accessor for the returned Response/Page/Body/Stream;
+polling returns metadata from the terminal retrieve, not the initial create.
+Read Stream metadata before close and Body metadata before release. Immutable
+models survive local cleanup; a repeated raw/Body parse follows the stored
+wrapper's cache/cursor rules, not a new helper invocation.
+Each underlying request uses Client retry/timeout policy unless the specific
+helper accepts an override. Polling is additional HTTP, not a retry; no helper
+restarts an entire failed workflow. Do not infer arbitrary normal/raw/Body mode
+support from a direct method: the restrictions below are intentional.</p>
+<p>The <a href="../PYTHON-ERLANG-API-MAPPING/">mapping</a> lists public resource
+workflows, iteration helpers and accumulators separately from direct operations
+and common SDK primitives. The pinned Python SDK is an external
+behavioral reference, not an Erlang runtime dependency. Implementation,
+local/reference coverage and positive live coverage are distinct.</p>
+<h2 id="buffered-structured-parsing">Buffered structured parsing</h2>
+<table>
+<thead>
+<tr>
+<th>Public function</th>
+<th>Counterpart / result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai_chat_completions:parse/2,3</code></td>
+<td><code>chat.completions.parse</code>; normal immutable Response</td>
+</tr>
+<tr>
+<td><code>openai_beta_chat_completions:parse/2,3</code></td>
+<td>Beta alias of the same implementation</td>
+</tr>
+<tr>
+<td><code>openai_responses:parse/2,3</code></td>
+<td><code>responses.parse</code>; normal immutable Response</td>
+</tr>
+</tbody>
+</table>
+<p>Each resource exports <code>parse(Client, Params)</code> and <code>parse(Client, Params, Options)</code>.
+Client has type <code>openai:client()</code>; Params/Options use the module's exported
+<code>parse_params()</code>/<code>parse_options()</code> types (beta reuses Chat's types). Both return
+<code>{ok, openai_response:response() | openai_body:body()} | {error, openai:error()}</code>.
+Chat Params reuse create fields except <code>stream</code>; Responses adds <code>text_format</code>
+and local <code>output_parser</code>. Options reuse request extras, retry/timeout and Body
+limits. Default modes are <code>parsed_chat_completion</code> and <code>parsed_responses</code>.
+The core <a href="../API/#response-values">parsed value accessor</a> reads the separate
+derived values; it is not another create/validation workflow.</p>
+<p>A descriptor is <code>#{name := binary(), schema := map(), parse := Validator}</code>.
+Validator receives original text/arguments bytes and returns <code>{ok, Value}</code> or
+<code>{error, Reason}</code>. The application owns validation; no schema validator, class
+inference or hidden JSON-type conversion is installed.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">#{</span>
+<span class="w">    </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"object"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&lt;&lt;</span><span class="s">"properties"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"ok"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"boolean"</span><span class="o">&gt;&gt;</span><span class="p">}},</span>
+<span class="w">    </span><span class="o">&lt;&lt;</span><span class="s">"required"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span><span class="o">&lt;&lt;</span><span class="s">"ok"</span><span class="o">&gt;&gt;</span><span class="p">],</span>
+<span class="w">    </span><span class="o">&lt;&lt;</span><span class="s">"additionalProperties"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span>
+<span class="p">},</span>
+<span class="nv">Validate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">fun</span><span class="p">(</span><span class="nv">Bytes</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nn">json</span><span class="p">:</span><span class="nf">decode</span><span class="p">(</span><span class="nv">Bytes</span><span class="p">)</span><span class="w"> </span><span class="k">of</span>
+<span class="w">        </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"ok"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="n">true</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">ParsedValue</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">ParsedValue</span><span class="p">};</span>
+<span class="w">        </span><span class="p">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="n">invalid</span><span class="p">}</span>
+<span class="w">    </span><span class="k">end</span>
+<span class="k">end</span><span class="p">,</span>
+<span class="nv">TextFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">#{</span><span class="n">name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"flag"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">schema</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">Schema</span><span class="p">,</span><span class="w"> </span><span class="n">parse</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">Validate</span><span class="p">},</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Response</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">parse</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-6-luna"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Return ok=true."</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">text_format</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">TextFormat</span><span class="p">}</span>
+<span class="p">),</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">values</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="nv">Values</span><span class="p">}}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">parsed</span><span class="p">(</span><span class="nv">Response</span><span class="p">).</span>
+<span class="c">%% Example Values: [{[&lt;&lt;"output"&gt;&gt;,0,&lt;&lt;"content"&gt;&gt;,0,&lt;&lt;"text"&gt;&gt;],</span>
+<span class="c">%%                   #{&lt;&lt;"ok"&gt;&gt; =&gt; true}}]. Indices follow actual wire order.</span>
+</code></pre></div>
+<p>Chat uses <code>response_format =&gt; {typed, TextFormat}</code>. Responses <code>output_parser =&gt; Fun</code>
+overrides only local parsing; <code>null</code> disables it, and <code>undefined</code> inherits the
+descriptor's <code>parse</code> callback.
+It is never sent. A plain JSON format map does not imply typed parsing.
+Strict function tools may carry a root <code>parse =&gt; Validator</code>, stripped from the
+wire; without it, matching strict arguments use JSON decoding. Tools never execute.</p>
+<p>For example, using descriptor <code>TextFormat</code> above and valid Chat <code>messages</code>/<code>model</code>,
+<code>openai_chat_completions:parse(Client, ChatParams#{response_format =&gt; {typed, TextFormat}})</code>
+creates one completion. <code>openai_beta_chat_completions:parse(Client, ChatParams)</code>
+is the same helper implementation under the beta facade; it does not add a
+second operation unless the caller invokes both. Normal parsing uses one POST
+(<code>/chat/completions</code> or <code>/responses</code>), then local validation. Explicit repeated
+parse on parsed-raw never sends another POST.</p>
+<p>Validator failures return safe <code>validator_failed</code>, without their private reason.
+Successful validator strings and object keys must be valid UTF-8, recursively;
+invalid or truncated sequences also return <code>validator_failed</code> and are not cached.
+Paths use binary keys/zero-based array positions identifying original text or
+arguments. Derived false/0/empty/null values are retained. <code>to_map</code>/<code>to_json</code>
+retain original server extras, not injected parsed members.</p>
+<p><strong>New parsed-raw differs from older raw methods:</strong> <code>{raw, parsed_responses}</code> or
+<code>{raw, parsed_chat_completion}</code> returns Body with fully buffered bytes and lazy
+validation. Chat also has <code>{body, parsed_chat_completion}</code> for lazy HTTP reading.
+There is no <code>openai_responses:parse/2,3</code> Body wrapper or typed SSE parse helper.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">ParsedRawBody</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">parse</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="nv">Params</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">response_mode</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">raw</span><span class="p">,</span><span class="w"> </span><span class="n">parsed_responses</span><span class="p">}}</span>
+<span class="p">),</span>
+<span class="k">try</span>
+<span class="w">    </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">ParsedResponse</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_body</span><span class="p">:</span><span class="nf">parse</span><span class="p">(</span><span class="nv">ParsedRawBody</span><span class="p">),</span>
+<span class="w">    </span><span class="c">% cached success; no HTTP/validator repeat</span>
+<span class="w">    </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">ParsedResponse</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_body</span><span class="p">:</span><span class="nf">parse</span><span class="p">(</span><span class="nv">ParsedRawBody</span><span class="p">),</span>
+<span class="w">    </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Bytes</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_body</span><span class="p">:</span><span class="nf">content</span><span class="p">(</span><span class="nv">ParsedRawBody</span><span class="p">),</span>
+<span class="w">    </span><span class="nv">Metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_body</span><span class="p">:</span><span class="nf">metadata</span><span class="p">(</span><span class="nv">ParsedRawBody</span><span class="p">)</span>
+<span class="k">after</span>
+<span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_body</span><span class="p">:</span><span class="nf">release</span><span class="p">(</span><span class="nv">ParsedRawBody</span><span class="p">)</span>
+<span class="k">end</span><span class="p">.</span>
+</code></pre></div>
+<p><code>openai_body:close/1</code> and <code>openai:close/1</code> preserve complete cache/success until release;
+materialized Response values survive release. Failed validation is not cached;
+explicit parse retries validation only. Partial reading never enables replay.
+The <code>raw_bytes</code> and <code>decoded_bytes</code> keys in the request <code>body_limits</code> map apply both to explicit parsed-raw
+and to parsed-raw selected by the exact <code>true</code> raw header, including gzip bodies.
+Invalid limits return <code>invalid_argument</code> before credential callbacks or HTTP.
+See <a href="../CONTRACTS/#structured-parsing">contracts</a> and the
+<a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/structured_parse.erl">runnable example</a>.</p>
+<h2 id="responses-sse-streams">Responses SSE streams</h2>
+<p><code>openai_responses:stream(Client, Params)</code> and <code>stream(Client, Params, Options)</code>
+return <code>{ok, openai_stream:stream()} | {error, openai:error()}</code>. This call opens
+the request immediately; Python's manager defers opening until context entry.
+No separate Erlang manager process is needed. The helper requires
+<code>model</code> and <code>input</code> for a new response. Alternatively supply <code>response_id</code> to
+retrieve a stored stream, with optional <code>include</code>, <code>include_obfuscation</code>,
+<code>starting_after</code>, <code>tools</code> and <code>text_format</code>. Do not mix new-response parameters
+with <code>response_id</code>. The helper filters its cursor locally after accumulation;
+ordinary streaming <code>retrieve</code> sends <code>starting_after</code> to the server. Neither reconnects.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Stream</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">stream</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-6-luna"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Reply briefly."</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">}</span>
+<span class="p">),</span>
+<span class="k">try</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nn">openai_responses_stream</span><span class="p">:</span><span class="nf">get_final_response</span><span class="p">(</span><span class="nv">Stream</span><span class="p">)</span><span class="w"> </span><span class="k">of</span>
+<span class="w">        </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Response</span><span class="p">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">output_text</span><span class="p">(</span><span class="nv">Response</span><span class="p">);</span>
+<span class="w">        </span><span class="p">{</span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="nv">Error</span><span class="p">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nn">maps</span><span class="p">:</span><span class="nb">get</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span><span class="w"> </span><span class="nv">Error</span><span class="p">)</span>
+<span class="w">    </span><span class="k">end</span>
+<span class="k">after</span>
+<span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_stream</span><span class="p">:</span><span class="nf">close</span><span class="p">(</span><span class="nv">Stream</span><span class="p">)</span>
+<span class="k">end</span><span class="p">.</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai_responses_stream:until_done(Stream)</code></td>
+<td><code>ok \| {error, Error}</code>; drains the same cursor</td>
+</tr>
+<tr>
+<td><code>openai_responses_stream:get_final_response(Stream)</code></td>
+<td><code>{ok, Response} \| {error, Error}</code>; requires completed</td>
+</tr>
+</tbody>
+</table>
+<p><code>response.failed</code> and <code>response.incomplete</code> are delivered as events, followed
+by <code>eos</code>; they are not completion. Without <code>response.completed</code>, the final
+helper returns <code>response_not_completed</code>. Transport/decode errors remain
+separate. Metadata belongs to the opening HTTP request; read it before close.
+Draining never closes or deletes a stored Response automatically, so retain
+the <code>try/after</code> below even after a successful final result.</p>
+<p>Events use binary JSON keys. Text/function delta wrappers add <code>snapshot</code>, text
+done adds <code>parsed</code>, and completed carries the parsed response map. Locally use
+<code>openai_response:construct(EventMap, stream_event)</code> with existing <code>to_map/1,2</code>
+and <code>to_json/1,2</code>; this maps event model helpers without an HTTP request.
+Its metadata status is <code>undefined</code>, not an invented server status. Streaming
+final values carry real opening metadata but <code>body/1</code> rejects them: an event
+value is not a buffered copy of the original SSE HTTP body.</p>
+<p>Optional <code>text_format</code> is <code>#{name =&gt; Name, schema =&gt; StrictSchema, parse =&gt; Validator}</code>.
+The application supplies the supported strict schema and
+<code>fun((UTF8Bytes) -&gt; {ok, JSONValue} | {error, Reason})</code> implementing validation,
+coercion and defaults. SDK does not validate arbitrary JSON Schema. Only schema
+is sent; conflicts with the <code>&lt;&lt;"format"&gt;&gt;</code> key in the <code>&lt;&lt;"text"&gt;&gt;</code> object are rejected. Callback failures become safe
+<code>validator_failed</code>, without reason/text. Final-answer/null/missing phase is
+parsed; commentary is not. Strict function arguments use JSON decoding; a local
+<code>parse</code> callback on a typed tool supplies application validation, independently
+of its wire <code>strict</code> flag. Tools are never executed.</p>
+<p>The high-level helper skips only the confirmed service keepalive; raw preserves
+it. This is an explicit <a href="../CONTRACTS/#responses-completion-and-heartbeat">difference from pinned Python</a>,
+not a generic unknown-event filter.</p>
+<p>Options reuse phase timeout, optional total deadline, retries and extras;
+<code>stream_limits</code> optionally sets nonnegative <code>line_bytes</code>, <code>event_bytes</code>,
+<code>snapshot_bytes</code> or <code>null</code>, with no default byte cap. See
+<a href="../CONTRACTS/#event-streams">stream contracts</a> for limits, errors and lifecycle.
+Python counterparts: <a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_streaming.py">raw Stream</a>,
+<a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/lib/streaming/responses/_responses.py">Responses stream/state</a>.</p>
+<h3 id="typed-text-format">Typed text format</h3>
+<p>The application validates the decoded value; supplying a schema alone does not
+install a validator.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">#{</span>
+<span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Answer"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">schema</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"object"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"properties"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"value"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"string"</span><span class="o">&gt;&gt;</span><span class="p">}},</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"required"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span><span class="o">&lt;&lt;</span><span class="s">"value"</span><span class="o">&gt;&gt;</span><span class="p">],</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"additionalProperties"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="n">parse</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">fun</span><span class="p">(</span><span class="nv">Bytes</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nn">json</span><span class="p">:</span><span class="nf">decode</span><span class="p">(</span><span class="nv">Bytes</span><span class="p">)</span><span class="w"> </span><span class="k">of</span>
+<span class="w">            </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"value"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="nv">Value</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Data</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="n">map_size</span><span class="p">(</span><span class="nv">Data</span><span class="p">)</span><span class="w"> </span><span class="o">=:=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">is_binary</span><span class="p">(</span><span class="nv">Value</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Data</span><span class="p">};</span>
+<span class="w">            </span><span class="p">_</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="p">{</span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="n">invalid_answer</span><span class="p">}</span>
+<span class="w">        </span><span class="k">end</span>
+<span class="w">    </span><span class="k">end</span>
+<span class="p">},</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Stream</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">stream</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-6-luna"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Return value OK."</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">text_format</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">Format</span><span class="p">,</span>
+<span class="w">        </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">),</span>
+<span class="k">try</span>
+<span class="w">    </span><span class="nn">openai_responses_stream</span><span class="p">:</span><span class="nf">get_final_response</span><span class="p">(</span><span class="nv">Stream</span><span class="p">)</span>
+<span class="k">after</span>
+<span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_stream</span><span class="p">:</span><span class="nf">close</span><span class="p">(</span><span class="nv">Stream</span><span class="p">)</span>
+<span class="k">end</span><span class="p">.</span>
+</code></pre></div>
+<h3 id="streaming-retrieve">Streaming retrieve</h3>
+<p>Use an accessible stored Response ID. This helper accumulates first, then
+filters events locally; it still needs the original lifecycle events.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Stream</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">stream</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">response_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">StoredID</span><span class="p">,</span><span class="w"> </span><span class="n">starting_after</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">}</span>
+<span class="p">),</span>
+<span class="k">try</span>
+<span class="w">    </span><span class="nv">NextEvent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_stream</span><span class="p">:</span><span class="nf">next</span><span class="p">(</span><span class="nv">Stream</span><span class="p">),</span>
+<span class="w">    </span><span class="p">{</span><span class="nv">NextEvent</span><span class="p">,</span><span class="w"> </span><span class="nn">openai_responses_stream</span><span class="p">:</span><span class="nf">get_final_response</span><span class="p">(</span><span class="nv">Stream</span><span class="p">)}</span>
+<span class="k">after</span>
+<span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_stream</span><span class="p">:</span><span class="nf">close</span><span class="p">(</span><span class="nv">Stream</span><span class="p">)</span>
+<span class="k">end</span><span class="p">.</span>
+</code></pre></div>
+<p>The <a href="../../examples/#responses-sse">runnable local example</a> demonstrates
+all three with fake credentials and saved captures.</p>
+<h2 id="chat-streaming-helpers">Chat streaming helpers</h2>
+<p><code>openai_chat_completions:stream(Client, Params[, Options])</code> opens a high-level
+Chat event cursor. Omit the <code>stream</code> parameter: this helper sets it itself.
+<code>openai_stream:next/1</code> returns <code>{ok, EventMap}</code>, <code>eos</code>, or a safe error tuple.
+<code>openai_chat_completions_stream:until_done/1</code> drains and returns <code>{ok, Cursor}</code>;
+<code>get_final_completion/1</code> drains and returns <code>{ok, Response}</code> or an error.
+<code>current_completion_snapshot/1</code> reads the current immutable snapshot without
+draining. <code>close/1</code> aliases <code>openai_stream:close/1</code>. Close cursors in <code>try/after</code>.
+Chat named top-level parameters accept atom/binary spellings; nested JSON
+message/tool fields use binary keys, as in the resource examples.</p>
+<p>Typed <code>response_format</code> is <code>{typed, #{name := binary(), schema := map(),
+parse := fun((binary()) -&gt; {ok, JSONValue} | {error, term()})}}</code>. The schema is
+sent with <code>strict=true</code>; the application callback validates final content and
+returns its parsed value. Partial JSON snapshots do not invoke this callback
+and do not claim schema validity. No Pydantic or JSON Schema validator is built in.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Format</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="p">{</span><span class="n">typed</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Flag"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">schema</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"object"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"properties"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"ok"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"boolean"</span><span class="o">&gt;&gt;</span><span class="p">}},</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"required"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span><span class="o">&lt;&lt;</span><span class="s">"ok"</span><span class="o">&gt;&gt;</span><span class="p">],</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"additionalProperties"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">parse</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">fun</span><span class="p">(</span><span class="nv">Bytes</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="nn">json</span><span class="p">:</span><span class="nf">decode</span><span class="p">(</span><span class="nv">Bytes</span><span class="p">)</span><span class="w"> </span><span class="k">of</span>
+<span class="w">                </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"ok"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="nv">Flag</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Value</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="nb">is_boolean</span><span class="p">(</span><span class="nv">Flag</span><span class="p">),</span><span class="w"> </span><span class="n">map_size</span><span class="p">(</span><span class="nv">Value</span><span class="p">)</span><span class="w"> </span><span class="o">=:=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Value</span><span class="p">};</span>
+<span class="w">                </span><span class="p">_</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="p">{</span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="n">invalid_answer</span><span class="p">}</span>
+<span class="w">            </span><span class="k">end</span>
+<span class="w">        </span><span class="k">end</span>
+<span class="w">    </span><span class="p">}},</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Stream</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_chat_completions</span><span class="p">:</span><span class="nf">stream</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="nv">Params</span><span class="p">#{</span><span class="n">response_format</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">Format</span><span class="p">}),</span>
+<span class="k">try</span>
+<span class="w">    </span><span class="nn">openai_chat_completions_stream</span><span class="p">:</span><span class="nf">get_final_completion</span><span class="p">(</span><span class="nv">Stream</span><span class="p">)</span>
+<span class="k">after</span>
+<span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_stream</span><span class="p">:</span><span class="nf">close</span><span class="p">(</span><span class="nv">Stream</span><span class="p">)</span>
+<span class="k">end</span><span class="p">.</span>
+</code></pre></div>
+<p>Strict function tools are parsed as JSON; an optional atom <code>parse</code> callback on
+a binary-keyed strict function tool supplies application validation and is never
+sent over HTTP. Tools are not executed. Invalid validators produce
+<code>validator_failed</code>; typed <code>length</code>/<code>content_filter</code> finishes produce
+<code>length_finish_reason</code>/<code>content_filter_finish_reason</code>, with an optional immutable
+<code>completion</code> on the Error. EOF alone does not assert model completion.</p>
+<p>For offline accumulation, <code>new(Format, Tools) -&gt; {ok, State}</code>, then
+<code>handle_chunk(State, Chunk) -&gt; {ok, NewState, Events}</code> on
+<code>openai_chat_completions_stream</code>; snapshot/final helpers also accept this state.
+This pure API does not create HTTP metadata or establish transport completion.</p>
+<h2 id="polling-comparison">Polling comparison</h2>
+<p>All intervals and maximum waits below are milliseconds. Polling does not add an
+HTTP deadline or delete remote objects. Inspect returned terminal data; a returned
+failed resource is not a successful processing outcome.</p>
+<table>
+<thead>
+<tr>
+<th>Helper</th>
+<th>Interval / default</th>
+<th>Maximum wait / zero</th>
+<th>Terminal failure</th>
+<th>Request overrides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai_files:wait_for_processing/2,3</code></td>
+<td><code>poll_interval_ms</code>, 5000</td>
+<td><code>max_wait_ms</code>, 1800000; zero still retrieves initially and can wait/retrieve again before checking elapsed time</td>
+<td><code>error</code>/<code>deleted</code> returned as Response</td>
+<td>Poll settings only; HTTP uses Client policy.</td>
+</tr>
+<tr>
+<td><code>openai_vector_stores_files:poll/2,3</code></td>
+<td>Explicit interval, otherwise first server hint or 1000</td>
+<td>Optional <code>max_wait_ms</code>, unbounded by default; zero sends no poll GET</td>
+<td>Non-<code>in_progress</code> status returned, including failed/cancelled</td>
+<td>Poll settings only; create-and-poll HTTP overrides apply to creation only.</td>
+</tr>
+<tr>
+<td><code>openai_vector_stores_file_batches:poll/2,3</code></td>
+<td>Explicit interval, otherwise first server hint or 1000</td>
+<td>Optional <code>max_wait_ms</code>, unbounded by default (Erlang extension); zero sends no poll GET</td>
+<td>Stops when the <code>&lt;&lt;"in_progress"&gt;&gt;</code> value in the <code>&lt;&lt;"file_counts"&gt;&gt;</code> object is zero; inspect failed counts/status</td>
+<td>Poll settings only; create-and-poll HTTP overrides apply to creation only.</td>
+</tr>
+</tbody>
+</table>
+<p>Vector-store maximum waits bound the loop/sleep, not an in-flight HTTP request.
+Only an explicitly supplied vector-store interval sets the custom poll
+header. Client close interrupts waiting. Upload-and-poll workflows have their own
+finite option sets; they do not forward arbitrary request overrides to every GET.
+See the individual sections for ordering, errors and remote ownership.</p>
+<h2 id="files-processing">Files processing</h2>
+<p><code>openai_files:wait_for_processing(Client, FileID[, PollOptions])</code> maps Python
+<code>client.files.wait_for_processing</code>. It initially calls <code>openai_files:retrieve/2,3</code>,
+then additional GETs while processing remains nonterminal. It returns
+<code>{ok, Response}</code>, including terminal <code>error</code>/<code>deleted</code>; inspect status rather
+than assuming indexing succeeded. It does not create or delete a File.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">File</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_files</span><span class="p">:</span><span class="nf">wait_for_processing</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="nv">FileID</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">poll_interval_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span><span class="w"> </span><span class="n">max_wait_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1800000</span><span class="p">}</span>
+<span class="p">),</span>
+<span class="nv">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">maps</span><span class="p">:</span><span class="nb">get</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"status"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">to_map</span><span class="p">(</span><span class="nv">File</span><span class="p">)).</span>
+</code></pre></div>
+<p>Poll options: <code>poll_interval_ms =&gt; non_neg_integer()</code> (5000 default),
+<code>max_wait_ms =&gt; non_neg_integer()</code> (1800000 default). The initial terminal result
+returns immediately. Otherwise the helper waits, retrieves, then checks elapsed
+time; this is not an added HTTP deadline. Exhaustion returns <code>timeout</code> with
+<code>phase =&gt; file_processing</code>. Client close interrupts waiting. See
+<a href="../CONTRACTS/#resource-specific-behavior">polling and binary details</a>.
+Counterpart: pinned <a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/files.py">Files</a>.</p>
+<p>Both options accept nonnegative integers only; this helper has no per-request
+raw/Body or HTTP-extra options. After a nonterminal initial result it sleeps,
+retrieves, checks retrieval errors, then elapsed time, then the new status.
+Thus <code>max_wait_ms =&gt; 0</code> does not suppress the initial GET or guarantee only one
+GET. Waiting does not cancel server processing; the caller retains ownership.</p>
+<h2 id="chunked-uploads">Chunked uploads</h2>
+<p><code>openai_uploads:upload_file_chunked(Client, Params[, Options])</code> maps Python's
+same-named helper: POST Upload, sequential POST parts, POST complete. Params
+are <code>file</code>, <code>mime_type</code>, <code>purpose</code>, with optional <code>filename</code>, <code>bytes</code>,
+<code>part_size</code> and <code>md5</code>. Use a positive <code>part_size</code>; the default is 67108864 bytes.
+It is a byte count, not an HTTP limit. The current finite contract also retains
+reference edge cases: zero completes without parts; a negative value sends all
+binary bytes in one part, while file sources support <code>-1</code> for read-all and give
+<code>file_error</code> for other negatives. <code>null</code>/<code>undefined</code> select the default.
+The finite source forms here are bytes, <code>{path, Path}</code> (eager snapshot), or
+<code>{file, Path}</code> (SDK-owned lazy file), not producer callbacks.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Upload</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_uploads</span><span class="p">:</span><span class="nf">upload_file_chunked</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">file</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="nv">UploadPath</span><span class="p">},</span>
+<span class="w">        </span><span class="n">mime_type</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text/plain"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">purpose</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"assistants"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">part_size</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">65536</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">max_retries</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span>
+<span class="p">),</span>
+<span class="nv">UploadData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">to_map</span><span class="p">(</span><span class="nv">Upload</span><span class="p">).</span>
+</code></pre></div>
+<p>Counterparts: <code>client.uploads.create/complete/cancel/upload_file_chunked</code> and
+<code>client.uploads.parts.create</code>. The helper sends parts sequentially (default
+67108864 bytes), closes local file I/O on error, and completes with ordered part IDs.
+Binary source requires filename and bytes; <code>{file,Path}</code> infers basename/stat size,
+explicit metadata wins. The helper does not retry the whole workflow or automatically
+cancel a remote Upload. For explicit finally cleanup of IDs, use the low-level
+methods as in <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/uploads_chunked.erl">uploads_chunked.erl</a>.
+Completed Upload contains a File; delete that File separately when no longer needed.</p>
+<p>Explicit <code>response_mode</code> is rejected by this helper. Request extras and
+timeout/retry overrides apply to each request; a legacy raw header is parsed
+for intermediate IDs and can select the final raw result. Use direct operations
+for Body-mode workflows. Stop at the first create/part/complete error. A failed
+workflow can leave a remote Upload or File; errors do not provide the vector
+helper's <code>upload_summary</code>. Use direct operations when the application must
+persist every intermediate ID and explicitly cancel an unfinished Upload.</p>
+<h2 id="vector-store-workflows">Vector-store workflows</h2>
+<p><code>Client</code> is an open Client. <code>FileIDs = #{vector_store_id =&gt; VectorStoreID, file_id =&gt; FileID}</code>
+and <code>BatchIDs = #{vector_store_id =&gt; VectorStoreID, batch_id =&gt; BatchID}</code> use accessible,
+nonempty binary IDs. Sources must be readable. All results below are normal
+<code>{ok, Response}</code> or safe errors, not selectable raw/Body result wrappers.</p>
+<table>
+<thead>
+<tr>
+<th>Public signature (final Options may be omitted)</th>
+<th>Base operations / Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai_vector_stores_files:poll(Client, FileIDs, PollOptions)</code></td>
+<td>Retrieve attachment repeatedly; poll options only</td>
+</tr>
+<tr>
+<td><code>openai_vector_stores_files:create_and_poll(Client, FileIDs, Params, Options)</code></td>
+<td>Attach existing File once, then poll; attributes/chunking in Params; poll and create request overrides in Options</td>
+</tr>
+<tr>
+<td><code>openai_vector_stores_files:upload(Client, VectorStoreID, Params, Options)</code></td>
+<td><code>openai_files:create/2,3</code> with purpose assistants, then attach; file/chunking in Params; Options must be <code>#{}</code></td>
+</tr>
+<tr>
+<td><code>openai_vector_stores_files:upload_and_poll(Client, VectorStoreID, Params, PollOptions)</code></td>
+<td>Upload, attach, poll; file/attributes/chunking in Params</td>
+</tr>
+<tr>
+<td><code>openai_vector_stores_file_batches:poll(Client, BatchIDs, PollOptions)</code></td>
+<td>Retrieve batch repeatedly; poll options only</td>
+</tr>
+<tr>
+<td><code>openai_vector_stores_file_batches:create_and_poll(Client, VectorStoreID, Params, Options)</code></td>
+<td>Create file batch once, then poll; create Params and create request/poll Options</td>
+</tr>
+<tr>
+<td><code>openai_vector_stores_file_batches:upload_and_poll(Client, VectorStoreID, Params, Options)</code></td>
+<td>Concurrent <code>openai_files:create/2,3</code>, then one batch create, then poll; required files, optional file_ids/chunking; max_concurrency (default 5, positive integer) and poll options</td>
+</tr>
+</tbody>
+</table>
+<p><code>openai_vector_stores_files:poll(Client, FileIDs, PollOptions)</code> and
+<code>openai_vector_stores_file_batches:poll(Client, BatchIDs, PollOptions)</code> return terminal
+Response values, including failed/cancelled status. <code>poll_interval_ms</code> is an
+optional nonnegative integer; absent uses the first <code>openai-poll-after-ms</code> hint,
+then 1000ms default. Only an explicit interval sends the custom poll header.
+<code>max_wait_ms</code> is optional, defaults unbounded; zero performs no poll GET.
+It limits the loop/sleep, not the HTTP request's own timeout/retry policy.
+The batch maximum is an Erlang extension.</p>
+<p>File helpers (each final Options may be omitted):</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Attached</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_vector_stores_files</span><span class="p">:</span><span class="nf">create_and_poll</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="nv">FileIDs</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">attributes</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"checked"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">true</span><span class="p">}},</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">poll_interval_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">100</span><span class="p">}</span>
+<span class="p">),</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Uploaded</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_vector_stores_files</span><span class="p">:</span><span class="nf">upload</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&lt;&lt;</span><span class="s">"vs_example"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">file</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="o">&lt;&lt;</span><span class="s">"notes.txt"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="nv">UploadPath</span><span class="p">},</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text/plain"</span><span class="o">&gt;&gt;</span><span class="p">}}</span>
+<span class="p">),</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Indexed</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_vector_stores_files</span><span class="p">:</span><span class="nf">upload_and_poll</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&lt;&lt;</span><span class="s">"vs_example"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">file</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="o">&lt;&lt;</span><span class="s">"notes.txt"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"notes"</span><span class="o">&gt;&gt;</span><span class="p">}},</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">max_wait_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5000</span><span class="p">}</span>
+<span class="p">),</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Batch</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_vector_stores_file_batches</span><span class="p">:</span><span class="nf">create_and_poll</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&lt;&lt;</span><span class="s">"vs_example"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">file_ids</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span><span class="o">&lt;&lt;</span><span class="s">"file_example"</span><span class="o">&gt;&gt;</span><span class="p">]},</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">max_wait_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5000</span><span class="p">}</span>
+<span class="p">),</span>
+<span class="nv">Result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_vector_stores_file_batches</span><span class="p">:</span><span class="nf">upload_and_poll</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&lt;&lt;</span><span class="s">"vs_example"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">files</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[{</span><span class="o">&lt;&lt;</span><span class="s">"a.txt"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"a"</span><span class="o">&gt;&gt;</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="o">&lt;&lt;</span><span class="s">"b.txt"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"b"</span><span class="o">&gt;&gt;</span><span class="p">}],</span>
+<span class="w">        </span><span class="n">file_ids</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span><span class="o">&lt;&lt;</span><span class="s">"already_uploaded"</span><span class="o">&gt;&gt;</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">max_concurrency</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">max_wait_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5000</span><span class="p">}</span>
+<span class="p">).</span>
+</code></pre></div>
+<p>Uploads use purpose <code>assistants</code>; the caller owns every created remote File.
+Invalid parent/path IDs fail before opening sources, credentials or HTTP; caller
+mailbox messages and unrelated monitor notifications are preserved.
+No automatic rollback occurs. Errors may contain <code>upload_summary</code> with original
+error, acknowledged <code>uploaded_files</code> (input index/File ID/request ID),
+<code>unknown_inputs</code>, <code>not_started_inputs</code> and <code>local_cleanup =&gt; confirmed | unconfirmed</code>.
+Keep those IDs for manual cleanup. Ordinary upload failure drains the queue;
+Client close/cancellation stops admission and cancels active work. No batch is
+created when uploads fail. Unconfirmed local cleanup is an error, not success.
+Poll time starts after creation/upload/attachment; no hidden helper HTTP deadline.</p>
+<p>To poll existing attachments directly, use
+<code>openai_vector_stores_files:poll(Client, FileIDs, #{max_wait_ms =&gt; 5000})</code> or
+<code>openai_vector_stores_file_batches:poll(Client, BatchIDs, #{max_wait_ms =&gt; 5000})</code>.
+These calls do not upload or create a batch, and do not cancel remote indexing
+when the local maximum expires.</p>
+<p>These map the same-named Python vector-store helpers. Python file polling's
+<code>max_wait_seconds</code> maps to integer <code>max_wait_ms</code>; the batch maximum is an
+explicit Erlang extension. Poll options accept nonnegative integers (omission
+or <code>undefined</code> leaves the default); <code>null</code> is not accepted. File polling stops
+when status is not <code>in_progress</code>, including failure/cancellation; batch polling
+uses the <code>&lt;&lt;"in_progress"&gt;&gt;</code> value in the <code>&lt;&lt;"file_counts"&gt;&gt;</code> object, not just status. Inspect terminal data yourself.
+Missing/malformed polling data gives <code>invalid_response</code>.</p>
+<p>Create request overrides apply to creation only, not subsequent polling.
+Poll requests use Client HTTP policy; no <code>response_mode</code> option is accepted.
+The caller owns uploaded Files independently of their VectorStore attachment:
+deleting an attachment/store is not File deletion. Retain acknowledged IDs and
+unknown outcomes for manual reconciliation. Ordinary concurrent upload errors
+finish the queued work (sync mapping); cancellation/Client close stops admission
+and confirms active worker cleanup within the existing bounded budget.</p>
+<h2 id="iteration-and-lifetime-helpers">Iteration and lifetime helpers</h2>
+<p>These compose the common SDK primitives; they do not introduce endpoints or
+instantiate foreign manager objects. Callback state belongs to the caller.
+They never issue a second request to replay an already-open Body/Stream.</p>
+<table>
+<thead>
+<tr>
+<th>Public function</th>
+<th>Work, stopping and cleanup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai_stream:fold(Stream, Fun, Acc)</code></td>
+<td>Pull events, <code>Fun(Event, Acc)</code> returns next Acc or <code>{halt, Acc}</code>; returns <code>{ok, Acc}</code>/error and always closes Stream, including exceptions</td>
+</tr>
+<tr>
+<td><code>openai_stream:consume(Stream, Fun)</code></td>
+<td>Required arity-1 callback; <code>stop</code> halts, other values continue; returns <code>ok</code>/error and always closes; cleanup failure can replace normal result</td>
+</tr>
+<tr>
+<td><code>openai_page:fold(Page, Fun, Acc)</code></td>
+<td>Visit items, lazily fetch continuation pages as needed; returns <code>{ok, Acc}</code>/error</td>
+</tr>
+<tr>
+<td><code>openai_page:fold_pages(Page, Fun, Acc)</code></td>
+<td>Same, one callback per Page</td>
+</tr>
+<tr>
+<td><code>openai_body:fold(Reader, Fun, Acc)</code></td>
+<td>Pull chunks, Acc or <code>{halt, Acc}</code>; returns <code>{ok, Acc}</code>/error; always releases Body</td>
+</tr>
+<tr>
+<td><code>openai_body:with(Body, Fun)</code></td>
+<td>Return <code>Fun(Body)</code> result; finally release on return or exception</td>
+</tr>
+<tr>
+<td><code>openai_body:write_to_file(Body, Path)</code></td>
+<td>Same as stream_to_file with empty Options</td>
+</tr>
+<tr>
+<td><code>openai_body:stream_to_file(Body, Path, Options)</code></td>
+<td>iter_bytes then sequential file writes; <code>ok</code>/error; closes local file and releases Body</td>
+</tr>
+</tbody>
+</table>
+<p>Page callbacks also support <code>{cont, Acc}</code>. Early halt never requests the next
+page. Exceptions propagate; Page owns no active cursor requiring release.
+Each continuation can use the original Client's retry policy and preserves
+request/query/options; repeated traversals can repeat HTTP. Loaded values
+survive Client close, but continuation requires that Client context.
+Continuation resets <code>response_mode</code> to <code>page</code> and removes the canonical
+request raw marker; other request/query settings are retained. Client-default
+raw markers still apply. Folds expect a Page from each continuation and return
+<code>invalid_response</code> for a wrapper; use explicit <code>get_next_page</code> and parse/release
+that wrapper when using those Client defaults.
+For example, <code>openai_page:fold_pages(Page, fun(PageValue, ItemCount) -&gt; ItemCount + length(openai_page:items(PageValue)) end, 0)</code>
+counts loaded items across continuation pages. A Stream equivalent is
+<code>openai_stream:fold(Stream, fun(_Event, EventCount) -&gt; EventCount + 1 end, 0)</code>, which closes the
+cursor when it stops. <code>openai_body:write_to_file(Body, DownloadPath)</code> is the
+default-options form of the file example below.</p>
+<p>Stream/Body folds treat <code>{cont, Acc}</code> as an ordinary accumulator, not a control
+marker. They attempt close/release even on early halt or callback exception. Body
+release frees the cache and closes related cursors; it is stronger than
+<code>openai_body:close/1</code>, which retains cache/parser buffers. Cleanup never deletes remote
+resources. File helpers truncate the destination, do not create parents and
+retain any partial file on failure. Options are iter_bytes options (<code>chunk_size</code>
+positive integer/null/undefined), not new HTTP parameters.</p>
+<p><strong>Body cleanup failure:</strong> <code>with/2</code> executes <code>ok = openai_body:release(Body)</code>
+in <code>after</code>; <code>fold/3</code>, <code>write_to_file/2</code> and <code>stream_to_file/3</code> use this helper.
+If release returns <code>{error, CleanupError}</code>, the helper raises
+<code>error:{badmatch, {error, CleanupError}}</code>. This replaces a normal result,
+including an error tuple, and can replace the original callback exception.
+Only successful cleanup preserves the original result/exception. This is the
+current implementation, not a guarantee that cleanup failures are returned as
+error tuples. Changing that policy would require a separate runtime decision.</p>
+<p>Stream folds differ: a cleanup error after normal return is returned as an
+error tuple; after a callback exception they attempt close and re-raise the
+original exception. Page folds have no cursor/cache owner to release.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">First</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_page</span><span class="p">:</span><span class="nf">fold</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Page</span><span class="p">,</span>
+<span class="w">    </span><span class="k">fun</span><span class="p">(</span><span class="nv">Item</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="nv">Acc</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">halt</span><span class="p">,</span><span class="w"> </span><span class="nv">Item</span><span class="p">}</span><span class="w"> </span><span class="k">end</span><span class="p">,</span>
+<span class="w">    </span><span class="n">none</span>
+<span class="p">).</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_stream</span><span class="p">:</span><span class="nf">consume</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Stream</span><span class="p">,</span>
+<span class="w">    </span><span class="k">fun</span><span class="p">(</span><span class="nv">Event</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"</span><span class="si">~p~n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">Event</span><span class="p">])</span><span class="w"> </span><span class="k">end</span>
+<span class="p">).</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Reader</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_body</span><span class="p">:</span><span class="nf">iter_bytes</span><span class="p">(</span><span class="nv">Body</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">chunk_size</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">65536</span><span class="p">}),</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Count</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_body</span><span class="p">:</span><span class="nf">fold</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Reader</span><span class="p">,</span>
+<span class="w">    </span><span class="k">fun</span><span class="p">(</span><span class="nv">Bytes</span><span class="p">,</span><span class="w"> </span><span class="nv">ByteCount</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nv">ByteCount</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">byte_size</span><span class="p">(</span><span class="nv">Bytes</span><span class="p">)</span><span class="w"> </span><span class="k">end</span><span class="p">,</span>
+<span class="w">    </span><span class="mi">0</span>
+<span class="p">).</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Data</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_body</span><span class="p">:</span><span class="nf">with</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Body</span><span class="p">,</span>
+<span class="w">    </span><span class="k">fun</span><span class="p">(</span><span class="nv">OpenBody</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nn">openai_body</span><span class="p">:</span><span class="nf">json</span><span class="p">(</span><span class="nv">OpenBody</span><span class="p">)</span><span class="w"> </span><span class="k">end</span>
+<span class="p">).</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_body</span><span class="p">:</span><span class="nf">stream_to_file</span><span class="p">(</span><span class="nv">Body</span><span class="p">,</span><span class="w"> </span><span class="nv">DownloadPath</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">chunk_size</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">65536</span><span class="p">}).</span>
+</code></pre></div>
+<p>Prerequisites: an unconsumed Body
+or its complete cache, an owner-held Stream/Reader, an immutable Page, and a
+writable DownloadPath, as applicable. Python counterparts are stream iteration,
+auto-paging and response context/file helpers; these Erlang callback adapters
+and explicit release are language/lifetime mappings, not Python method aliases.</p>
+<h2 id="pure-accumulators">Pure accumulators</h2>
+<p>The public Chat accumulator uses <code>new(Format, Tools) -&gt; {ok, State}</code> and
+<code>handle_chunk(State, Chunk) -&gt; {ok, NewState, Events} | {error, Error}</code>.
+Chat snapshot/final functions also accept State. Input is decoded chunk
+data, not arbitrary bytes. This exposes a pure Erlang state API inspired by
+the pinned internal accumulator, not a direct public Python method. Responses
+state transition exports marked <code>-doc false</code> are internal and are not part of
+this usage reference. See <a href="../CONTRACTS/#event-streams">stream contracts</a>
+and <a href="#chat-streaming-helpers">Chat helpers</a> for parser/validator behavior.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">State0</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_chat_completions_stream</span><span class="p">:</span><span class="nf">new</span><span class="p">(#{},</span><span class="w"> </span><span class="p">[]),</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">State1</span><span class="p">,</span><span class="w"> </span><span class="nv">Events</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_chat_completions_stream</span><span class="p">:</span><span class="nf">handle_chunk</span><span class="p">(</span><span class="nv">State0</span><span class="p">,</span><span class="w"> </span><span class="nv">Chunk</span><span class="p">),</span>
+<span class="nv">Snapshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_chat_completions_stream</span><span class="p">:</span><span class="nf">current_completion_snapshot</span><span class="p">(</span><span class="nv">State1</span><span class="p">).</span>
+</code></pre></div>
+<p>Chunk must be a valid decoded Chat completion chunk. Pure state has no network
+ownership or local cleanup and cannot prove transport EOF, metadata or live
+completion. Preserve each returned state; do not use it as a second live cursor.</p>
+<h2 id="runnable-examples">Runnable examples</h2>
+<p>See <a href="../../examples/">example commands</a> for structured_parse,
+responses_stream, chat_completions_stream, pagination, http_body,
+uploads_chunked and vector_stores. Controlled fixtures and pinned comparisons
+are local evidence, not live E2E. Service availability and existing live gaps
+remain recorded separately; a live NOT RUN does not mean unimplemented.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../CONTRIBUTING/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Contributing">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Contributing
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../PYTHON-ERLANG-API-MAPPING/" class="md-footer__link md-footer__link--next" aria-label="Next: Python and Erlang API mapping">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Python and Erlang API mapping
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 <a href="https://scalicon.com/">Scalicon Inc.</a>
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/scalicon/openai-erlang" target="_blank" rel="noopener" title="OpenAI Erlang SDK on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.top","navigation.footer","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

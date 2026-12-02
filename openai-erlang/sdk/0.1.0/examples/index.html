@@ -1,0 +1,2903 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/examples/">
+      
+      
+      
+      
+        <link rel="prev" href="../docs/TRANSPORT/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.4">
+    
+    
+      
+        <title>Client examples - OpenAI Erlang SDK</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=False:300,300i,400,400i,500,500i,700,700i%7CFalse:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"False";--md-code-font:"False"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/brand.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="OpenAI Erlang SDK" class="md-header__button md-logo" aria-label="OpenAI Erlang SDK" data-md-component="logo">
+      
+  <img src="../assets/scalicon-logo.svg" alt="OpenAI Erlang SDK">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenAI Erlang SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Client examples
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        
+<a href="https://github.com/scalicon/openai-erlang" title="Open repository on GitHub" class="md-source">
+  <div class="md-source__icon md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg></div>
+  <div class="md-source__repository">
+    GitHub
+    <ul class="md-source__facts">
+      
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="0 stars">0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="0 forks">0</li>
+      
+    </ul>
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="OpenAI Erlang SDK" class="md-nav__button md-logo" aria-label="OpenAI Erlang SDK" data-md-component="logo">
+      
+  <img src="../assets/scalicon-logo.svg" alt="OpenAI Erlang SDK">
+
+    </a>
+    OpenAI Erlang SDK
+  </label>
+  
+    <div class="md-nav__source">
+      
+<a href="https://github.com/scalicon/openai-erlang" title="Open repository on GitHub" class="md-source">
+  <div class="md-source__icon md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg></div>
+  <div class="md-source__repository">
+    GitHub
+    <ul class="md-source__facts">
+      
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="0 stars">0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="0 forks">0</li>
+      
+    </ul>
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OpenAI Erlang SDK
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LICENSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Apache License
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Docs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/CONTRACTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public contracts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/HELPERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public helpers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/PYTHON-ERLANG-API-MAPPING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python and Erlang API mapping
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release notes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/TRANSPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transport dependencies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Client examples
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Client examples
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#example-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Example catalogue
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organization-administration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Organization administration
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#platform-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Platform resources
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vector-stores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Vector stores
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#media-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Media resources
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#buffered-structured-parsing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Buffered structured parsing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Basic resources
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multipart-upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multipart upload
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pagination" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pagination
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lazy-http-body" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lazy HTTP body
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat-completions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chat Completions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responses-sse" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Responses SSE
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-webhook-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local webhook verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-raw-realtime-wss" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local raw Realtime WSS
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-provider-and-subject-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local provider and subject authentication
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-protected-x509-and-google-file-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local protected X.509 and Google file flow
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Client lifecycle
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequential-and-concurrent-public-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sequential and concurrent public requests
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stored-responses-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stored Responses lifecycle
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stored Responses lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-your-own-pem-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Using your own PEM files
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-admin-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local admin security
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#count-compaction-and-background-cancellation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Count, compaction and background cancellation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixture-inputs-and-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixture inputs and cleanup
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#example-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Example catalogue
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organization-administration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Organization administration
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#platform-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Platform resources
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vector-stores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Vector stores
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#media-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Media resources
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#buffered-structured-parsing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Buffered structured parsing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Basic resources
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multipart-upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multipart upload
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pagination" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pagination
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lazy-http-body" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lazy HTTP body
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat-completions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chat Completions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responses-sse" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Responses SSE
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-webhook-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local webhook verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-raw-realtime-wss" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local raw Realtime WSS
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-provider-and-subject-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local provider and subject authentication
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-protected-x509-and-google-file-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local protected X.509 and Google file flow
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Client lifecycle
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequential-and-concurrent-public-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sequential and concurrent public requests
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stored-responses-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stored Responses lifecycle
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stored Responses lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-your-own-pem-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Using your own PEM files
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-admin-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local admin security
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#count-compaction-and-background-cancellation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Count, compaction and background cancellation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixture-inputs-and-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixture inputs and cleanup
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="client-examples">Client examples</h1>
+<p><a href="../docs/API/">API.md</a> covers direct resource operations and common SDK
+primitives. <a href="../docs/HELPERS/">Public helpers</a> covers structured parsing,
+stream accumulation, Page folds, Body file/lifetime adapters, polling and uploads.</p>
+<p>Run commands from the <strong>checkout root</strong>, with the repository-supported Erlang/OTP,
+<code>erl</code>, <code>erlc</code> and <code>./rebar3</code> available. <code>mkdir -p</code> creates the working/output
+directories before <code>erlc</code> writes compiled modules or the commands write files;
+it also creates parent directories such as <code>_checkout/tmp</code>.
+Local HTTPS/WSS fixtures generate test certificates and keys with Erlang/OTP
+<code>public_key</code>; the commands, or the invoked local example, write the PEM files
+needed by the client. <strong>No separate <code>openssl</code> command, manually prepared
+certificates or real credentials are needed for these fixture scenarios.</strong>
+The optional <a href="#using-your-own-pem-files">own-PEM example</a> is separate and requires
+files supplied by you. See <a href="#fixture-inputs-and-cleanup">fixture inputs and cleanup</a>
+for repository-data prerequisites and files left behind.</p>
+<h2 id="example-catalogue">Example catalogue</h2>
+<p>Start with <a href="#client-lifecycle">Client lifecycle</a>: <code>api_key:run/0</code> needs no server
+or real key. For a first real request use the <a href="../#usage">README usage</a>.
+The commands below run from the repository checkout root. Fixture scenarios need
+this checkout, its test profile and repository test data; they are not standalone
+Hex-package examples or cloud E2E checks. Each section supplies its exact command
+and any additional prerequisites. Real endpoints require explicit configuration.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Module(s)</th>
+<th>Local / API</th>
+<th>Prerequisites</th>
+<th>Run command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client configuration (start here)</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/api_key.erl">api_key.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/api_key_provider.erl">api_key_provider.erl</a></td>
+<td>Local; no HTTP</td>
+<td>None</td>
+<td><a href="#client-lifecycle">Run</a></td>
+</tr>
+<tr>
+<td>Organization administration</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/admin_organization.erl">admin_organization.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#organization-administration">Run</a></td>
+</tr>
+<tr>
+<td>Platform resources</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/platform_resources.erl">platform_resources.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#platform-resources">Run</a></td>
+</tr>
+<tr>
+<td>Vector stores</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/vector_stores.erl">vector_stores.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#vector-stores">Run</a></td>
+</tr>
+<tr>
+<td>Audio, images and uploads</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/audio_media.erl">audio_media.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/images_stream.erl">images_stream.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/uploads_chunked.erl">uploads_chunked.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/repository media data</td>
+<td><a href="#media-resources">Run</a></td>
+</tr>
+<tr>
+<td>Structured parsing</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/structured_parse.erl">structured_parse.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#buffered-structured-parsing">Run</a></td>
+</tr>
+<tr>
+<td>Files, Models, Embeddings, Moderations</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/basic_resources.erl">basic_resources.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#basic-resources">Run</a></td>
+</tr>
+<tr>
+<td>Multipart sources</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/multipart_upload.erl">multipart_upload.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/repository data</td>
+<td><a href="#multipart-upload">Run</a></td>
+</tr>
+<tr>
+<td>Lazy pagination</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/pagination.erl">pagination.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#pagination">Run</a></td>
+</tr>
+<tr>
+<td>HTTP body reads/files</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/http_body.erl">http_body.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/writable output directory</td>
+<td><a href="#lazy-http-body">Run</a></td>
+</tr>
+<tr>
+<td>Chat and typed streams</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/chat_completions.erl">chat_completions.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/chat_completions_stream.erl">chat_completions_stream.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#chat-completions">Run</a></td>
+</tr>
+<tr>
+<td>Responses SSE</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/responses_stream.erl">responses_stream.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#responses-sse">Run</a></td>
+</tr>
+<tr>
+<td>Webhook signatures</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/webhook_signature.erl">webhook_signature.erl</a></td>
+<td>Local; no HTTP</td>
+<td>None</td>
+<td><a href="#local-webhook-verification">Run</a></td>
+</tr>
+<tr>
+<td>Raw WSS</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/realtime_raw.erl">realtime_raw.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/TLS fixture</td>
+<td><a href="#local-raw-realtime-wss">Run</a></td>
+</tr>
+<tr>
+<td>Credential providers</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/providers.erl">providers.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#local-provider-and-subject-authentication">Run</a></td>
+</tr>
+<tr>
+<td>X.509 and Google file flow</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/workload_identity.erl">workload_identity.erl</a></td>
+<td>Local constructors/fixture</td>
+<td>Test profile; generated test PEMs</td>
+<td><a href="#local-protected-x509-and-google-file-flow">Run</a></td>
+</tr>
+<tr>
+<td>Sequential/concurrent requests</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/public_requests.erl">public_requests.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#sequential-and-concurrent-public-requests">Run</a></td>
+</tr>
+<tr>
+<td>Stored Responses</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/responses_create.erl">responses_create.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#stored-responses-lifecycle">Run</a></td>
+</tr>
+<tr>
+<td>Load your own TLS files (optional)</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/api_key.erl">api_key.erl</a></td>
+<td>Local; no HTTP</td>
+<td>Client lifecycle build steps and your three PEM paths</td>
+<td><a href="#using-your-own-pem-files">Run</a></td>
+</tr>
+<tr>
+<td>Admin request security</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/public_requests.erl">public_requests.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#local-admin-security">Run</a></td>
+</tr>
+<tr>
+<td>Count, compact, cancel</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/response_operations.erl">response_operations.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile/Cowboy</td>
+<td><a href="#count-compaction-and-background-cancellation">Run</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="organization-administration">Organization administration</h2>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/admin_organization.erl">admin_organization.erl</a> uses fake credentials and controlled
+local Cowboy: own Group create/rename/readback/delete/404, next-cursor Pages,
+preexisting read-only composite binding and a usage Body parsed after <code>openai:close/1</code>
+and finally released. It reads no admin key and makes no real grants/org changes.</p>
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/admin-example
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/admin-example<span class="w"> </span>examples/admin_organization.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>_checkout/tmp/admin-example<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">ok = admin_organization:run_local(),</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+<h2 id="platform-resources">Platform resources</h2>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/platform_resources.erl">platform_resources.erl</a> uses public Conversation/Page,
+repeated raw parse and Container binary Body APIs against local trusted Cowboy.
+It creates no remote objects. Run it with fake credentials:</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/platform-example
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/platform-example<span class="w"> </span>examples/platform_resources.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>_checkout/tmp/platform-example<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">MakeResponseStep = fun(ResponseBody) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        response =&gt; #{</span>
+<span class="s1">            status =&gt; 200,</span>
+<span class="s1">            headers =&gt; #{</span>
+<span class="s1">                &lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;,</span>
+<span class="s1">                &lt;&lt;"x-request-id"&gt;&gt; =&gt; &lt;&lt;"req_example"&gt;&gt;</span>
+<span class="s1">            },</span>
+<span class="s1">            body =&gt; ResponseBody</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/conversations/conv-local"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(&lt;&lt;"{\"id\":\"conv-local\",\"metadata\":{}}"&gt;&gt;)</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/conversations/conv-local/items"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(&lt;&lt;"{\"data\":[],\"has_more\":false}"&gt;&gt;)</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/containers/cntr-local/files/file-local/content"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(&lt;&lt;"downloaded bytes"&gt;&gt;)</span>
+<span class="s1">        ]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = "_checkout/tmp/platform-example/ca.pem",</span>
+<span class="s1">ok = file:write_file(</span>
+<span class="s1">    CAFile,</span>
+<span class="s1">    public_key:pem_encode([</span>
+<span class="s1">        {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">     || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">    ])</span>
+<span class="s1">),</span>
+<span class="s1">try</span>
+<span class="s1">    ok = platform_resources:run(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<h2 id="vector-stores">Vector stores</h2>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/vector_stores.erl">vector_stores.erl</a> demonstrates a Page, repeated raw parse,
+metadata and a search Body retained after <code>openai:close/1</code> and released in <code>after</code>.
+Upload helpers validate parent IDs before opening the source and preserve the
+calling process's application messages/monitors. Keep acknowledged File IDs from
+upload_summary for manual cleanup after a post-upload error; no rollback is implied.
+Run against local Cowboy with fake credentials; it does not create remote objects:</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/vector-example
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/vector-example<span class="w"> </span>examples/vector_stores.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>_checkout/tmp/vector-example<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">MakeResponseStep = fun(ResponseBody) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        response =&gt; #{</span>
+<span class="s1">            status =&gt; 200,</span>
+<span class="s1">            headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;},</span>
+<span class="s1">            body =&gt; ResponseBody</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/vector_stores"&gt;&gt; =&gt; [MakeResponseStep(&lt;&lt;"{\"data\":[],\"has_more\":false}"&gt;&gt;)],</span>
+<span class="s1">        &lt;&lt;"/v1/vector_stores/vs-fixture"&gt;&gt; =&gt; [MakeResponseStep(&lt;&lt;"{\"id\":\"vs-fixture\"}"&gt;&gt;)],</span>
+<span class="s1">        &lt;&lt;"/v1/vector_stores/vs-fixture/search"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(</span>
+<span class="s1">                &lt;&lt;"{\"data\":[{\"file_id\":\"file-fixture\",\"score\":1.0,\"content\":[{\"type\":\"text\",\"text\":\"violet-17\"}]}]}"&gt;&gt;</span>
+<span class="s1">            )</span>
+<span class="s1">        ]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = "_checkout/tmp/vector-example/ca.pem",</span>
+<span class="s1">ok = file:write_file(</span>
+<span class="s1">    CAFile,</span>
+<span class="s1">    public_key:pem_encode([</span>
+<span class="s1">        {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">     || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">    ])</span>
+<span class="s1">),</span>
+<span class="s1">try</span>
+<span class="s1">    ok = vector_stores:run(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<h2 id="media-resources">Media resources</h2>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/audio_media.erl">audio_media.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/images_stream.erl">images_stream.erl</a>,
+<a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/uploads_chunked.erl">uploads_chunked.erl</a> use only
+public resources, a fake key and a local trusted Cowboy fixture. Audio records and voice consent are not fabricated for
+real service use. Raw binary parse is repeatable; SSE raw parse shares one cursor;
+Body is always released, streams closed, and Client closed after operations.</p>
+<p>Run all three locally (no real API requests):</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/media-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/media-examples<span class="w"> </span>examples/audio_media.erl<span class="w"> </span>examples/images_stream.erl<span class="w"> </span>examples/uploads_chunked.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>_checkout/tmp/media-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">ReadFixture = fun(FixtureName) -&gt;</span>
+<span class="s1">    {ok, FixtureBytes} = file:read_file(filename:join("test/openai_media_SUITE_data", FixtureName)),</span>
+<span class="s1">    FixtureBytes</span>
+<span class="s1">end,</span>
+<span class="s1">EncodeJSON = fun(JSONValue) -&gt; iolist_to_binary(json:encode(JSONValue)) end,</span>
+<span class="s1">MakeResponseStep = fun(Method, ResponseBody, Type) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        expect =&gt; #{method =&gt; Method},</span>
+<span class="s1">        response =&gt; #{status =&gt; 200, headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; Type}, body =&gt; ResponseBody}</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">MakeJSONStep = fun(Method, JSONValue) -&gt;</span>
+<span class="s1">    MakeResponseStep(Method, EncodeJSON(JSONValue), &lt;&lt;"application/json"&gt;&gt;)</span>
+<span class="s1">end,</span>
+<span class="s1">Events = json:decode(ReadFixture("07-image-sse.json")),</span>
+<span class="s1">SSEBytes = iolist_to_binary([[&lt;&lt;"data: "&gt;&gt;, EncodeJSON(Event), &lt;&lt;"\n\n"&gt;&gt;] || Event &lt;- Events]),</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/audio/speech"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(&lt;&lt;"POST"&gt;&gt;, ReadFixture("speech.wav"), &lt;&lt;"audio/wav"&gt;&gt;)</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/audio/transcriptions"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(</span>
+<span class="s1">                &lt;&lt;"POST"&gt;&gt;, ReadFixture("03-transcription.json"), &lt;&lt;"application/json"&gt;&gt;</span>
+<span class="s1">            )</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/images/generations"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(&lt;&lt;"POST"&gt;&gt;, SSEBytes, &lt;&lt;"text/event-stream"&gt;&gt;)</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/uploads"&gt;&gt; =&gt; [MakeJSONStep(&lt;&lt;"POST"&gt;&gt;, #{id =&gt; &lt;&lt;"upload_local"&gt;&gt;})],</span>
+<span class="s1">        &lt;&lt;"/v1/uploads/upload_local/parts"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeJSONStep(&lt;&lt;"POST"&gt;&gt;, #{id =&gt; &lt;&lt;"part_local"&gt;&gt;})</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/uploads/upload_local/complete"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeJSONStep(&lt;&lt;"POST"&gt;&gt;, #{id =&gt; &lt;&lt;"upload_local"&gt;&gt;, file =&gt; #{id =&gt; &lt;&lt;"file_local"&gt;&gt;}})</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/files/file_local"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeJSONStep(&lt;&lt;"DELETE"&gt;&gt;, #{id =&gt; &lt;&lt;"file_local"&gt;&gt;, deleted =&gt; true})</span>
+<span class="s1">        ]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = "_checkout/tmp/media-examples/fixture-ca.pem",</span>
+<span class="s1">try</span>
+<span class="s1">    ok = file:write_file(</span>
+<span class="s1">        CAFile,</span>
+<span class="s1">        public_key:pem_encode([</span>
+<span class="s1">            {list_to_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">         || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">        ])</span>
+<span class="s1">    ),</span>
+<span class="s1">    BaseURL = &lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;,</span>
+<span class="s1">    ok = audio_media:run(BaseURL, CAFile),</span>
+<span class="s1">    ok = images_stream:run(BaseURL, CAFile),</span>
+<span class="s1">    ok = uploads_chunked:run(BaseURL, CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    file:delete(CAFile)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<p>See <a href="../docs/API/#media-resources">API</a> and
+<a href="../docs/CONTRACTS/#resource-specific-behavior">contract/mapping</a>. The convenience
+chunked helper is covered by public CT; it has no automatic remote cancel on
+failure. The low-level example retains IDs for explicit cleanup attempts.</p>
+<h2 id="buffered-structured-parsing">Buffered structured parsing</h2>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/structured_parse.erl">structured_parse.erl</a> shows normal Chat, beta lazy Body
+and Responses parsed-raw with explicit schema/application validation, separate
+derived values and repeated cached parse. New parsed-raw returns Body: release
+it in try/after. It never executes tools. Run this local fake-key example:</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/structured_parse.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">ReadFixture = fun(FixtureName) -&gt;</span>
+<span class="s1">    {ok, FixtureBytes} = file:read_file(</span>
+<span class="s1">        filename:join("test/openai_parsing_SUITE_data", FixtureName)</span>
+<span class="s1">    ),</span>
+<span class="s1">    FixtureBytes</span>
+<span class="s1">end,</span>
+<span class="s1">MakeResponseStep = fun(ResponseBody) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        response =&gt; #{</span>
+<span class="s1">            status =&gt; 200,</span>
+<span class="s1">            headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;},</span>
+<span class="s1">            body =&gt; ResponseBody</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/chat/completions"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(ReadFixture("chat-text.json")),</span>
+<span class="s1">            MakeResponseStep(ReadFixture("chat-text.json"))</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/responses"&gt;&gt; =&gt; [MakeResponseStep(ReadFixture("responses-tool.json"))]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/structured-example-ca.pem"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    ok = file:write_file(</span>
+<span class="s1">        CAFile,</span>
+<span class="s1">        public_key:pem_encode([</span>
+<span class="s1">            {list_to_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">         || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">        ])</span>
+<span class="s1">    ),</span>
+<span class="s1">    ok = structured_parse:run(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    file:delete(CAFile)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<p>See <a href="../docs/HELPERS/#buffered-structured-parsing">parsing helpers</a> and
+<a href="../docs/CONTRACTS/#structured-parsing">cache/validation contracts</a>.</p>
+<h2 id="basic-resources">Basic resources</h2>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/basic_resources.erl">basic_resources.erl</a> runs read-only Models, a tiny embedding,
+harmless moderation and an owned Files lifecycle using public resource methods.
+It shows explicit native map serialization, repeatable raw parse and a Body file
+download. The recipe below uses a fake key and controlled Cowboy only; it is not
+a cloud smoke and never deletes a model or submits a batch.</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/basic_resources.erl
+<span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span><span class="nv">ERL_CRASH_DUMP_SECONDS</span><span class="o">=</span><span class="m">0</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">ReadFixture = fun(Name) -&gt;</span>
+<span class="s1">    {ok, FixtureBytes} = file:read_file(</span>
+<span class="s1">        filename:join("test/openai_basic_resources_SUITE_data", Name)</span>
+<span class="s1">    ),</span>
+<span class="s1">    FixtureBytes</span>
+<span class="s1">end,</span>
+<span class="s1">MakeResponseStep = fun(Status, Body) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        response =&gt; #{</span>
+<span class="s1">            status =&gt; Status,</span>
+<span class="s1">            headers =&gt; #{</span>
+<span class="s1">                &lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;,</span>
+<span class="s1">                &lt;&lt;"x-request-id"&gt;&gt; =&gt; &lt;&lt;"req_example"&gt;&gt;</span>
+<span class="s1">            },</span>
+<span class="s1">            body =&gt; iolist_to_binary(Body)</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">FileID = &lt;&lt;"file_fixture"&gt;&gt;,</span>
+<span class="s1">Input =</span>
+<span class="s1">    &lt;&lt;"{\"custom_id\":\"sdk-smoke\",\"method\":\"POST\",\"url\":\"/v1/embeddings\",\"body\":{\"model\":\"text-embedding-3-small\",\"input\":\"SDK smoke\"}}\n"&gt;&gt;,</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/models"&gt;&gt; =&gt; [MakeResponseStep(200, ReadFixture("models.json"))],</span>
+<span class="s1">        &lt;&lt;"/v1/models/text-embedding-3-small"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(200, ReadFixture("model.json"))</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/embeddings"&gt;&gt; =&gt; [MakeResponseStep(200, ReadFixture("embedding.json"))],</span>
+<span class="s1">        &lt;&lt;"/v1/moderations"&gt;&gt; =&gt; [MakeResponseStep(200, ReadFixture("moderation.json"))],</span>
+<span class="s1">        &lt;&lt;"/v1/files"&gt;&gt; =&gt; [MakeResponseStep(200, ReadFixture("file.json"))],</span>
+<span class="s1">        &lt;&lt;"/v1/files/", FileID/binary&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(200, ReadFixture("file.json")),</span>
+<span class="s1">            MakeResponseStep(</span>
+<span class="s1">                200, json:encode(#{id =&gt; FileID, object =&gt; &lt;&lt;"file"&gt;&gt;, deleted =&gt; true})</span>
+<span class="s1">            ),</span>
+<span class="s1">            MakeResponseStep(404, &lt;&lt;"{\"error\":{\"message\":\"missing\"}}"&gt;&gt;)</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/files/", FileID/binary, "/content"&gt;&gt; =&gt; [MakeResponseStep(200, Input)]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/basic-example-ca.pem"&gt;&gt;,</span>
+<span class="s1">UploadPath = &lt;&lt;"_checkout/tmp/basic-example.jsonl"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    ok = file:write_file(</span>
+<span class="s1">        CAFile,</span>
+<span class="s1">        public_key:pem_encode([</span>
+<span class="s1">            {list_to_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">         || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">        ])</span>
+<span class="s1">    ),</span>
+<span class="s1">    ok = file:write_file(UploadPath, Input),</span>
+<span class="s1">    ok = basic_resources:run(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile, UploadPath),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    file:delete(CAFile),</span>
+<span class="s1">    file:delete(UploadPath),</span>
+<span class="s1">    file:delete("_checkout/tmp/basic-download.bin")</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<h2 id="multipart-upload">Multipart upload</h2>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/multipart_upload.erl">multipart_upload.erl</a> sends an SDK-owned file through
+<code>openai:post/3</code>, parses the raw JSON twice, then confirms DELETE and GET404.
+It also provides <code>producer/1</code>, an explicit callback/reset/close alternative.
+The example uses a fake key and the local fixture through the generic Client;
+it does not assume that an upload purpose permits content downloads.</p>
+<p>Run from the repository root on OTP27+:</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/multipart_upload.erl
+<span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">MakeResponseStep = fun(Status, Body) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        response =&gt; #{</span>
+<span class="s1">            status =&gt; Status,</span>
+<span class="s1">            headers =&gt; #{</span>
+<span class="s1">                &lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;,</span>
+<span class="s1">                &lt;&lt;"x-request-id"&gt;&gt; =&gt; &lt;&lt;"req_example"&gt;&gt;</span>
+<span class="s1">            },</span>
+<span class="s1">            body =&gt; Body</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/files"&gt;&gt; =&gt; [MakeResponseStep(200, &lt;&lt;"{\"id\":\"file_fixture\",\"bytes\":20}"&gt;&gt;)],</span>
+<span class="s1">        &lt;&lt;"/v1/files/file_fixture"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(200, &lt;&lt;"{\"id\":\"file_fixture\",\"deleted\":true}"&gt;&gt;),</span>
+<span class="s1">            MakeResponseStep(404, &lt;&lt;"{\"error\":{\"message\":\"missing\"}}"&gt;&gt;)</span>
+<span class="s1">        ]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/multipart-example-ca.pem"&gt;&gt;,</span>
+<span class="s1">InputPath = &lt;&lt;"_checkout/tmp/multipart-example.txt"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    ok = file:write_file(</span>
+<span class="s1">        CAFile,</span>
+<span class="s1">        public_key:pem_encode([</span>
+<span class="s1">            {list_to_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">         || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">        ])</span>
+<span class="s1">    ),</span>
+<span class="s1">    ok = file:write_file(InputPath, &lt;&lt;"SDK multipart smoke\n"&gt;&gt;),</span>
+<span class="s1">    ok = multipart_upload:run(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile, InputPath),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    file:delete(CAFile),</span>
+<span class="s1">    file:delete(InputPath)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<h2 id="pagination">Pagination</h2>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/pagination.erl">pagination.erl</a> uses public Chat list/next Page calls, an early
+item fold and repeated raw parse without HTTP replay. This local example uses
+two synthetic pages and a fake key; it does not create or modify stored objects.
+Its metadata and items remain ordinary immutable values. No tool/framework is required.</p>
+<p>Run from the repository root on OTP 27+:</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/pagination.erl<span class="w"> </span>test/openai_https_fixture.erl
+<span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">MakePageStep = fun(CompletionID, HasMore) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        response =&gt; #{</span>
+<span class="s1">            status =&gt; 200,</span>
+<span class="s1">            headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;},</span>
+<span class="s1">            body =&gt; iolist_to_binary(</span>
+<span class="s1">                json:encode(#{</span>
+<span class="s1">                    &lt;&lt;"object"&gt;&gt; =&gt; &lt;&lt;"list"&gt;&gt;,</span>
+<span class="s1">                    &lt;&lt;"data"&gt;&gt; =&gt; [#{&lt;&lt;"id"&gt;&gt; =&gt; CompletionID}],</span>
+<span class="s1">                    &lt;&lt;"has_more"&gt;&gt; =&gt; HasMore</span>
+<span class="s1">                })</span>
+<span class="s1">            )</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/chat/completions"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakePageStep(&lt;&lt;"first"&gt;&gt;, true), MakePageStep(&lt;&lt;"last"&gt;&gt;, false)</span>
+<span class="s1">        ]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/page-example-ca.pem"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    ok = file:write_file(</span>
+<span class="s1">        CAFile,</span>
+<span class="s1">        public_key:pem_encode([</span>
+<span class="s1">            {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">         || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">        ])</span>
+<span class="s1">    ),</span>
+<span class="s1">    ok = pagination:run(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    _ = application:stop(openai),</span>
+<span class="s1">    ok = file:delete(CAFile)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<p>See <a href="../docs/API/#pagination-and-list-resources">Page API</a> and
+<a href="../docs/CONTRACTS/#pagination">pagination rules</a>.</p>
+<h2 id="lazy-http-body">Lazy HTTP body</h2>
+<p><code>http_body:run/3</code> shows cached read/parse, line iteration, decoded file writing,
+Page values after release and an early byte fold. Only public API, fake key,
+local synthetic JSON; no OpenAI calls. Run from the repository root:</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/http_body.erl<span class="w"> </span>test/openai_https_fixture.erl
+<span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">MakeResponseStep = fun(Bytes) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        response =&gt; #{</span>
+<span class="s1">            status =&gt; 200,</span>
+<span class="s1">            headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;},</span>
+<span class="s1">            body =&gt; Bytes</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/models"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(&lt;&lt;"{\"data\":[]}"&gt;&gt;), MakeResponseStep(&lt;&lt;"{\"data\":[]}"&gt;&gt;)</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/chat/completions"&gt;&gt; =&gt; [MakeResponseStep(&lt;&lt;"{\"data\":[],\"has_more\":false}"&gt;&gt;)]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = "_checkout/tmp/client-examples/body-ca.pem",</span>
+<span class="s1">ok = file:write_file(</span>
+<span class="s1">    CAFile,</span>
+<span class="s1">    public_key:pem_encode(</span>
+<span class="s1">        [</span>
+<span class="s1">            {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">         || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">        ]</span>
+<span class="s1">    )</span>
+<span class="s1">),</span>
+<span class="s1">try</span>
+<span class="s1">    ok = http_body:run(</span>
+<span class="s1">        &lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;,</span>
+<span class="s1">        list_to_binary(CAFile),</span>
+<span class="s1">        "_checkout/tmp/client-examples/body-output.json"</span>
+<span class="s1">    ),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    _ = application:stop(openai),</span>
+<span class="s1">    ok = file:delete(CAFile)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<p>See <a href="../docs/API/#lazy-http-bodies">Body API</a> and
+<a href="../docs/CONTRACTS/#body-cache-close-and-release">ownership/cache rules</a>.</p>
+<h2 id="chat-completions">Chat Completions</h2>
+<p><code>chat_completions:run/2</code> demonstrates public create/retrieve/update/delete against
+a controlled local stored object. This fixture is not evidence that a real
+account stores Chat Completions. <code>chat_completions_stream:run/2</code> demonstrates
+raw cursor identity, typed response_format and strict function arguments;
+callbacks validate values but no function is executed. The SSE fixtures are
+sanitized captures. Both examples use fake keys and close clients/cursors.
+The streaming example prints content deltas, partial/final parsed content,
+tool arguments with their parsed values, and the final completion map. It maps
+the pinned <code>examples/parsing_stream.py</code> and <code>examples/parsing_tools_stream.py</code>
+flow to explicit Erlang schemas and application validators.</p>
+<p>Run from the repository root on OTP 27+; no external requests or paid generation:</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/chat_completions.erl<span class="w"> </span>examples/chat_completions_stream.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>test/openai_https_fixture.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">ReadFixture = fun(Name) -&gt;</span>
+<span class="s1">    {ok, Bytes} = file:read_file(filename:join("test/openai_chat_SUITE_data", Name)),</span>
+<span class="s1">    Bytes</span>
+<span class="s1">end,</span>
+<span class="s1">BufferedResponseBytes = ReadFixture("buffered.json"),</span>
+<span class="s1">CompletionID = maps:get(&lt;&lt;"id"&gt;&gt;, json:decode(BufferedResponseBytes)),</span>
+<span class="s1">MakeJSONStep = fun(Body) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        response =&gt; #{</span>
+<span class="s1">            status =&gt; 200,</span>
+<span class="s1">            body =&gt; iolist_to_binary(Body),</span>
+<span class="s1">            headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;}</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">MakeSSEStep = fun(Body) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        response =&gt; #{</span>
+<span class="s1">            status =&gt; 200,</span>
+<span class="s1">            body =&gt; Body,</span>
+<span class="s1">            headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"text/event-stream"&gt;&gt;}</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">DeletedResponseBytes = json:encode(#{</span>
+<span class="s1">    &lt;&lt;"id"&gt;&gt; =&gt; CompletionID, &lt;&lt;"object"&gt;&gt; =&gt; &lt;&lt;"chat.completion.deleted"&gt;&gt;, &lt;&lt;"deleted"&gt;&gt; =&gt; true</span>
+<span class="s1">}),</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/chat/completions"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeJSONStep(BufferedResponseBytes),</span>
+<span class="s1">            MakeSSEStep(ReadFixture("text.sse")),</span>
+<span class="s1">            MakeSSEStep(ReadFixture("structured.sse")),</span>
+<span class="s1">            MakeSSEStep(ReadFixture("function.sse"))</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/chat/completions/", CompletionID/binary&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeJSONStep(BufferedResponseBytes),</span>
+<span class="s1">            MakeJSONStep(BufferedResponseBytes),</span>
+<span class="s1">            MakeJSONStep(DeletedResponseBytes)</span>
+<span class="s1">        ]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/chat-example-ca.pem"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    ok = file:write_file(</span>
+<span class="s1">        CAFile,</span>
+<span class="s1">        public_key:pem_encode([</span>
+<span class="s1">            {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">         || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">        ])</span>
+<span class="s1">    ),</span>
+<span class="s1">    BaseURL = &lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;,</span>
+<span class="s1">    ok = chat_completions:run(BaseURL, CAFile),</span>
+<span class="s1">    ok = chat_completions_stream:run(BaseURL, CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    _ = application:stop(openai),</span>
+<span class="s1">    ok = file:delete(CAFile)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<p>See <a href="../docs/API/#chat-completions">Chat API</a> for signatures and result handling,
+and <a href="../docs/CONTRACTS/#chat-and-media-streams">CONTRACTS</a> for
+partial JSON, validation and EOF distinctions.</p>
+<h2 id="responses-sse">Responses SSE</h2>
+<p><code>responses_stream:run/2</code> makes four local public API requests: ordinary helper,
+raw stream with repeated parse of the same cursor, typed text_format with an
+application validator, and high-level retrieve with starting_after=5. The
+fixture supplies a pre-existing stored response and a keepalive preamble; no
+stored cloud resource is created. See <a href="../docs/API/#raw-streaming">API examples</a>.
+This command uses a fake key, with no external requests or paid generations:</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/responses_stream.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">{ok, TextSSEBytes} = file:read_file("test/openai_sse_SUITE_data/text.sse"),</span>
+<span class="s1">{ok, TypedSSEBytes} = file:read_file("test/openai_sse_SUITE_data/structured.sse"),</span>
+<span class="s1">{ok, KeepaliveSSEBytes} = file:read_file("test/openai_sse_SUITE_data/keepalive.sse"),</span>
+<span class="s1">MakeResponseStep = fun(Body) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        expect =&gt; #{method =&gt; &lt;&lt;"POST"&gt;&gt;},</span>
+<span class="s1">        response =&gt; #{</span>
+<span class="s1">            status =&gt; 200,</span>
+<span class="s1">            body =&gt; Body,</span>
+<span class="s1">            headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"text/event-stream"&gt;&gt;}</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/responses"&gt;&gt; =&gt; [</span>
+<span class="s1">            MakeResponseStep(TextSSEBytes),</span>
+<span class="s1">            MakeResponseStep(TextSSEBytes),</span>
+<span class="s1">            MakeResponseStep(TypedSSEBytes)</span>
+<span class="s1">        ],</span>
+<span class="s1">        &lt;&lt;"/v1/responses/fixture-response"&gt;&gt; =&gt; [</span>
+<span class="s1">            #{</span>
+<span class="s1">                expect =&gt; #{method =&gt; &lt;&lt;"GET"&gt;&gt;, query =&gt; &lt;&lt;"stream=true"&gt;&gt;},</span>
+<span class="s1">                response =&gt; #{</span>
+<span class="s1">                    status =&gt; 200,</span>
+<span class="s1">                    body =&gt; &lt;&lt;KeepaliveSSEBytes/binary, TextSSEBytes/binary&gt;&gt;,</span>
+<span class="s1">                    headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"text/event-stream"&gt;&gt;}</span>
+<span class="s1">                }</span>
+<span class="s1">            }</span>
+<span class="s1">        ]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/sse-example-ca.pem"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    ok = file:write_file(</span>
+<span class="s1">        CAFile,</span>
+<span class="s1">        public_key:pem_encode([</span>
+<span class="s1">            {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">         || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">        ])</span>
+<span class="s1">    ),</span>
+<span class="s1">    ok = responses_stream:run(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    _ = application:stop(openai),</span>
+<span class="s1">    ok = file:delete(CAFile)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<p>Run from the repository root with Erlang/OTP 27+ and rebar3. These examples use
+fake keys and only public Client functions. Lifecycle examples make no network
+requests; the public request and Responses examples below contact only a local Cowboy fixture.
+No environment key is required. Each example closes its Client in <code>try/after</code>.</p>
+<h2 id="local-webhook-verification">Local webhook verification</h2>
+<p>This example signs synthetic bytes and verifies them through the public API,
+including an override, tampering and verification after Client close. It makes
+no network request and is not evidence of an authentic OpenAI webhook delivery.
+In an HTTP receiver, pass the original body bytes and received signature headers.
+No JSON parse/re-encode is needed. See <a href="../docs/API/#webhooks">API</a>.</p>
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/webhook_signature.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/default/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-s<span class="w"> </span>webhook_signature<span class="w"> </span>run<span class="w"> </span>-s<span class="w"> </span>init<span class="w"> </span>stop
+</code></pre></div>
+<h2 id="local-raw-realtime-wss">Local raw Realtime WSS</h2>
+<p>This uses the existing Cowboy HTTPS/WSS fixture, a fake model/key and its local
+CA. It performs raw text/binary echo, including after HTTP Client close, then
+closes the Connection. It does not contact OpenAI, parse typed events or generate
+content. <a href="../docs/API/#realtime-raw-wss">Public API</a>,
+<a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/realtime_raw.erl">example</a>.</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/realtime_raw.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">Fixture = openai_https_fixture:start(),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/realtime-example-ca.pem"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    PEM = public_key:pem_encode([</span>
+<span class="s1">        {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">     || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">    ]),</span>
+<span class="s1">    ok = file:write_file(CAFile, PEM),</span>
+<span class="s1">    ok = realtime_raw:run(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    _ = application:stop(openai),</span>
+<span class="s1">    ok = file:delete(CAFile)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<h2 id="local-provider-and-subject-authentication">Local provider and subject authentication</h2>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/providers.erl">providers.erl</a> uses supplied Vertex/Bedrock bearer and Bedrock
+SigV4 credentials. <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/workload_identity.erl">workload_identity.erl</a> demonstrates
+deferred subject evaluation, explicit shared Auth, cached use, invalidation and
+independent Auth/Client close. All credentials, IDs, token responses and API data
+below are synthetic. This runs six local GETs and two local token-exchange POSTs;
+it does not invoke cloud discovery or contact OpenAI. X.509/native discovery
+coverage is not demonstrated by these examples.</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/providers.erl<span class="w"> </span>examples/workload_identity.erl
+<span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">ModelsStep = #{</span>
+<span class="s1">    response =&gt; #{</span>
+<span class="s1">        status =&gt; 200,</span>
+<span class="s1">        headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;},</span>
+<span class="s1">        body =&gt; &lt;&lt;"{\"data\":[]}"&gt;&gt;</span>
+<span class="s1">    }</span>
+<span class="s1">},</span>
+<span class="s1">TokenStep = #{</span>
+<span class="s1">    response =&gt; #{</span>
+<span class="s1">        status =&gt; 200,</span>
+<span class="s1">        headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;},</span>
+<span class="s1">        body =&gt; &lt;&lt;"{\"access_token\":\"fake-openai-token\",\"expires_in\":3600}"&gt;&gt;</span>
+<span class="s1">    }</span>
+<span class="s1">},</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/models"&gt;&gt; =&gt; lists:duplicate(6, ModelsStep),</span>
+<span class="s1">        &lt;&lt;"/oauth/token"&gt;&gt; =&gt; lists:duplicate(2, TokenStep)</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/client-examples/auth-example-ca.pem"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    PEM = public_key:pem_encode([</span>
+<span class="s1">        {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">     || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">    ]),</span>
+<span class="s1">    ok = file:write_file(CAFile, PEM),</span>
+<span class="s1">    BaseURL = &lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;,</span>
+<span class="s1">    ExchangeURL = &lt;&lt;(maps:get(url, Fixture))/binary, "oauth/token"&gt;&gt;,</span>
+<span class="s1">    ok = providers:run(BaseURL, CAFile),</span>
+<span class="s1">    ok = workload_identity:run(BaseURL, ExchangeURL, CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    _ = application:stop(openai),</span>
+<span class="s1">    ok = file:delete(CAFile)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<h2 id="local-protected-x509-and-google-file-flow">Local protected X.509 and Google file flow</h2>
+<p>This command uses the same Cowboy fixture and controlled CONNECT relay. Eight
+HTTP requests stay on loopback: X.509 exchange/API, Google service-account
+exchange/API, a shared Google Auth exchange with two independent HTTP clients
+and a signed GET from a controlled fake AWS profile.
+Certificates and the RSA key are newly generated fake material.
+The relay preserves the fixed X.509 auth authority/SNI while routing its TCP
+connection locally; peer/hostname and client-certificate verification stay on.
+The metadata helper example constructs descriptors only and sends no metadata
+request. These are local examples, not authentic cloud evidence.</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/providers.erl<span class="w"> </span>examples/workload_identity.erl
+<span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">FixtureDir = filename:join(</span>
+<span class="s1">    "_checkout/tmp/client-examples", "auth-" ++ integer_to_list(erlang:system_time(microsecond))</span>
+<span class="s1">),</span>
+<span class="s1">ok = filelib:ensure_dir(filename:join(FixtureDir, "placeholder")),</span>
+<span class="s1">MakeResponseStep = fun(Body) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        response =&gt; #{</span>
+<span class="s1">            status =&gt; 200,</span>
+<span class="s1">            body =&gt; Body,</span>
+<span class="s1">            headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;}</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">TokenStep = MakeResponseStep(&lt;&lt;"{\"access_token\":\"fake-access\",\"expires_in\":3600}"&gt;&gt;),</span>
+<span class="s1">X509Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    client_auth =&gt; true,</span>
+<span class="s1">    dns_names =&gt; ["localhost", "mtls.auth.openai.com"],</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/oauth/token"&gt;&gt; =&gt; [TokenStep], &lt;&lt;"/v1/models"&gt;&gt; =&gt; [MakeResponseStep(&lt;&lt;"{}"&gt;&gt;)]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">try</span>
+<span class="s1">    GoogleFixture = openai_https_fixture:start(#{</span>
+<span class="s1">        routes =&gt; #{</span>
+<span class="s1">            &lt;&lt;"/google/token"&gt;&gt; =&gt; [TokenStep, TokenStep],</span>
+<span class="s1">            &lt;&lt;"/v1/models"&gt;&gt; =&gt; lists:duplicate(4, MakeResponseStep(&lt;&lt;"{}"&gt;&gt;))</span>
+<span class="s1">        }</span>
+<span class="s1">    }),</span>
+<span class="s1">    try</span>
+<span class="s1">        #{port := X509Port} = uri_string:parse(maps:get(url, X509Fixture)),</span>
+<span class="s1">        ProxyFixture = openai_https_fixture:start(#{</span>
+<span class="s1">            proxy =&gt; #{</span>
+<span class="s1">                target =&gt; maps:get(url, X509Fixture),</span>
+<span class="s1">                authorities =&gt; [</span>
+<span class="s1">                    &lt;&lt;"mtls.auth.openai.com:443"&gt;&gt;,</span>
+<span class="s1">                    &lt;&lt;"localhost:", (integer_to_binary(X509Port))/binary&gt;&gt;</span>
+<span class="s1">                ]</span>
+<span class="s1">            }</span>
+<span class="s1">        }),</span>
+<span class="s1">        try</span>
+<span class="s1">            TLSOptions = maps:get(tls, X509Fixture),</span>
+<span class="s1">            {KeyType, KeyDER} = proplists:get_value(key, TLSOptions),</span>
+<span class="s1">            ClientCertFile = filename:join(FixtureDir, "client.pem"),</span>
+<span class="s1">            ClientKeyFile = filename:join(FixtureDir, "client-key.pem"),</span>
+<span class="s1">            ok = file:write_file(</span>
+<span class="s1">                ClientCertFile,</span>
+<span class="s1">                public_key:pem_encode([</span>
+<span class="s1">                    {</span>
+<span class="s1">                        list_to_existing_atom("Certificate"),</span>
+<span class="s1">                        proplists:get_value(cert, TLSOptions),</span>
+<span class="s1">                        not_encrypted</span>
+<span class="s1">                    }</span>
+<span class="s1">                ])</span>
+<span class="s1">            ),</span>
+<span class="s1">            ok = file:write_file(</span>
+<span class="s1">                ClientKeyFile, public_key:pem_encode([{KeyType, KeyDER, not_encrypted}])</span>
+<span class="s1">            ),</span>
+<span class="s1">            ok = workload_identity:run_x509(</span>
+<span class="s1">                &lt;&lt;(maps:get(url, X509Fixture))/binary, "v1"&gt;&gt;,</span>
+<span class="s1">                #{</span>
+<span class="s1">                    cacerts =&gt; maps:get(cacerts, X509Fixture),</span>
+<span class="s1">                    certfile =&gt; list_to_binary(ClientCertFile),</span>
+<span class="s1">                    keyfile =&gt; list_to_binary(ClientKeyFile)</span>
+<span class="s1">                },</span>
+<span class="s1">                #{</span>
+<span class="s1">                    url =&gt; maps:get(url, ProxyFixture),</span>
+<span class="s1">                    tls =&gt; #{cacerts =&gt; maps:get(cacerts, ProxyFixture)}</span>
+<span class="s1">                }</span>
+<span class="s1">            ),</span>
+<span class="s1">            CAFile = filename:join(FixtureDir, "google-ca.pem"),</span>
+<span class="s1">            ok = file:write_file(</span>
+<span class="s1">                CAFile,</span>
+<span class="s1">                public_key:pem_encode([</span>
+<span class="s1">                    {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">                 || Certificate &lt;- maps:get(cacerts, GoogleFixture)</span>
+<span class="s1">                ])</span>
+<span class="s1">            ),</span>
+<span class="s1">            RSAKey = public_key:generate_key({rsa, 2048, 65537}),</span>
+<span class="s1">            PrivateKeyPEM = public_key:pem_encode([</span>
+<span class="s1">                public_key:pem_entry_encode(element(1, RSAKey), RSAKey)</span>
+<span class="s1">            ]),</span>
+<span class="s1">            ServiceAccountInfo = #{</span>
+<span class="s1">                &lt;&lt;"type"&gt;&gt; =&gt; &lt;&lt;"service_account"&gt;&gt;,</span>
+<span class="s1">                &lt;&lt;"client_email"&gt;&gt; =&gt; &lt;&lt;"fake@example.invalid"&gt;&gt;,</span>
+<span class="s1">                &lt;&lt;"private_key"&gt;&gt; =&gt; PrivateKeyPEM,</span>
+<span class="s1">                &lt;&lt;"token_uri"&gt;&gt; =&gt; &lt;&lt;(maps:get(url, GoogleFixture))/binary, "google/token"&gt;&gt;</span>
+<span class="s1">            },</span>
+<span class="s1">            ok = providers:run_google(</span>
+<span class="s1">                &lt;&lt;(maps:get(url, GoogleFixture))/binary, "v1"&gt;&gt;,</span>
+<span class="s1">                list_to_binary(CAFile),</span>
+<span class="s1">                ServiceAccountInfo</span>
+<span class="s1">            ),</span>
+<span class="s1">            ok = providers:run_shared_google(</span>
+<span class="s1">                &lt;&lt;(maps:get(url, GoogleFixture))/binary, "v1"&gt;&gt;,</span>
+<span class="s1">                list_to_binary(CAFile),</span>
+<span class="s1">                ServiceAccountInfo</span>
+<span class="s1">            ),</span>
+<span class="s1">            PreviousEnvironment = [</span>
+<span class="s1">                {EnvName, os:getenv(EnvName)}</span>
+<span class="s1">             || EnvName &lt;- ["AWS_CONFIG_FILE", "AWS_SHARED_CREDENTIALS_FILE"]</span>
+<span class="s1">            ],</span>
+<span class="s1">            try</span>
+<span class="s1">                ConfigFile = filename:join(FixtureDir, "aws-config"),</span>
+<span class="s1">                SharedFile = filename:join(FixtureDir, "aws-credentials"),</span>
+<span class="s1">                ok = file:write_file(ConfigFile, &lt;&lt;&gt;&gt;),</span>
+<span class="s1">                ok = file:write_file(</span>
+<span class="s1">                    SharedFile,</span>
+<span class="s1">                    &lt;&lt;"[example]\naws_access_key_id=FAKEACCESS\naws_secret_access_key=fake-secret\n"&gt;&gt;</span>
+<span class="s1">                ),</span>
+<span class="s1">                true = os:putenv("AWS_CONFIG_FILE", ConfigFile),</span>
+<span class="s1">                true = os:putenv("AWS_SHARED_CREDENTIALS_FILE", SharedFile),</span>
+<span class="s1">                ok = providers:run_native_aws(</span>
+<span class="s1">                    &lt;&lt;(maps:get(url, GoogleFixture))/binary, "v1"&gt;&gt;,</span>
+<span class="s1">                    list_to_binary(CAFile),</span>
+<span class="s1">                    &lt;&lt;"example"&gt;&gt;</span>
+<span class="s1">                )</span>
+<span class="s1">            after</span>
+<span class="s1">                lists:foreach(</span>
+<span class="s1">                    fun</span>
+<span class="s1">                        ({EnvName, false}) -&gt; true = os:unsetenv(EnvName);</span>
+<span class="s1">                        ({EnvName, EnvValue}) -&gt; true = os:putenv(EnvName, EnvValue)</span>
+<span class="s1">                    end,</span>
+<span class="s1">                    PreviousEnvironment</span>
+<span class="s1">                )</span>
+<span class="s1">            end,</span>
+<span class="s1">            ok = workload_identity:metadata_descriptors(),</span>
+<span class="s1">            ok = openai_https_fixture:assert_complete(X509Fixture),</span>
+<span class="s1">            ok = openai_https_fixture:assert_complete(GoogleFixture)</span>
+<span class="s1">        after</span>
+<span class="s1">            ok = openai_https_fixture:stop(ProxyFixture)</span>
+<span class="s1">        end</span>
+<span class="s1">    after</span>
+<span class="s1">        ok = openai_https_fixture:stop(GoogleFixture)</span>
+<span class="s1">    end</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(X509Fixture),</span>
+<span class="s1">    _ = application:stop(openai),</span>
+<span class="s1">    ok = file:del_dir_r(FixtureDir)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<h2 id="client-lifecycle">Client lifecycle</h2>
+<p>See also <a href="#local-provider-and-subject-authentication">local provider and subject authentication</a>.</p>
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/api_key.erl<span class="w"> </span>examples/api_key_provider.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/default/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-s<span class="w"> </span>api_key<span class="w"> </span>run<span class="w"> </span>-s<span class="w"> </span>init<span class="w"> </span>stop
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/default/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-s<span class="w"> </span>api_key_provider<span class="w"> </span>run<span class="w"> </span>-s<span class="w"> </span>init<span class="w"> </span>stop
+</code></pre></div>
+<p>If rebar3 is available only as a local executable, use <code>./rebar3 compile</code>.
+Compiled examples stay in the ignored directory; dependencies come from the
+existing rebar3 build.</p>
+<ul>
+<li><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/api_key.erl">api_key.erl</a>: supply a ready binary key, derive immutable options, and close
+  the shared context through the derived Client; repeated close is safe.
+  It also sets a fake admin key and derives a replacement; these are values only,
+  without credential evaluation or administration requests.
+  Explicit <code>base_url</code> overrides environment; the derived URL changes only that
+  handle's options, without opening a connection or re-reading URL environment.
+  The same example merges <code>default_headers</code> and replaces them with
+  <code>set_default_headers</code>; custom-header environment is read at creation/copy.
+  It also supplies <code>default_query</code>, merges an override and resets it with
+  <code>set_default_query</code>; query defaults have no environment variable. The example
+  creates/closes handles only; query transmission awaits a public resource API.
+  It also configures redirect defaults, certificate-environment selection and a
+  fake HTTPS proxy using public options. No proxy listener is needed to run it:
+  creation/derivation do not connect. See <a href="../docs/API/#tls-proxy-and-redirects">TLS settings</a>
+  for local CA and client-certificate PEM configuration.
+  It also sets a complete phase <code>timeout</code> map, then disables phases in a derived
+  handle with an explicit <code>total_timeout_ms</code>. These are independent settings;
+  the example makes no request and does not demonstrate expiry.
+  It also sets <code>max_retries</code> and disables retries on the derived handle; actual
+  attempt/replay behavior will be demonstrated with a public resource method.</li>
+<li><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/api_key_provider.erl">api_key_provider.erl</a>: supply a user callback. Creating
+  the Client does not evaluate it; this lifecycle-only example makes no request.</li>
+</ul>
+<h2 id="sequential-and-concurrent-public-requests">Sequential and concurrent public requests</h2>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/public_requests.erl">public_requests.erl</a> makes five GETs against the existing
+local models fixture: sequential JSON, same-origin absolute generic/raw plus parse, a fake-key 401,
+and two concurrent successful GETs. It prints safe result summaries, waits for
+worker termination, and closes the shared Client afterwards, including on error.
+There are no real credentials or OpenAI calls. The fixture is test-only.</p>
+<p>Run from the project root:</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/public_requests.erl
+<span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">Fixture = openai_https_fixture:start(),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/public-example-ca.pem"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    PEM = public_key:pem_encode([</span>
+<span class="s1">        {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">     || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">    ]),</span>
+<span class="s1">    ok = file:write_file(CAFile, PEM),</span>
+<span class="s1">    ok = public_requests:run(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    _ = application:stop(openai),</span>
+<span class="s1">    ok = file:delete(CAFile)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<p>See the <a href="../docs/API/">API reference</a> and <a href="../docs/CONTRACTS/">contracts</a>.</p>
+<h2 id="stored-responses-lifecycle">Stored Responses lifecycle</h2>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/responses_create.erl">responses_create.erl</a> makes a local create, parsed/raw
+retrieve and raw delete/parse. Deletion is attempted in after even if retrieval
+fails, then Client is closed. A fake key/local CA and sanitized captured bodies
+are used; replay is not a new OpenAI generation. The stored ID is never printed.
+The example handles a non-JSON successful text result separately: it reports the
+fallback without inventing a stored ID. A real create with no usable ID has an
+unknown resource outcome; do not automatically repeat it or claim deletion.
+<code>response_operations</code> similarly requires a model before reading model fields.</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/responses_create.erl
+<span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">{ok, Body} = file:read_file("test/openai_responses_SUITE_data/retrieve.body.json"),</span>
+<span class="s1">{ok, Ack} = file:read_file("test/openai_responses_SUITE_data/delete.body.json"),</span>
+<span class="s1">MakeResponseStep = #{</span>
+<span class="s1">    response =&gt; #{</span>
+<span class="s1">        status =&gt; 200,</span>
+<span class="s1">        body =&gt; Body,</span>
+<span class="s1">        headers =&gt; #{</span>
+<span class="s1">            &lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;,</span>
+<span class="s1">            &lt;&lt;"x-request-id"&gt;&gt; =&gt; &lt;&lt;"local-example-id"&gt;&gt;</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">},</span>
+<span class="s1">Deleted = #{</span>
+<span class="s1">    response =&gt; #{</span>
+<span class="s1">        status =&gt; 200,</span>
+<span class="s1">        body =&gt; Ack,</span>
+<span class="s1">        headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;}</span>
+<span class="s1">    }</span>
+<span class="s1">},</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/responses"&gt;&gt; =&gt; [MakeResponseStep],</span>
+<span class="s1">        &lt;&lt;"/v1/responses/resp_fixture"&gt;&gt; =&gt; [MakeResponseStep, MakeResponseStep, Deleted]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/responses-example-ca.pem"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    PEM = public_key:pem_encode([</span>
+<span class="s1">        {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">     || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">    ]),</span>
+<span class="s1">    ok = file:write_file(CAFile, PEM),</span>
+<span class="s1">    ok = responses_create:run(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    _ = application:stop(openai),</span>
+<span class="s1">    ok = file:delete(CAFile)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<p>This command sends nothing to OpenAI. A real store=true POST can be billed and
+persists a response: HTTP Client close does not delete it. Streaming and other
+resource methods are not demonstrated.</p>
+<h3 id="using-your-own-pem-files">Using your own PEM files</h3>
+<p>This optional configuration-only example does <strong>not</strong> generate certificates.
+First perform the build and <code>erlc</code> steps in <a href="#client-lifecycle">Client lifecycle</a>,
+so <code>_build/default/lib/*/ebin</code> and <code>_checkout/tmp/client-examples/api_key.beam</code>
+are available. The preceding stored-Responses command does not compile <code>api_key</code>.
+Provide these readable files and export each variable in the shell running <code>erl</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>File you provide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LOCAL_CA_FILE</code></td>
+<td>PEM CA certificate bundle for <code>cacertfile</code></td>
+</tr>
+<tr>
+<td><code>LOCAL_CLIENT_CERT</code></td>
+<td>PEM client certificate/chain for <code>certfile</code></td>
+</tr>
+<tr>
+<td><code>LOCAL_CLIENT_KEY</code></td>
+<td>Matching unencrypted PEM private key for <code>keyfile</code>; this example supplies no password</td>
+</tr>
+</tbody>
+</table>
+<p>Use absolute paths or paths relative to the checkout root. Requirements and the
+separate encrypted-key password option are described in
+<a href="../docs/API/#tls-proxy-and-redirects">TLS configuration</a> and
+<a href="../docs/CONTRACTS/#tls-and-proxy-isolation">trust/isolation contracts</a>.
+These inputs are user-owned and are neither overwritten nor deleted. They are
+not the temporary test PEMs generated by the HTTPS fixture commands above.
+With all three variables set, run:</p>
+<div class="highlight"><pre><span></span><code>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/default/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">ok = api_key:run_tls(</span>
+<span class="s1">    list_to_binary(os:getenv("LOCAL_CA_FILE")),</span>
+<span class="s1">    list_to_binary(os:getenv("LOCAL_CLIENT_CERT")),</span>
+<span class="s1">    list_to_binary(os:getenv("LOCAL_CLIENT_KEY"))</span>
+<span class="s1">),</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+<p>This loads and validates material and closes the Client. It makes no request;
+client-certificate acceptance by a server is covered by the local HTTPS tests.</p>
+<h2 id="local-admin-security">Local admin security</h2>
+<p>The existing <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/public_requests.erl">public_requests.erl</a> also exports <code>run_admin/2</code>:
+one generic public GET with explicit admin-only security. Both credentials are
+fake; the strict Cowboy scenario verifies the selected Authorization without
+printing it. This is not a live admin call, dedicated admin resource or Page API.</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/public_requests.erl<span class="w"> </span>examples/api_key.erl
+<span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/organization/projects"&gt;&gt; =&gt; [</span>
+<span class="s1">            #{</span>
+<span class="s1">                expect =&gt; #{</span>
+<span class="s1">                    method =&gt; &lt;&lt;"GET"&gt;&gt;,</span>
+<span class="s1">                    query =&gt; &lt;&lt;"limit=1"&gt;&gt;,</span>
+<span class="s1">                    headers =&gt; #{&lt;&lt;"authorization"&gt;&gt; =&gt; &lt;&lt;"Bearer fake-admin-key"&gt;&gt;}</span>
+<span class="s1">                },</span>
+<span class="s1">                response =&gt; #{</span>
+<span class="s1">                    status =&gt; 200,</span>
+<span class="s1">                    headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;},</span>
+<span class="s1">                    body =&gt; &lt;&lt;"{\"ok\":true}"&gt;&gt;</span>
+<span class="s1">                }</span>
+<span class="s1">            }</span>
+<span class="s1">        ]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/admin-example-ca.pem"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    PEM = public_key:pem_encode([</span>
+<span class="s1">        {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">     || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">    ]),</span>
+<span class="s1">    ok = file:write_file(CAFile, PEM),</span>
+<span class="s1">    ok = api_key:run(),</span>
+<span class="s1">    ok = public_requests:run_admin(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    _ = application:stop(openai),</span>
+<span class="s1">    ok = file:delete(CAFile)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<h2 id="count-compaction-and-background-cancellation">Count, compaction and background cancellation</h2>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/response_operations.erl">response_operations.erl</a> uses public methods with a fake
+key/local CA. It counts, parses raw CompactedResponse, creates a local background
+Response and requests server cancellation. It prints the actual state, then
+attempts deletion in <code>after</code> and closes Client. IDs/encrypted content are not
+printed. This replay makes no OpenAI calls.</p>
+<details>
+<summary>Local setup and run command</summary>
+
+<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/response_operations.erl
+<span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">{ok, Count} = file:read_file("test/openai_response_operations_SUITE_data/count.body.json"),</span>
+<span class="s1">{ok, Compact} = file:read_file("test/openai_response_operations_SUITE_data/compact.body.json"),</span>
+<span class="s1">{ok, Cancel} = file:read_file("test/openai_response_operations_SUITE_data/cancel.body.json"),</span>
+<span class="s1">MakeResponseStep = fun(Body) -&gt;</span>
+<span class="s1">    #{</span>
+<span class="s1">        response =&gt; #{</span>
+<span class="s1">            status =&gt; 200,</span>
+<span class="s1">            body =&gt; Body,</span>
+<span class="s1">            headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;}</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">end,</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{</span>
+<span class="s1">        &lt;&lt;"/v1/responses/input_tokens"&gt;&gt; =&gt; [MakeResponseStep(Count)],</span>
+<span class="s1">        &lt;&lt;"/v1/responses/compact"&gt;&gt; =&gt; [MakeResponseStep(Compact)],</span>
+<span class="s1">        &lt;&lt;"/v1/responses"&gt;&gt; =&gt; [MakeResponseStep(Cancel)],</span>
+<span class="s1">        &lt;&lt;"/v1/responses/resp_fixture/cancel"&gt;&gt; =&gt; [MakeResponseStep(Cancel)],</span>
+<span class="s1">        &lt;&lt;"/v1/responses/resp_fixture"&gt;&gt; =&gt; [MakeResponseStep(&lt;&lt;"ack"&gt;&gt;)]</span>
+<span class="s1">    }</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/operations-example-ca.pem"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    PEM = public_key:pem_encode([</span>
+<span class="s1">        {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">     || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">    ]),</span>
+<span class="s1">    ok = file:write_file(CAFile, PEM),</span>
+<span class="s1">    ok = response_operations:run(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture),</span>
+<span class="s1">    _ = application:stop(openai),</span>
+<span class="s1">    ok = file:delete(CAFile)</span>
+<span class="s1">end,</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+
+</details>
+
+<h2 id="fixture-inputs-and-cleanup">Fixture inputs and cleanup</h2>
+<p>Fixture commands require this checkout, the test profile's Cowboy dependencies,
+and the repository test helpers on the shown <code>-pa</code> paths. In particular,
+<code>openai_https_fixture</code> comes from <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/test/openai_https_fixture.erl">test/openai_https_fixture.erl</a>;
+WSS also uses <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/test/openai_wss_fixture_handler.erl">openai_wss_fixture_handler</a>,
+and the protected X.509 relay uses <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/test/openai_connect_fixture.erl">openai_connect_fixture</a>.
+Where a command compiles a fixture explicitly, it uses that output directory;
+otherwise its compiled helpers must be available in <code>_build/test/lib/openai/test</code>.
+These test modules and data are checkout prerequisites, not part of Hex usage.</p>
+<p>The following inputs are already in the repository; retain these directories
+when copying a checkout. Other local response/input bytes are created inline by
+the commands, including multipart/basic-resource upload files and fake AWS files.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Existing input files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default models fixture (sequential/concurrent requests)</td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_http_SUITE_data">test/openai_http_SUITE_data</a>: <code>success.body.json</code>, <code>invalid-key.body.json</code>, <code>fixture-headers.json</code>; the fixture resolves this directory beside its compiled module</td>
+</tr>
+<tr>
+<td>Media</td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_media_SUITE_data">test/openai_media_SUITE_data</a>: <code>speech.wav</code>, <code>03-transcription.json</code>, <code>07-image-sse.json</code></td>
+</tr>
+<tr>
+<td>Buffered parsing</td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_parsing_SUITE_data">test/openai_parsing_SUITE_data</a>: <code>chat-text.json</code>, <code>responses-tool.json</code></td>
+</tr>
+<tr>
+<td>Basic resources</td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_basic_resources_SUITE_data">test/openai_basic_resources_SUITE_data</a>: <code>models.json</code>, <code>model.json</code>, <code>embedding.json</code>, <code>moderation.json</code>, <code>file.json</code></td>
+</tr>
+<tr>
+<td>Chat</td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_chat_SUITE_data">test/openai_chat_SUITE_data</a>: <code>buffered.json</code>, <code>text.sse</code>, <code>structured.sse</code>, <code>function.sse</code></td>
+</tr>
+<tr>
+<td>Responses SSE</td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_sse_SUITE_data">test/openai_sse_SUITE_data</a>: <code>text.sse</code>, <code>structured.sse</code>, <code>keepalive.sse</code></td>
+</tr>
+<tr>
+<td>Stored Responses</td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_responses_SUITE_data">test/openai_responses_SUITE_data</a>: <code>retrieve.body.json</code>, <code>delete.body.json</code></td>
+</tr>
+<tr>
+<td>Count/compact/cancel</td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_response_operations_SUITE_data">test/openai_response_operations_SUITE_data</a>: <code>count.body.json</code>, <code>compact.body.json</code>, <code>cancel.body.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>All commands create their output directories before the relevant <code>erlc</code> or file
+writes. The protected-auth recipe additionally uses <code>filelib:ensure_dir/1</code> for
+its unique <code>auth-*</code> subdirectory before writing PEM/config files. Rebar3 manages
+its own <code>_build</code> directories. The optional own-PEM command instead requires the
+earlier Client lifecycle build and the three existing input files described above.</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Cleanup in the documented commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Example <code>.beam</code> files and their <code>_checkout/tmp/*</code> output directories</td>
+<td>Remain for reuse; no automatic directory cleanup</td>
+</tr>
+<tr>
+<td><code>_checkout/tmp/admin-example/ca.pem</code>, <code>platform-example/ca.pem</code>, <code>vector-example/ca.pem</code></td>
+<td>Remain; stopping these fixtures does not delete their exported CA files</td>
+</tr>
+<tr>
+<td>Other exported fixture CA PEMs</td>
+<td>The corresponding <code>after</code> blocks call <code>file:delete/1</code>, including <code>media-examples/fixture-ca.pem</code> and <code>client-examples/body-ca.pem</code></td>
+</tr>
+<tr>
+<td><code>basic-example.jsonl</code>, <code>basic-download.bin</code>, <code>multipart-example.txt</code> under <code>_checkout/tmp</code></td>
+<td>The corresponding <code>after</code> blocks delete the generated upload/download files</td>
+</tr>
+<tr>
+<td><code>_checkout/tmp/client-examples/body-output.json</code></td>
+<td>Remains as the HTTP Body file-helper result</td>
+</tr>
+<tr>
+<td><code>_checkout/tmp/client-examples/auth-*</code></td>
+<td>The protected-auth <code>after</code> block removes the whole generated directory, including <code>client.pem</code>, <code>client-key.pem</code>, <code>google-ca.pem</code> and fake AWS files; the generated service-account RSA key is held in memory</td>
+</tr>
+<tr>
+<td>Your own PEM inputs</td>
+<td>Remain untouched; the configuration-only example creates no output file</td>
+</tr>
+</tbody>
+</table>
+<p>These describe cleanup statements, not a fresh execution result. Cleanup can
+leave files if setup fails before reaching its <code>after</code>, cleanup itself fails, or
+the VM is interrupted. Compiled <code>_build</code> artifacts also remain. Local teardown
+does not establish cloud cleanup; these fixture commands create no real API objects.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../docs/TRANSPORT/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Transport dependencies">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Transport dependencies
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 <a href="https://scalicon.com/">Scalicon Inc.</a>
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/scalicon/openai-erlang" target="_blank" rel="noopener" title="OpenAI Erlang SDK on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.top","navigation.footer","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

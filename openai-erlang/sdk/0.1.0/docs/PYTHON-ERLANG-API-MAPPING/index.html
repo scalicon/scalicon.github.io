@@ -1,0 +1,2592 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/PYTHON-ERLANG-API-MAPPING/">
+      
+      
+      
+      
+        <link rel="prev" href="../HELPERS/">
+      
+      
+        <link rel="next" href="../RELEASE_NOTES/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.4">
+    
+    
+      
+        <title>Python and Erlang API mapping - OpenAI Erlang SDK</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=False:300,300i,400,400i,500,500i,700,700i%7CFalse:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"False";--md-code-font:"False"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/brand.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OpenAI Erlang SDK" class="md-header__button md-logo" aria-label="OpenAI Erlang SDK" data-md-component="logo">
+      
+  <img src="../../assets/scalicon-logo.svg" alt="OpenAI Erlang SDK">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenAI Erlang SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Python and Erlang API mapping
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        
+<a href="https://github.com/scalicon/openai-erlang" title="Open repository on GitHub" class="md-source">
+  <div class="md-source__icon md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg></div>
+  <div class="md-source__repository">
+    GitHub
+    <ul class="md-source__facts">
+      
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="0 stars">0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="0 forks">0</li>
+      
+    </ul>
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenAI Erlang SDK" class="md-nav__button md-logo" aria-label="OpenAI Erlang SDK" data-md-component="logo">
+      
+  <img src="../../assets/scalicon-logo.svg" alt="OpenAI Erlang SDK">
+
+    </a>
+    OpenAI Erlang SDK
+  </label>
+  
+    <div class="md-nav__source">
+      
+<a href="https://github.com/scalicon/openai-erlang" title="Open repository on GitHub" class="md-source">
+  <div class="md-source__icon md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg></div>
+  <div class="md-source__repository">
+    GitHub
+    <ul class="md-source__facts">
+      
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="0 stars">0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="0 forks">0</li>
+      
+    </ul>
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OpenAI Erlang SDK
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LICENSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Apache License
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Docs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRACTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public contracts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HELPERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public helpers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python and Erlang API mapping
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release notes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TRANSPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transport dependencies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Client examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="python-and-erlang-api-mapping">Python and Erlang API mapping</h1>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>Erlang</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/admin_api_keys.py#L46"><code>client.admin.organization.admin_api_keys.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_admin_api_keys.erl#L29"><code>openai_admin_organization_admin_api_keys:create/2,3</code></a></td>
+<td>Create an organization admin API key.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/admin_api_keys.py#L183"><code>client.admin.organization.admin_api_keys.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_admin_api_keys.erl#L57"><code>openai_admin_organization_admin_api_keys:delete/2,3</code></a></td>
+<td>Delete an organization admin API key.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/admin_api_keys.py#L131"><code>client.admin.organization.admin_api_keys.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_admin_api_keys.erl#L84"><code>openai_admin_organization_admin_api_keys:list/2,3</code></a></td>
+<td>List organization API keys.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/admin_api_keys.py#L92"><code>client.admin.organization.admin_api_keys.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_admin_api_keys.erl#L112"><code>openai_admin_organization_admin_api_keys:retrieve/2,3</code></a></td>
+<td>Retrieve a single organization API key.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/audit_logs.py#L46"><code>client.admin.organization.audit_logs.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_audit_logs.erl#L37"><code>openai_admin_organization_audit_logs:list/2,3</code></a></td>
+<td>List user actions and configuration changes within this organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/certificates.py#L288"><code>client.admin.organization.certificates.activate</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_certificates.erl#L66"><code>openai_admin_organization_certificates:activate/2,3</code></a></td>
+<td>Activate certificates at the organization level.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/certificates.py#L55"><code>client.admin.organization.certificates.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_certificates.erl#L94"><code>openai_admin_organization_certificates:create/2,3</code></a></td>
+<td>Upload a certificate to the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/certificates.py#L330"><code>client.admin.organization.certificates.deactivate</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_certificates.erl#L122"><code>openai_admin_organization_certificates:deactivate/2,3</code></a></td>
+<td>Deactivate certificates at the organization level.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/certificates.py#L249"><code>client.admin.organization.certificates.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_certificates.erl#L150"><code>openai_admin_organization_certificates:delete/2,3</code></a></td>
+<td>Delete a certificate from the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/certificates.py#L192"><code>client.admin.organization.certificates.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_certificates.erl#L177"><code>openai_admin_organization_certificates:list/2,3</code></a></td>
+<td>List uploaded certificates for this organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/certificates.py#L106"><code>client.admin.organization.certificates.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_certificates.erl#L205"><code>openai_admin_organization_certificates:retrieve/3,4</code></a></td>
+<td>Get a certificate that has been uploaded to the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/certificates.py#L150"><code>client.admin.organization.certificates.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_certificates.erl#L233"><code>openai_admin_organization_certificates:update/3,4</code></a></td>
+<td>Modify a certificate.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/data_retention.py#L42"><code>client.admin.organization.data_retention.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_data_retention.erl#L21"><code>openai_admin_organization_data_retention:retrieve/1,2</code></a></td>
+<td>Retrieve organization data retention controls.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/data_retention.py#L65"><code>client.admin.organization.data_retention.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_data_retention.erl#L48"><code>openai_admin_organization_data_retention:update/2,3</code></a></td>
+<td>Update organization data retention controls.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/external_keys.py#L249"><code>client.admin.organization.external_keys.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_external_keys.erl#L64"><code>openai_admin_organization_external_keys:create/2,3</code></a></td>
+<td>Register an external key configuration.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/external_keys.py#L409"><code>client.admin.organization.external_keys.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_external_keys.erl#L137"><code>openai_admin_organization_external_keys:delete/2,3</code></a></td>
+<td>Delete an external key config for the user's organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/external_keys.py#L359"><code>client.admin.organization.external_keys.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_external_keys.erl#L164"><code>openai_admin_organization_external_keys:list/2,3</code></a></td>
+<td>List the external key configs registered on the user's organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/external_keys.py#L322"><code>client.admin.organization.external_keys.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_external_keys.erl#L192"><code>openai_admin_organization_external_keys:retrieve/2,3</code></a></td>
+<td>Retrieve a stored external key registration for the user's organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/external_keys.py#L446"><code>client.admin.organization.external_keys.validate</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_external_keys.erl#L219"><code>openai_admin_organization_external_keys:validate/2,3</code></a></td>
+<td>Validate an external key config for the user's organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/external_storage.py#L48"><code>client.admin.organization.external_storage.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_external_storage.erl#L76"><code>openai_admin_organization_external_storage:create/2,3</code></a></td>
+<td>Register one customer-managed external storage configuration.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/external_storage.py#L182"><code>client.admin.organization.external_storage.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_external_storage.erl#L104"><code>openai_admin_organization_external_storage:delete/2,3</code></a></td>
+<td>Disconnect a customer-managed external storage configuration.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/external_storage.py#L132"><code>client.admin.organization.external_storage.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_external_storage.erl#L131"><code>openai_admin_organization_external_storage:list/2,3</code></a></td>
+<td>List the organization's customer-managed external storage configurations.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/external_storage.py#L91"><code>client.admin.organization.external_storage.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_external_storage.erl#L159"><code>openai_admin_organization_external_storage:retrieve/2,3</code></a></td>
+<td>Get one customer-managed external storage configuration.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/external_storage.py#L227"><code>client.admin.organization.external_storage.validate</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_external_storage.erl#L186"><code>openai_admin_organization_external_storage:validate/2,3</code></a></td>
+<td>Validate one customer-managed external storage configuration.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/groups.py#L69"><code>client.admin.organization.groups.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups.erl#L39"><code>openai_admin_organization_groups:create/2,3</code></a></td>
+<td>Create a new group in the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/groups.py#L241"><code>client.admin.organization.groups.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups.erl#L66"><code>openai_admin_organization_groups:delete/2,3</code></a></td>
+<td>Delete a group from the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/groups.py#L185"><code>client.admin.organization.groups.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups.erl#L93"><code>openai_admin_organization_groups:list/2,3</code></a></td>
+<td>List all groups in the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/groups.py#L107"><code>client.admin.organization.groups.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups.erl#L120"><code>openai_admin_organization_groups:retrieve/2,3</code></a></td>
+<td>Retrieve a group.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/groups.py#L144"><code>client.admin.organization.groups.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups.erl#L147"><code>openai_admin_organization_groups:update/3,4</code></a></td>
+<td>Update a group's information.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/roles.py#L46"><code>client.admin.organization.groups.roles.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups_roles.erl#L30"><code>openai_admin_organization_groups_roles:create/3,4</code></a></td>
+<td>Assign an organization role to a group within the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/roles.py#L183"><code>client.admin.organization.groups.roles.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups_roles.erl#L58"><code>openai_admin_organization_groups_roles:delete/2,3</code></a></td>
+<td>Unassign an organization role from a group within the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/roles.py#L127"><code>client.admin.organization.groups.roles.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups_roles.erl#L87"><code>openai_admin_organization_groups_roles:list/3,4</code></a></td>
+<td>List the organization roles assigned to a group within the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/roles.py#L87"><code>client.admin.organization.groups.roles.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups_roles.erl#L114"><code>openai_admin_organization_groups_roles:retrieve/2,3</code></a></td>
+<td>Retrieve an organization role assigned to a group.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/users.py#L46"><code>client.admin.organization.groups.users.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups_users.erl#L30"><code>openai_admin_organization_groups_users:create/3,4</code></a></td>
+<td>Add a user to a group.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/users.py#L184"><code>client.admin.organization.groups.users.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups_users.erl#L58"><code>openai_admin_organization_groups_users:delete/2,3</code></a></td>
+<td>Remove a user from a group.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/users.py#L127"><code>client.admin.organization.groups.users.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups_users.erl#L87"><code>openai_admin_organization_groups_users:list/3,4</code></a></td>
+<td>List the users assigned to a group.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/groups/users.py#L87"><code>client.admin.organization.groups.users.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_groups_users.erl#L114"><code>openai_admin_organization_groups_users:retrieve/2,3</code></a></td>
+<td>Retrieve a user in a group.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/invites.py#L45"><code>client.admin.organization.invites.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_invites.erl#L35"><code>openai_admin_organization_invites:create/2,3</code></a></td>
+<td>Create an invite for a user to the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/invites.py#L190"><code>client.admin.organization.invites.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_invites.erl#L62"><code>openai_admin_organization_invites:delete/2,3</code></a></td>
+<td>Delete an invite.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/invites.py#L138"><code>client.admin.organization.invites.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_invites.erl#L89"><code>openai_admin_organization_invites:list/2,3</code></a></td>
+<td>List invites in the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/invites.py#L101"><code>client.admin.organization.invites.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_invites.erl#L116"><code>openai_admin_organization_invites:retrieve/2,3</code></a></td>
+<td>Retrieve an invite.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/projects.py#L420"><code>client.admin.organization.projects.archive</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects.erl#L44"><code>openai_admin_organization_projects:archive/2,3</code></a></td>
+<td>Archive a project in the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/projects.py#L205"><code>client.admin.organization.projects.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects.erl#L71"><code>openai_admin_organization_projects:create/2,3</code></a></td>
+<td>Create a new project in the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/projects.py#L362"><code>client.admin.organization.projects.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects.erl#L99"><code>openai_admin_organization_projects:list/2,3</code></a></td>
+<td>List projects.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/projects.py#L270"><code>client.admin.organization.projects.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects.erl#L126"><code>openai_admin_organization_projects:retrieve/2,3</code></a></td>
+<td>Retrieve a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/projects.py#L307"><code>client.admin.organization.projects.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects.erl#L153"><code>openai_admin_organization_projects:update/3,4</code></a></td>
+<td>Modify a project in the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/api_keys.py#L232"><code>client.admin.organization.projects.api_keys.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_api_keys.erl#L32"><code>openai_admin_organization_projects_api_keys:delete/2,3</code></a></td>
+<td>Delete an API key from the project, including keys owned by service accounts.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/api_keys.py#L169"><code>client.admin.organization.projects.api_keys.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_api_keys.erl#L68"><code>openai_admin_organization_projects_api_keys:list/3,4</code></a></td>
+<td>List API keys in the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/api_keys.py#L44"><code>client.admin.organization.projects.api_keys.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_api_keys.erl#L96"><code>openai_admin_organization_projects_api_keys:retrieve/2,3</code></a></td>
+<td>Retrieve an API key in the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/api_keys.py#L88"><code>client.admin.organization.projects.api_keys.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_api_keys.erl#L132"><code>openai_admin_organization_projects_api_keys:update/3,4</code></a></td>
+<td>Update a project API key’s scopes or expiration.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/certificates.py#L109"><code>client.admin.organization.projects.certificates.activate</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_certificates.erl#L33"><code>openai_admin_organization_projects_certificates:activate/3,4</code></a></td>
+<td>Activate certificates at the project level.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/certificates.py#L154"><code>client.admin.organization.projects.certificates.deactivate</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_certificates.erl#L63"><code>openai_admin_organization_projects_certificates:deactivate/3,4</code></a></td>
+<td>Deactivate certificates at the project level.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/certificates.py#L49"><code>client.admin.organization.projects.certificates.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_certificates.erl#L93"><code>openai_admin_organization_projects_certificates:list/3,4</code></a></td>
+<td>List certificates for this project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/data_retention.py#L42"><code>client.admin.organization.projects.data_retention.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_data_retention.erl#L21"><code>openai_admin_organization_projects_data_retention:retrieve/2,3</code></a></td>
+<td>Retrieve project data retention controls.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/data_retention.py#L79"><code>client.admin.organization.projects.data_retention.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_data_retention.erl#L48"><code>openai_admin_organization_projects_data_retention:update/3,4</code></a></td>
+<td>Update project data retention controls.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/groups/groups.py#L56"><code>client.admin.organization.projects.groups.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_groups.erl#L39"><code>openai_admin_organization_projects_groups:create/3,4</code></a></td>
+<td>Grant a group access to a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/groups/groups.py#L208"><code>client.admin.organization.projects.groups.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_groups.erl#L67"><code>openai_admin_organization_projects_groups:delete/2,3</code></a></td>
+<td>Revoke a group's access to a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/groups/groups.py#L152"><code>client.admin.organization.projects.groups.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_groups.erl#L100"><code>openai_admin_organization_projects_groups:list/3,4</code></a></td>
+<td>List the groups that have access to a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/groups/groups.py#L106"><code>client.admin.organization.projects.groups.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_groups.erl#L128"><code>openai_admin_organization_projects_groups:retrieve/3,4</code></a></td>
+<td>Retrieve a project's group.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/groups/roles.py#L46"><code>client.admin.organization.projects.groups.roles.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_groups_roles.erl#L40"><code>openai_admin_organization_projects_groups_roles:create/3,4</code></a></td>
+<td>Assign a project role to a group within a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/groups/roles.py#L197"><code>client.admin.organization.projects.groups.roles.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_groups_roles.erl#L74"><code>openai_admin_organization_projects_groups_roles:delete/2,3</code></a></td>
+<td>Unassign a project role from a group within a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/groups/roles.py#L138"><code>client.admin.organization.projects.groups.roles.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_groups_roles.erl#L112"><code>openai_admin_organization_projects_groups_roles:list/3,4</code></a></td>
+<td>List the project roles assigned to a group within a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/groups/roles.py#L90"><code>client.admin.organization.projects.groups.roles.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_groups_roles.erl#L146"><code>openai_admin_organization_projects_groups_roles:retrieve/2,3</code></a></td>
+<td>Retrieve a project role assigned to a group.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/hosted_tool_permissions.py#L42"><code>client.admin.organization.projects.hosted_tool_permissions.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_hosted_tool_permissions.erl#L46"><code>openai_admin_organization_projects_hosted_tool_permissions:retrieve/2,3</code></a></td>
+<td>Retrieve hosted tool permissions for a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/hosted_tool_permissions.py#L79"><code>client.admin.organization.projects.hosted_tool_permissions.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_hosted_tool_permissions.erl#L75"><code>openai_admin_organization_projects_hosted_tool_permissions:update/3,4</code></a></td>
+<td>Update hosted tool permissions for a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/model_permissions.py#L130"><code>client.admin.organization.projects.model_permissions.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_model_permissions.erl#L22"><code>openai_admin_organization_projects_model_permissions:delete/2,3</code></a></td>
+<td>Delete model permissions for a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/model_permissions.py#L43"><code>client.admin.organization.projects.model_permissions.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_model_permissions.erl#L49"><code>openai_admin_organization_projects_model_permissions:retrieve/2,3</code></a></td>
+<td>Retrieve model permissions for a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/model_permissions.py#L80"><code>client.admin.organization.projects.model_permissions.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_model_permissions.erl#L76"><code>openai_admin_organization_projects_model_permissions:update/3,4</code></a></td>
+<td>Update model permissions for a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/rate_limits.py#L44"><code>client.admin.organization.projects.rate_limits.list_rate_limits</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_rate_limits.erl#L35"><code>openai_admin_organization_projects_rate_limits:list_rate_limits/3,4</code></a></td>
+<td>Retrieve the rate limits per model for a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/rate_limits.py#L105"><code>client.admin.organization.projects.rate_limits.update_rate_limit</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_rate_limits.erl#L65"><code>openai_admin_organization_projects_rate_limits:update_rate_limit/3,4</code></a></td>
+<td>Update a project rate limit.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/roles.py#L45"><code>client.admin.organization.projects.roles.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_roles.erl#L54"><code>openai_admin_organization_projects_roles:create/3,4</code></a></td>
+<td>Create a custom role for a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/roles.py#L253"><code>client.admin.organization.projects.roles.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_roles.erl#L82"><code>openai_admin_organization_projects_roles:delete/2,3</code></a></td>
+<td>Delete a custom role from a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/roles.py#L196"><code>client.admin.organization.projects.roles.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_roles.erl#L113"><code>openai_admin_organization_projects_roles:list/3,4</code></a></td>
+<td>List the roles configured for a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/roles.py#L99"><code>client.admin.organization.projects.roles.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_roles.erl#L141"><code>openai_admin_organization_projects_roles:retrieve/2,3</code></a></td>
+<td>Retrieve a project role.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/roles.py#L139"><code>client.admin.organization.projects.roles.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_roles.erl#L172"><code>openai_admin_organization_projects_roles:update/3,4</code></a></td>
+<td>Update an existing project role.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/service_accounts/service_accounts.py#L62"><code>client.admin.organization.projects.service_accounts.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_service_accounts.erl#L52"><code>openai_admin_organization_projects_service_accounts:create/3,4</code></a></td>
+<td>Create a new service account in the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/service_accounts/service_accounts.py#L278"><code>client.admin.organization.projects.service_accounts.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_service_accounts.erl#L80"><code>openai_admin_organization_projects_service_accounts:delete/2,3</code></a></td>
+<td>Delete a service account from the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/service_accounts/service_accounts.py#L223"><code>client.admin.organization.projects.service_accounts.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_service_accounts.erl#L116"><code>openai_admin_organization_projects_service_accounts:list/3,4</code></a></td>
+<td>List service accounts in the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/service_accounts/service_accounts.py#L122"><code>client.admin.organization.projects.service_accounts.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_service_accounts.erl#L144"><code>openai_admin_organization_projects_service_accounts:retrieve/2,3</code></a></td>
+<td>Retrieve a service account in the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/service_accounts/service_accounts.py#L166"><code>client.admin.organization.projects.service_accounts.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_service_accounts.erl#L180"><code>openai_admin_organization_projects_service_accounts:update/3,4</code></a></td>
+<td>Update a service account in the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/service_accounts/api_keys.py#L42"><code>client.admin.organization.projects.service_accounts.api_keys.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_service_accounts_api_keys.erl#L23"><code>openai_admin_organization_projects_service_accounts_api_keys:create/3,4</code></a></td>
+<td>Create an API key for a service account in the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/service_tier_settings.py#L44"><code>client.admin.organization.projects.service_tier_settings.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_service_tier_settings.erl#L24"><code>openai_admin_organization_projects_service_tier_settings:retrieve/2,3</code></a></td>
+<td>Retrieve the configured default and enabled service tiers for a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/service_tier_settings.py#L83"><code>client.admin.organization.projects.service_tier_settings.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_service_tier_settings.erl#L53"><code>openai_admin_organization_projects_service_tier_settings:update/3,4</code></a></td>
+<td>Update the default or enabled service tiers atomically.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/spend_alerts.py#L48"><code>client.admin.organization.projects.spend_alerts.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_spend_alerts.erl#L75"><code>openai_admin_organization_projects_spend_alerts:create/3,4</code></a></td>
+<td>Create a project spend alert.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/spend_alerts.py#L273"><code>client.admin.organization.projects.spend_alerts.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_spend_alerts.erl#L103"><code>openai_admin_organization_projects_spend_alerts:delete/2,3</code></a></td>
+<td>Delete a project spend alert.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/spend_alerts.py#L211"><code>client.admin.organization.projects.spend_alerts.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_spend_alerts.erl#L139"><code>openai_admin_organization_projects_spend_alerts:list/3,4</code></a></td>
+<td>List project spend alerts.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/spend_alerts.py#L106"><code>client.admin.organization.projects.spend_alerts.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_spend_alerts.erl#L167"><code>openai_admin_organization_projects_spend_alerts:retrieve/2,3</code></a></td>
+<td>Retrieve a project spend alert.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/spend_alerts.py#L148"><code>client.admin.organization.projects.spend_alerts.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_spend_alerts.erl#L203"><code>openai_admin_organization_projects_spend_alerts:update/3,4</code></a></td>
+<td>Update a project spend alert.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/spend_limit.py#L135"><code>client.admin.organization.projects.spend_limit.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_spend_limit.erl#L24"><code>openai_admin_organization_projects_spend_limit:delete/2,3</code></a></td>
+<td>Delete a project's hard spend limit.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/spend_limit.py#L43"><code>client.admin.organization.projects.spend_limit.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_spend_limit.erl#L51"><code>openai_admin_organization_projects_spend_limit:retrieve/2,3</code></a></td>
+<td>Get a project's hard spend limit.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/spend_limit.py#L80"><code>client.admin.organization.projects.spend_limit.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_spend_limit.erl#L78"><code>openai_admin_organization_projects_spend_limit:update/3,4</code></a></td>
+<td>Create or replace a project's hard spend limit.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/users/users.py#L56"><code>client.admin.organization.projects.users.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_users.erl#L50"><code>openai_admin_organization_projects_users:create/3,4</code></a></td>
+<td>Add a user to the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/users/users.py#L255"><code>client.admin.organization.projects.users.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_users.erl#L78"><code>openai_admin_organization_projects_users:delete/2,3</code></a></td>
+<td>Delete a user from the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/users/users.py#L200"><code>client.admin.organization.projects.users.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_users.erl#L111"><code>openai_admin_organization_projects_users:list/3,4</code></a></td>
+<td>List users in the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/users/users.py#L112"><code>client.admin.organization.projects.users.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_users.erl#L139"><code>openai_admin_organization_projects_users:retrieve/2,3</code></a></td>
+<td>Retrieve a user in the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/users/users.py#L154"><code>client.admin.organization.projects.users.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_users.erl#L172"><code>openai_admin_organization_projects_users:update/3,4</code></a></td>
+<td>Modify a user's role in the project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/users/roles.py#L46"><code>client.admin.organization.projects.users.roles.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_users_roles.erl#L40"><code>openai_admin_organization_projects_users_roles:create/3,4</code></a></td>
+<td>Assign a project role to a user within a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/users/roles.py#L197"><code>client.admin.organization.projects.users.roles.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_users_roles.erl#L74"><code>openai_admin_organization_projects_users_roles:delete/2,3</code></a></td>
+<td>Unassign a project role from a user within a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/users/roles.py#L138"><code>client.admin.organization.projects.users.roles.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_users_roles.erl#L112"><code>openai_admin_organization_projects_users_roles:list/3,4</code></a></td>
+<td>List the project roles assigned to a user within a project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/projects/users/roles.py#L90"><code>client.admin.organization.projects.users.roles.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_projects_users_roles.erl#L146"><code>openai_admin_organization_projects_users_roles:retrieve/2,3</code></a></td>
+<td>Retrieve a project role assigned to a user.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/roles.py#L45"><code>client.admin.organization.roles.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_roles.erl#L43"><code>openai_admin_organization_roles:create/2,3</code></a></td>
+<td>Create a custom role for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/roles.py#L240"><code>client.admin.organization.roles.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_roles.erl#L70"><code>openai_admin_organization_roles:delete/2,3</code></a></td>
+<td>Delete a custom role from the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/roles.py#L187"><code>client.admin.organization.roles.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_roles.erl#L97"><code>openai_admin_organization_roles:list/2,3</code></a></td>
+<td>List the roles configured for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/roles.py#L96"><code>client.admin.organization.roles.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_roles.erl#L124"><code>openai_admin_organization_roles:retrieve/2,3</code></a></td>
+<td>Retrieve an organization role.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/roles.py#L133"><code>client.admin.organization.roles.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_roles.erl#L151"><code>openai_admin_organization_roles:update/3,4</code></a></td>
+<td>Update an existing organization role.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/spend_alerts.py#L44"><code>client.admin.organization.spend_alerts.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_spend_alerts.erl#L64"><code>openai_admin_organization_spend_alerts:create/2,3</code></a></td>
+<td>Create an organization spend alert.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/spend_alerts.py#L253"><code>client.admin.organization.spend_alerts.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_spend_alerts.erl#L92"><code>openai_admin_organization_spend_alerts:delete/2,3</code></a></td>
+<td>Delete an organization spend alert.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/spend_alerts.py#L194"><code>client.admin.organization.spend_alerts.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_spend_alerts.erl#L119"><code>openai_admin_organization_spend_alerts:list/2,3</code></a></td>
+<td>List organization spend alerts.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/spend_alerts.py#L99"><code>client.admin.organization.spend_alerts.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_spend_alerts.erl#L147"><code>openai_admin_organization_spend_alerts:retrieve/2,3</code></a></td>
+<td>Retrieve an organization spend alert.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/spend_alerts.py#L136"><code>client.admin.organization.spend_alerts.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_spend_alerts.erl#L174"><code>openai_admin_organization_spend_alerts:update/3,4</code></a></td>
+<td>Update an organization spend alert.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/spend_limit.py#L118"><code>client.admin.organization.spend_limit.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_spend_limit.erl#L24"><code>openai_admin_organization_spend_limit:delete/1,2</code></a></td>
+<td>Delete the organization's hard spend limit.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/spend_limit.py#L43"><code>client.admin.organization.spend_limit.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_spend_limit.erl#L51"><code>openai_admin_organization_spend_limit:retrieve/1,2</code></a></td>
+<td>Get the organization's hard spend limit.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/spend_limit.py#L66"><code>client.admin.organization.spend_limit.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_spend_limit.erl#L78"><code>openai_admin_organization_spend_limit:update/2,3</code></a></td>
+<td>Create or replace the organization's hard spend limit.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/usage.py#L67"><code>client.admin.organization.usage.audio_speeches</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_usage.erl#L235"><code>openai_admin_organization_usage:audio_speeches/2,3</code></a></td>
+<td>Retrieve organization speech usage.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/usage.py#L153"><code>client.admin.organization.usage.audio_transcriptions</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_usage.erl#L285"><code>openai_admin_organization_usage:audio_transcriptions/2,3</code></a></td>
+<td>Get audio transcriptions usage details for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/usage.py#L239"><code>client.admin.organization.usage.code_interpreter_sessions</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_usage.erl#L336"><code>openai_admin_organization_usage:code_interpreter_sessions/2,3</code></a></td>
+<td>Get code interpreter sessions usage details for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/usage.py#L313"><code>client.admin.organization.usage.completions</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_usage.erl#L366"><code>openai_admin_organization_usage:completions/2,3</code></a></td>
+<td>Get completions usage details for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/usage.py#L408"><code>client.admin.organization.usage.costs</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_usage.erl#L418"><code>openai_admin_organization_usage:costs/2,3</code></a></td>
+<td>Get costs details for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/usage.py#L493"><code>client.admin.organization.usage.decisions</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_usage.erl#L465"><code>openai_admin_organization_usage:decisions/2,3</code></a></td>
+<td>Get Decisions API usage details for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/usage.py#L590"><code>client.admin.organization.usage.embeddings</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_usage.erl#L517"><code>openai_admin_organization_usage:embeddings/2,3</code></a></td>
+<td>Get embeddings usage details for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/usage.py#L676"><code>client.admin.organization.usage.file_search_calls</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_usage.erl#L567"><code>openai_admin_organization_usage:file_search_calls/2,3</code></a></td>
+<td>Get file search calls usage details for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/usage.py#L763"><code>client.admin.organization.usage.images</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_usage.erl#L617"><code>openai_admin_organization_usage:images/2,3</code></a></td>
+<td>Get images usage details for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/usage.py#L860"><code>client.admin.organization.usage.moderations</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_usage.erl#L670"><code>openai_admin_organization_usage:moderations/2,3</code></a></td>
+<td>Get moderations usage details for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/usage.py#L946"><code>client.admin.organization.usage.vector_stores</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_usage.erl#L720"><code>openai_admin_organization_usage:vector_stores/2,3</code></a></td>
+<td>Get vector stores usage details for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/usage.py#L1020"><code>client.admin.organization.usage.web_search_calls</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_usage.erl#L748"><code>openai_admin_organization_usage:web_search_calls/2,3</code></a></td>
+<td>Get web search calls usage details for the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/users/users.py#L207"><code>client.admin.organization.users.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_users.erl#L30"><code>openai_admin_organization_users:delete/2,3</code></a></td>
+<td>Delete a user from the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/users/users.py#L151"><code>client.admin.organization.users.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_users.erl#L57"><code>openai_admin_organization_users:list/2,3</code></a></td>
+<td>List all of the users in the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/users/users.py#L56"><code>client.admin.organization.users.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_users.erl#L84"><code>openai_admin_organization_users:retrieve/2,3</code></a></td>
+<td>Retrieve a user by their identifier.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/users/users.py#L93"><code>client.admin.organization.users.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_users.erl#L111"><code>openai_admin_organization_users:update/3,4</code></a></td>
+<td>Modify a user's role in the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/users/roles.py#L46"><code>client.admin.organization.users.roles.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_users_roles.erl#L30"><code>openai_admin_organization_users_roles:create/3,4</code></a></td>
+<td>Assign an organization role to a user within the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/users/roles.py#L183"><code>client.admin.organization.users.roles.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_users_roles.erl#L58"><code>openai_admin_organization_users_roles:delete/2,3</code></a></td>
+<td>Unassign an organization role from a user within the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/users/roles.py#L127"><code>client.admin.organization.users.roles.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_users_roles.erl#L87"><code>openai_admin_organization_users_roles:list/3,4</code></a></td>
+<td>List the organization roles assigned to a user within the organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/users/roles.py#L87"><code>client.admin.organization.users.roles.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_users_roles.erl#L114"><code>openai_admin_organization_users_roles:retrieve/2,3</code></a></td>
+<td>Retrieve an organization role assigned to a user.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/workload_identity_providers/workload_identity_providers.py#L61"><code>client.admin.organization.workload_identity_providers.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_workload_identity_providers.erl#L97"><code>openai_admin_organization_workload_identity_providers:create/2,3</code></a></td>
+<td>Register an OIDC provider for keyless project service-account authentication.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/workload_identity_providers/workload_identity_providers.py#L267"><code>client.admin.organization.workload_identity_providers.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_workload_identity_providers.erl#L134"><code>openai_admin_organization_workload_identity_providers:delete/2,3</code></a></td>
+<td>Delete a provider after deleting all its federation rules.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/workload_identity_providers/workload_identity_providers.py#L221"><code>client.admin.organization.workload_identity_providers.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_workload_identity_providers.erl#L164"><code>openai_admin_organization_workload_identity_providers:list/2,3</code></a></td>
+<td>List OIDC providers in the authenticated Admin API key's organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/workload_identity_providers/workload_identity_providers.py#L117"><code>client.admin.organization.workload_identity_providers.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_workload_identity_providers.erl#L192"><code>openai_admin_organization_workload_identity_providers:retrieve/2,3</code></a></td>
+<td>Retrieve an OIDC provider in the authenticated organization.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/workload_identity_providers/workload_identity_providers.py#L159"><code>client.admin.organization.workload_identity_providers.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_workload_identity_providers.erl#L222"><code>openai_admin_organization_workload_identity_providers:update/3,4</code></a></td>
+<td>Update supplied provider fields, preserving omitted fields.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/workload_identity_providers/federation_rules.py#L49"><code>client.admin.organization.workload_identity_providers.federation_rules.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_workload_identity_providers_federation_rules.erl#L99"><code>openai_admin_organization_workload_identity_providers_federation_rules:create/3,4</code></a></td>
+<td>Bind verified token attributes to an existing project service account.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/workload_identity_providers/federation_rules.py#L277"><code>client.admin.organization.workload_identity_providers.federation_rules.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_workload_identity_providers_federation_rules.erl#L139"><code>openai_admin_organization_workload_identity_providers_federation_rules:delete/2,3</code></a></td>
+<td>Delete a federation rule to a project service account.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/workload_identity_providers/federation_rules.py#L221"><code>client.admin.organization.workload_identity_providers.federation_rules.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_workload_identity_providers_federation_rules.erl#L180"><code>openai_admin_organization_workload_identity_providers_federation_rules:list/3,4</code></a></td>
+<td>List the provider's federation rules to project service accounts.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/workload_identity_providers/federation_rules.py#L110"><code>client.admin.organization.workload_identity_providers.federation_rules.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_workload_identity_providers_federation_rules.erl#L212"><code>openai_admin_organization_workload_identity_providers_federation_rules:retrieve/2,3</code></a></td>
+<td>Retrieve a federation rule owned by the authenticated organization and provider.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/admin/organization/workload_identity_providers/federation_rules.py#L158"><code>client.admin.organization.workload_identity_providers.federation_rules.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_admin_organization_workload_identity_providers_federation_rules.erl#L253"><code>openai_admin_organization_workload_identity_providers_federation_rules:update/3,4</code></a></td>
+<td>Update supplied matcher, permission, metadata, or enabled fields.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/audio/speech.py#L50"><code>client.audio.speech.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_audio_speech.erl#L34"><code>openai_audio_speech:create/2,3</code></a></td>
+<td>Generate speech audio.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/audio/transcriptions.py#L572"><code>client.audio.transcriptions.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_audio_transcriptions.erl#L42"><code>openai_audio_transcriptions:create/2,3</code></a></td>
+<td>Create an audio transcription.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/audio/voice_consents.py#L47"><code>client.audio.voice_consents.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_audio_voice_consents.erl#L48"><code>openai_audio_voice_consents:create/2,3</code></a></td>
+<td>Create a voice consent.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/audio/voice_consents.py#L239"><code>client.audio.voice_consents.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_audio_voice_consents.erl#L140"><code>openai_audio_voice_consents:delete/2,3</code></a></td>
+<td>Delete a voice consent.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/audio/voice_consents.py#L186"><code>client.audio.voice_consents.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_audio_voice_consents.erl#L120"><code>openai_audio_voice_consents:list/2,3</code></a></td>
+<td>List voice consents.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/audio/voice_consents.py#L108"><code>client.audio.voice_consents.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_audio_voice_consents.erl#L72"><code>openai_audio_voice_consents:retrieve/2,3</code></a></td>
+<td>Retrieve a voice consent.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/audio/voice_consents.py#L145"><code>client.audio.voice_consents.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_audio_voice_consents.erl#L96"><code>openai_audio_voice_consents:update/3,4</code></a></td>
+<td>Update a voice consent.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/audio/voices.py#L148"><code>client.audio.voices.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_audio_voices.erl#L35"><code>openai_audio_voices:create/2,3</code></a></td>
+<td>Create a custom voice.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/audio/voices.py#L196"><code>client.audio.voices.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_audio_voices.erl#L59"><code>openai_audio_voices:delete/2,3</code></a></td>
+<td>Delete a custom voice.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/batches.py#L226"><code>client.batches.cancel</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_batches.erl#L99"><code>openai_batches:cancel/2,3</code></a></td>
+<td>Cancel a Batch job.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/batches.py#L47"><code>client.batches.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_batches.erl#L30"><code>openai_batches:create/2,3</code></a></td>
+<td>Create a Batch job.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/batches.py#L173"><code>client.batches.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_batches.erl#L76"><code>openai_batches:list/2,3</code></a></td>
+<td>List Batch jobs.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/batches.py#L136"><code>client.batches.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_batches.erl#L53"><code>openai_batches:retrieve/2,3</code></a></td>
+<td>Retrieve a Batch job.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/chat/completions/completions.py#L1563"><code>client.chat.completions.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_chat_completions.erl#L83"><code>openai_chat_completions:create/2,3</code></a></td>
+<td>Create a Chat completion.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/chat/completions/completions.py#L1823"><code>client.chat.completions.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_chat_completions.erl#L135"><code>openai_chat_completions:delete/2,3</code></a></td>
+<td>Delete a Chat completion.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/chat/completions/completions.py#L1757"><code>client.chat.completions.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_chat_completions.erl#L96"><code>openai_chat_completions:list/2,3</code></a></td>
+<td>List stored Chat completions.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/chat/completions/completions.py#L1669"><code>client.chat.completions.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_chat_completions.erl#L115"><code>openai_chat_completions:retrieve/2,3</code></a></td>
+<td>Retrieve a Chat completion.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/chat/completions/completions.py#L1708"><code>client.chat.completions.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_chat_completions.erl#L125"><code>openai_chat_completions:update/3,4</code></a></td>
+<td>Update a Chat completion.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/chat/completions/messages.py#L47"><code>client.chat.completions.messages.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_chat_completions_messages.erl#L11"><code>openai_chat_completions_messages:list/3,4</code></a></td>
+<td>List stored Chat messages.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/completions.py#L527"><code>client.completions.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_completions.erl#L48"><code>openai_completions:create/2,3</code></a></td>
+<td>Create a legacy completion.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/containers/containers.py#L58"><code>client.containers.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_containers.erl#L87"><code>openai_containers:create/2,3</code></a></td>
+<td>Create a Container.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/containers/containers.py#L220"><code>client.containers.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_containers.erl#L114"><code>openai_containers:delete/2,3</code></a></td>
+<td>Delete a Container.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/containers/containers.py#L158"><code>client.containers.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_containers.erl#L140"><code>openai_containers:list/2,3</code></a></td>
+<td>List containers.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/containers/containers.py#L121"><code>client.containers.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_containers.erl#L165"><code>openai_containers:retrieve/2,3</code></a></td>
+<td>Retrieve a Container.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/containers/files/files.py#L59"><code>client.containers.files.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_containers_files.erl#L32"><code>openai_containers_files:create/3,4</code></a></td>
+<td>Add a file to a container.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/containers/files/files.py#L221"><code>client.containers.files.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_containers_files.erl#L57"><code>openai_containers_files:delete/2,3</code></a></td>
+<td>Delete a Container file.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/containers/files/files.py#L160"><code>client.containers.files.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_containers_files.erl#L87"><code>openai_containers_files:list/3,4</code></a></td>
+<td>List files in a container.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/containers/files/files.py#L120"><code>client.containers.files.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_containers_files.erl#L112"><code>openai_containers_files:retrieve/2,3</code></a></td>
+<td>Retrieve a Container file.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/containers/files/content.py#L43"><code>client.containers.files.content.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_containers_files_content.erl#L16"><code>openai_containers_files_content:retrieve/2,3</code></a></td>
+<td>Retrieve Container file bytes.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/content_provenance_checks.py#L43"><code>client.content_provenance_checks.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_content_provenance_checks.erl#L20"><code>openai_content_provenance_checks:create/2,3</code></a></td>
+<td>Check media content provenance.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/conversations/conversations.py#L60"><code>client.conversations.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_conversations.erl#L1546"><code>openai_conversations:create/2,3</code></a></td>
+<td>Create a Conversation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/conversations/conversations.py#L195"><code>client.conversations.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_conversations.erl#L1572"><code>openai_conversations:delete/2,3</code></a></td>
+<td>Delete a Conversation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/conversations/conversations.py#L113"><code>client.conversations.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_conversations.erl#L1597"><code>openai_conversations:retrieve/2,3</code></a></td>
+<td>Retrieve a Conversation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/conversations/conversations.py#L150"><code>client.conversations.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_conversations.erl#L1622"><code>openai_conversations:update/3,4</code></a></td>
+<td>Update a Conversation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/conversations/items.py#L50"><code>client.conversations.items.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_conversations_items.erl#L1557"><code>openai_conversations_items:create/3,4</code></a></td>
+<td>Add items to a conversation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/conversations/items.py#L228"><code>client.conversations.items.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_conversations_items.erl#L1582"><code>openai_conversations_items:delete/2,3</code></a></td>
+<td>Delete a conversation item.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/conversations/items.py#L148"><code>client.conversations.items.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_conversations_items.erl#L1613"><code>openai_conversations_items:list/3,4</code></a></td>
+<td>List Conversation items.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/conversations/items.py#L97"><code>client.conversations.items.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_conversations_items.erl#L1638"><code>openai_conversations_items:retrieve/3,4</code></a></td>
+<td>Retrieve a conversation item.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/decisions.py#L42"><code>client.decisions.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_decisions.erl#L253"><code>openai_decisions:create/2,3</code></a></td>
+<td>Create a Decision.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/embeddings.py#L49"><code>client.embeddings.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_embeddings.erl#L17"><code>openai_embeddings:create/2,3</code></a></td>
+<td>Create text embeddings.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/files.py#L293"><code>client.files.content</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_files.erl#L144"><code>openai_files:content/2,3</code></a></td>
+<td>Download file contents.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/files.py#L63"><code>client.files.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_files.erl#L46"><code>openai_files:create/2,3</code></a></td>
+<td>Upload a file.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/files.py#L256"><code>client.files.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_files.erl#L113"><code>openai_files:delete/2,3</code></a></td>
+<td>Delete a File.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/files.py#L194"><code>client.files.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_files.erl#L124"><code>openai_files:list/2,3</code></a></td>
+<td>List files.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/files.py#L157"><code>client.files.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_files.erl#L103"><code>openai_files:retrieve/2,3</code></a></td>
+<td>Retrieve a File.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/files.py#L332"><code>client.files.retrieve_content</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_files.erl#L163"><code>openai_files:retrieve_content/2,3</code></a></td>
+<td>Retrieve file contents as text.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/alpha/graders.py#L43"><code>client.fine_tuning.alpha.graders.run</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_alpha_graders.erl#L27"><code>openai_fine_tuning_alpha_graders:run/2,3</code></a></td>
+<td>Run a grader.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/alpha/graders.py#L101"><code>client.fine_tuning.alpha.graders.validate</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_alpha_graders.erl#L50"><code>openai_fine_tuning_alpha_graders:validate/2,3</code></a></td>
+<td>Validate a grader.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/checkpoints/permissions.py#L53"><code>client.fine_tuning.checkpoints.permissions.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_checkpoints_permissions.erl#L37"><code>openai_fine_tuning_checkpoints_permissions:create/3,4</code></a></td>
+<td>Create checkpoint permissions.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/checkpoints/permissions.py#L241"><code>client.fine_tuning.checkpoints.permissions.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_checkpoints_permissions.erl#L121"><code>openai_fine_tuning_checkpoints_permissions:delete/2,3</code></a></td>
+<td>Delete checkpoint permissions.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/checkpoints/permissions.py#L173"><code>client.fine_tuning.checkpoints.permissions.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_checkpoints_permissions.erl#L93"><code>openai_fine_tuning_checkpoints_permissions:list/3,4</code></a></td>
+<td>List checkpoint permissions.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/checkpoints/permissions.py#L106"><code>client.fine_tuning.checkpoints.permissions.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_checkpoints_permissions.erl#L65"><code>openai_fine_tuning_checkpoints_permissions:retrieve/3,4</code></a></td>
+<td>Retrieve checkpoint permissions.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/jobs/jobs.py#L282"><code>client.fine_tuning.jobs.cancel</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_jobs.erl#L128"><code>openai_fine_tuning_jobs:cancel/2,3</code></a></td>
+<td>Cancel a fine-tuning job.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/jobs/jobs.py#L61"><code>client.fine_tuning.jobs.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_jobs.erl#L49"><code>openai_fine_tuning_jobs:create/2,3</code></a></td>
+<td>Create a fine-tuning job.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/jobs/jobs.py#L224"><code>client.fine_tuning.jobs.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_jobs.erl#L105"><code>openai_fine_tuning_jobs:list/2,3</code></a></td>
+<td>List fine-tuning jobs.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/jobs/jobs.py#L319"><code>client.fine_tuning.jobs.list_events</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_jobs.erl#L151"><code>openai_fine_tuning_jobs:list_events/3,4</code></a></td>
+<td>List events for a fine-tuning job.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/jobs/jobs.py#L370"><code>client.fine_tuning.jobs.pause</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_jobs.erl#L175"><code>openai_fine_tuning_jobs:pause/2,3</code></a></td>
+<td>Pause a fine-tuning job.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/jobs/jobs.py#L407"><code>client.fine_tuning.jobs.resume</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_jobs.erl#L198"><code>openai_fine_tuning_jobs:resume/2,3</code></a></td>
+<td>Resume a fine-tuning job.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/jobs/jobs.py#L185"><code>client.fine_tuning.jobs.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_jobs.erl#L82"><code>openai_fine_tuning_jobs:retrieve/2,3</code></a></td>
+<td>Retrieve a fine-tuning job.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/fine_tuning/jobs/checkpoints.py#L43"><code>client.fine_tuning.jobs.checkpoints.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_fine_tuning_jobs_checkpoints.erl#L21"><code>openai_fine_tuning_jobs_checkpoints:list/3,4</code></a></td>
+<td>List fine-tuning checkpoints.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/images.py#L689"><code>client.images.edit</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_images.erl#L73"><code>openai_images:edit/2,3</code></a></td>
+<td>Edit images.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/images.py#L1293"><code>client.images.generate</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_images.erl#L119"><code>openai_images:generate/2,3</code></a></td>
+<td>Generate images.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/live/live.py#L93"><code>client.live.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_live.erl#L594"><code>openai_live:create/2,3</code></a></td>
+<td>Create a live session.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/live/sessions.py#L53"><code>client.live.sessions.accept</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_live_sessions.erl#L938"><code>openai_live_sessions:accept/3,4</code></a></td>
+<td>Accept a live session.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/live/sessions.py#L101"><code>client.live.sessions.download_recording</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_live_sessions.erl#L964"><code>openai_live_sessions:download_recording/2,3</code></a></td>
+<td>Download a live session recording.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/live/sessions.py#L142"><code>client.live.sessions.fork</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_live_sessions.erl#L990"><code>openai_live_sessions:fork/3,4</code></a></td>
+<td>Fork a live session.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/live/sessions.py#L193"><code>client.live.sessions.hangup</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_live_sessions.erl#L1015"><code>openai_live_sessions:hangup/2,3</code></a></td>
+<td>Hang up a live session.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/live/sessions.py#L231"><code>client.live.sessions.refer</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_live_sessions.erl#L1041"><code>openai_live_sessions:refer/3,4</code></a></td>
+<td>Refer a live session.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/live/sessions.py#L276"><code>client.live.sessions.reject</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_live_sessions.erl#L1067"><code>openai_live_sessions:reject/3,4</code></a></td>
+<td>Reject a live session.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/models.py#L108"><code>client.models.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_models.erl#L43"><code>openai_models:delete/2,3</code></a></td>
+<td>Delete a model.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/models.py#L81"><code>client.models.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_models.erl#L18"><code>openai_models:list/1,2</code></a></td>
+<td>List available models.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/models.py#L43"><code>client.models.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_models.erl#L34"><code>openai_models:retrieve/2,3</code></a></td>
+<td>Retrieve a model.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/moderations.py#L48"><code>client.moderations.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_moderations.erl#L21"><code>openai_moderations:create/2,3</code></a></td>
+<td>Create a moderation result.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/realtime/calls.py#L130"><code>client.realtime.calls.accept</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_realtime_calls.erl#L333"><code>openai_realtime_calls:accept/3,4</code></a></td>
+<td>Accept a Realtime call.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/realtime/calls.py#L63"><code>client.realtime.calls.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_realtime_calls.erl#L374"><code>openai_realtime_calls:create/2,3</code></a></td>
+<td>Create a Realtime call.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/realtime/calls.py#L306"><code>client.realtime.calls.hangup</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_realtime_calls.erl#L400"><code>openai_realtime_calls:hangup/2,3</code></a></td>
+<td>Hang up a Realtime call.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/realtime/calls.py#L344"><code>client.realtime.calls.refer</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_realtime_calls.erl#L426"><code>openai_realtime_calls:refer/3,4</code></a></td>
+<td>Refer a Realtime call.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/realtime/calls.py#L387"><code>client.realtime.calls.reject</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_realtime_calls.erl#L452"><code>openai_realtime_calls:reject/3,4</code></a></td>
+<td>Reject a Realtime call.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/realtime/client_secrets.py#L40"><code>client.realtime.client_secrets.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_realtime_client_secrets.erl#L349"><code>openai_realtime_client_secrets:create/2,3</code></a></td>
+<td>Create a Realtime client secret.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/realtime/translations/client_secrets.py#L46"><code>client.realtime.translations.client_secrets.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_realtime_translations_client_secrets.erl#L66"><code>openai_realtime_translations_client_secrets:create/2,3</code></a></td>
+<td>Create a translation client secret.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/responses/responses.py#L1667"><code>client.responses.cancel</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_responses.erl#L261"><code>openai_responses:cancel/2,3</code></a></td>
+<td>Cancel a Response.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/responses/responses.py#L1707"><code>client.responses.compact</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_responses.erl#L282"><code>openai_responses:compact/2,3</code></a></td>
+<td>Compact a Response.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/responses/responses.py#L1345"><code>client.responses.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_responses.erl#L174"><code>openai_responses:create/2,3</code></a></td>
+<td>Create a Response.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/responses/responses.py#L1629"><code>client.responses.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_responses.erl#L239"><code>openai_responses:delete/2,3</code></a></td>
+<td>Delete a Response.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/responses/responses.py#L1589"><code>client.responses.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_responses.erl#L211"><code>openai_responses:retrieve/2,3,4</code></a></td>
+<td>Retrieve a Response.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/responses/input_items.py#L47"><code>client.responses.input_items.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_responses_input_items.erl#L11"><code>openai_responses_input_items:list/3,4</code></a></td>
+<td>List Response input items.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/responses/input_tokens.py#L48"><code>client.responses.input_tokens.count</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_responses_input_tokens.erl#L38"><code>openai_responses_input_tokens:count/2,3</code></a></td>
+<td>Count input tokens for a Responses request.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/safety/alerts.py#L39"><code>client.safety.alerts.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_safety_alerts.erl#L14"><code>openai_safety_alerts:retrieve/2,3</code></a></td>
+<td>Retrieve safety alerts.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/safety/cases.py#L39"><code>client.safety.cases.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_safety_cases.erl#L14"><code>openai_safety_cases:retrieve/2,3</code></a></td>
+<td>Retrieve a safety case.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/skills/skills.py#L80"><code>client.skills.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_skills.erl#L38"><code>openai_skills:create/2,3</code></a></td>
+<td>Create a Skill.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/skills/skills.py#L257"><code>client.skills.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_skills.erl#L63"><code>openai_skills:delete/2,3</code></a></td>
+<td>Delete a Skill.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/skills/skills.py#L204"><code>client.skills.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_skills.erl#L88"><code>openai_skills:list/2,3</code></a></td>
+<td>List skills.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/skills/skills.py#L126"><code>client.skills.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_skills.erl#L113"><code>openai_skills:retrieve/2,3</code></a></td>
+<td>Retrieve a Skill.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/skills/skills.py#L163"><code>client.skills.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_skills.erl#L138"><code>openai_skills:update/3,4</code></a></td>
+<td>Update a Skill.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/skills/content.py#L43"><code>client.skills.content.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_skills_content.erl#L14"><code>openai_skills_content:retrieve/2,3</code></a></td>
+<td>Retrieve Skill content bytes.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/skills/versions/versions.py#L68"><code>client.skills.versions.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_skills_versions.erl#L30"><code>openai_skills_versions:create/3,4</code></a></td>
+<td>Create a Skill version.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/skills/versions/versions.py#L223"><code>client.skills.versions.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_skills_versions.erl#L55"><code>openai_skills_versions:delete/2,3</code></a></td>
+<td>Delete a Skill version.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/skills/versions/versions.py#L168"><code>client.skills.versions.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_skills_versions.erl#L84"><code>openai_skills_versions:list/3,4</code></a></td>
+<td>List versions of a skill.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/skills/versions/versions.py#L126"><code>client.skills.versions.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_skills_versions.erl#L109"><code>openai_skills_versions:retrieve/2,3</code></a></td>
+<td>Retrieve a Skill version.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/skills/versions/content.py#L43"><code>client.skills.versions.content.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_skills_versions_content.erl#L16"><code>openai_skills_versions_content:retrieve/2,3</code></a></td>
+<td>Retrieve Skill version bytes.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/uploads/uploads.py#L211"><code>client.uploads.cancel</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_uploads.erl#L87"><code>openai_uploads:cancel/2,3</code></a></td>
+<td>Cancel an Upload.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/uploads/uploads.py#L251"><code>client.uploads.complete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_uploads.erl#L111"><code>openai_uploads:complete/3,4</code></a></td>
+<td>Complete an Upload.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/uploads/uploads.py#L125"><code>client.uploads.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_uploads.erl#L63"><code>openai_uploads:create/2,3</code></a></td>
+<td>Create an Upload.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/uploads/parts.py#L45"><code>client.uploads.parts.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_uploads_parts.erl#L28"><code>openai_uploads_parts:create/3,4</code></a></td>
+<td>Create an Upload part.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/vector_stores.py#L78"><code>client.vector_stores.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores.erl#L56"><code>openai_vector_stores:create/2,3</code></a></td>
+<td>Create a Vector Store.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/vector_stores.py#L315"><code>client.vector_stores.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores.erl#L148"><code>openai_vector_stores:delete/2,3</code></a></td>
+<td>Delete a Vector Store.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/vector_stores.py#L249"><code>client.vector_stores.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores.erl#L125"><code>openai_vector_stores:list/2,3</code></a></td>
+<td>List vector stores.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/vector_stores.py#L151"><code>client.vector_stores.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores.erl#L79"><code>openai_vector_stores:retrieve/2,3</code></a></td>
+<td>Retrieve a Vector Store.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/vector_stores.py#L353"><code>client.vector_stores.search</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores.erl#L171"><code>openai_vector_stores:search/3,4</code></a></td>
+<td>Search a Vector Store.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/vector_stores.py#L189"><code>client.vector_stores.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores.erl#L102"><code>openai_vector_stores:update/3,4</code></a></td>
+<td>Update a Vector Store.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/file_batches.py#L184"><code>client.vector_stores.file_batches.cancel</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_file_batches.erl#L144"><code>openai_vector_stores_file_batches:cancel/2,3</code></a></td>
+<td>Cancel a Vector Store file batch.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/file_batches.py#L65"><code>client.vector_stores.file_batches.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_file_batches.erl#L88"><code>openai_vector_stores_file_batches:create/3,4</code></a></td>
+<td>Create a Vector Store file batch.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/file_batches.py#L231"><code>client.vector_stores.file_batches.list_files</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_file_batches.erl#L177"><code>openai_vector_stores_file_batches:list_files/3,4</code></a></td>
+<td>List files in a vector store batch.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/file_batches.py#L139"><code>client.vector_stores.file_batches.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_file_batches.erl#L112"><code>openai_vector_stores_file_batches:retrieve/2,3</code></a></td>
+<td>Retrieve a Vector Store file batch.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/files.py#L337"><code>client.vector_stores.files.content</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_files.erl#L271"><code>openai_vector_stores_files:content/2,3</code></a></td>
+<td>Read indexed content from a vector store file.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/files.py#L58"><code>client.vector_stores.files.create</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_files.erl#L144"><code>openai_vector_stores_files:create/3,4</code></a></td>
+<td>Attach a file to a vector store.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/files.py#L290"><code>client.vector_stores.files.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_files.erl#L244"><code>openai_vector_stores_files:delete/2,3</code></a></td>
+<td>Delete a Vector Store file attachment.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/files.py#L218"><code>client.vector_stores.files.list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_files.erl#L221"><code>openai_vector_stores_files:list/3,4</code></a></td>
+<td>List files attached to a vector store.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/files.py#L124"><code>client.vector_stores.files.retrieve</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_files.erl#L167"><code>openai_vector_stores_files:retrieve/2,3</code></a></td>
+<td>Retrieve a Vector Store file attachment.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/files.py#L167"><code>client.vector_stores.files.update</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_files.erl#L194"><code>openai_vector_stores_files:update/3,4</code></a></td>
+<td>Update a Vector Store file attachment.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/chat/completions/completions.py#L91"><code>client.beta.chat.completions.parse</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_beta_chat_completions.erl#L10"><code>openai_beta_chat_completions:parse/2,3</code></a></td>
+<td>Create and parse with a schema/application validator.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/chat/completions/completions.py#L91"><code>client.chat.completions.parse</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_chat_completions.erl#L47"><code>openai_chat_completions:parse/2,3</code></a></td>
+<td>Create and parse with a schema/application validator.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/chat/completions/completions.py#L220"><code>client.chat.completions.stream</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_chat_completions.erl#L145"><code>openai_chat_completions:stream/2,3</code></a></td>
+<td>Create a typed event stream.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/files.py#L369"><code>client.files.wait_for_processing</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_files.erl#L231"><code>openai_files:wait_for_processing/2,3</code></a></td>
+<td>Wait for File processing.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L356"><code>openai_body:fold/3</code></a></td>
+<td>Fold incrementally; callback can halt early.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L543"><code>StreamedBinaryAPIResponse.stream_to_file</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L384"><code>openai_body:stream_to_file/3</code></a></td>
+<td>Stream chunks to a local file.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L267"><code>openai_body:with/2</code></a></td>
+<td>Run a callback and release the Body afterward.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L498"><code>BinaryAPIResponse.write_to_file</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L379"><code>openai_body:write_to_file/2</code></a></td>
+<td>Write materialized bytes to a local file.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/lib/streaming/chat/_completions.py#L84"><code>ChatCompletionStream.close</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_chat_completions_stream.erl#L275"><code>openai_chat_completions_stream:close/1</code></a></td>
+<td>Close the Chat completion stream.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/lib/streaming/chat/_completions.py#L110"><code>ChatCompletionStream.current_completion_snapshot</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_chat_completions_stream.erl#L224"><code>openai_chat_completions_stream:current_completion_snapshot/1</code></a></td>
+<td>Inspect the current immutable completion snapshot.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/lib/streaming/chat/_completions.py#L92"><code>ChatCompletionStream.get_final_completion</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_chat_completions_stream.erl#L237"><code>openai_chat_completions_stream:get_final_completion/1</code></a></td>
+<td>Return the final parsed completion from a cursor or pure state.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_chat_completions_stream.erl#L280"><code>openai_chat_completions_stream:handle_chunk/2</code></a></td>
+<td>Apply one chunk to pure accumulator state.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_chat_completions_stream.erl#L128"><code>openai_chat_completions_stream:new/2</code></a></td>
+<td>Construct a pure Chat accumulator; no HTTP or process ownership.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/lib/streaming/chat/_completions.py#L66"><code>ChatCompletionStream.__next__</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_chat_completions_stream.erl#L157"><code>openai_chat_completions_stream:next/1</code></a></td>
+<td>Pull the next item from the existing cursor.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/lib/streaming/chat/_completions.py#L103"><code>ChatCompletionStream.until_done</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_chat_completions_stream.erl#L215"><code>openai_chat_completions_stream:until_done/1</code></a></td>
+<td>Drain the existing event cursor.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_page.erl#L804"><code>openai_page:fold/3</code></a></td>
+<td>Fold incrementally; callback can halt early.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_page.erl#L830"><code>openai_page:fold_pages/3</code></a></td>
+<td>Fold pages with lazy continuation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/lib/streaming/responses/_responses.py#L77"><code>ResponseStream.close</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_responses_stream.erl#L177"><code>openai_responses_stream:close/1</code></a></td>
+<td>Close the Responses stream.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/lib/streaming/responses/_responses.py#L85"><code>ResponseStream.get_final_response</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_responses_stream.erl#L157"><code>openai_responses_stream:get_final_response/1</code></a></td>
+<td>Drain and return the completed Response, or a safe error.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/lib/streaming/responses/_responses.py#L52"><code>ResponseStream.__next__</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_responses_stream.erl#L199"><code>openai_responses_stream:next/1</code></a></td>
+<td>Pull the next item from the existing cursor.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/lib/streaming/responses/_responses.py#L96"><code>ResponseStream.until_done</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_responses_stream.erl#L148"><code>openai_responses_stream:until_done/1</code></a></td>
+<td>Drain the existing event cursor.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_stream.erl#L155"><code>openai_stream:consume/2</code></a></td>
+<td>Consume events with a callback.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_stream.erl#L120"><code>openai_stream:fold/3</code></a></td>
+<td>Fold incrementally; callback can halt early.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/responses/responses.py#L219"><code>client.responses.parse</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_responses.erl#L64"><code>openai_responses:parse/2,3</code></a></td>
+<td>Create and parse with a schema/application validator.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/responses/responses.py#L367"><code>client.responses.stream</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_responses.erl#L200"><code>openai_responses:stream/2,3</code></a></td>
+<td>Create a typed event stream.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/uploads/uploads.py#L91"><code>client.uploads.upload_file_chunked</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_uploads.erl#L136"><code>openai_uploads:upload_file_chunked/2,3</code></a></td>
+<td>Create an Upload, send parts, then complete.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/file_batches.py#L310"><code>client.vector_stores.file_batches.create_and_poll</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_file_batches.erl#L50"><code>openai_vector_stores_file_batches:create_and_poll/3,4</code></a></td>
+<td>Create a file batch and wait for processing.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/file_batches.py#L360"><code>client.vector_stores.file_batches.poll</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_file_batches.erl#L39"><code>openai_vector_stores_file_batches:poll/2,3</code></a></td>
+<td>Wait for a file batch to finish processing.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/file_batches.py#L339"><code>client.vector_stores.file_batches.upload_and_poll</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_file_batches.erl#L60"><code>openai_vector_stores_file_batches:upload_and_poll/3,4</code></a></td>
+<td>Upload files, create a batch, and wait for processing.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/files.py#L383"><code>client.vector_stores.files.create_and_poll</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_files.erl#L78"><code>openai_vector_stores_files:create_and_poll/3,4</code></a></td>
+<td>Attach a file and wait for processing.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/files.py#L448"><code>client.vector_stores.files.poll</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_files.erl#L67"><code>openai_vector_stores_files:poll/2,3</code></a></td>
+<td>Wait for an attached file to finish processing.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/files.py#L412"><code>client.vector_stores.files.upload</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_files.erl#L99"><code>openai_vector_stores_files:upload/3,4</code></a></td>
+<td>Upload a File, then attach it.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/vector_stores/files.py#L427"><code>client.vector_stores.files.upload_and_poll</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_vector_stores_files.erl#L110"><code>openai_vector_stores_files:upload_and_poll/3,4</code></a></td>
+<td>Upload a file, attach it, and wait for processing.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py#L1057"><code>client.close</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L113"><code>openai:close/1</code></a></td>
+<td>Close the shared Client context.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py"><code>client.copy</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L103"><code>openai:copy/2</code></a></td>
+<td>Derive immutable Client options.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py#L1527"><code>client.delete</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L296"><code>openai:delete/3</code></a></td>
+<td>Send an HTTP DELETE request.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py#L1363"><code>client.get</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L276"><code>openai:get/3</code></a></td>
+<td>Send an HTTP GET request.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py#L1548"><code>client.get_api_list</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L123"><code>openai:get_api_list/3</code></a></td>
+<td>Send a generic list request.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py#L1054"><code>client.is_closed</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L108"><code>openai:is_closed/1</code></a></td>
+<td>Inspect closed state.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_client.py#L142"><code>OpenAI</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L93"><code>openai:new/1</code></a></td>
+<td>Create a Client.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py#L1475"><code>client.patch</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L291"><code>openai:patch/3</code></a></td>
+<td>Send an HTTP PATCH request.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L118"><code>openai:platform_headers/0</code></a></td>
+<td>Return SDK platform header pairs.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py#L1408"><code>client.post</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L281"><code>openai:post/3</code></a></td>
+<td>Send an HTTP POST request.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py#L1501"><code>client.put</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L286"><code>openai:put/3</code></a></td>
+<td>Send an HTTP PUT request.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py#L1107"><code>client.request</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L142"><code>openai:request/3</code></a></td>
+<td>Send a generic HTTP request.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py"><code>client.with_options</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/openai.erl#L98"><code>openai:with_options/2</code></a></td>
+<td>Derive options, sharing the HTTP context.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/auth/_workload.py#L101"><code>openai.auth.azure_managed_identity_token_provider</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_auth.erl#L240"><code>openai_auth:azure_managed_identity_token_provider/0,1</code></a></td>
+<td>Construct an Azure managed identity provider.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_auth.erl#L136"><code>openai_auth:close/1</code></a></td>
+<td>Close the authentication handle.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/auth/_workload.py#L161"><code>openai.auth.gcp_id_token_provider</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_auth.erl#L229"><code>openai_auth:gcp_id_token_provider/0,1</code></a></td>
+<td>Construct a GCP metadata identity provider.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/auth/_workload.py#L89"><code>WorkloadIdentityAuth.get_token</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_auth.erl#L88"><code>openai_auth:get_token/1,2</code></a></td>
+<td>Acquire or refresh a cached bearer token.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/auth/_workload.py#L258"><code>WorkloadIdentityAuth.invalidate_token</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_auth.erl#L120"><code>openai_auth:invalidate_token/1,2</code></a></td>
+<td>Invalidate cached authentication.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/auth/_workload.py#L76"><code>openai.auth.k8s_service_account_token_provider</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_auth.erl#L143"><code>openai_auth:k8s_service_account_token_provider/0,1</code></a></td>
+<td>Construct a Kubernetes subject-token provider.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/auth/_workload.py#L340"><code>openai.auth.WorkloadIdentityAuth</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_auth.erl#L70"><code>openai_auth:new/1,2</code></a></td>
+<td>Create an authentication handle.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L353"><code>APIResponse.close</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L239"><code>openai_body:close/1</code></a></td>
+<td>Close body I/O while retaining cached data.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L224"><code>openai_body:content/1</code></a></td>
+<td>Read complete cached content.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L114"><code>APIResponse.is_closed</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L234"><code>openai_body:is_closed/1</code></a></td>
+<td>Inspect closed state.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L360"><code>APIResponse.iter_bytes</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L283"><code>openai_body:iter_bytes/1,2</code></a></td>
+<td>Iterate decoded byte chunks.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L377"><code>APIResponse.iter_lines</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L310"><code>openai_body:iter_lines/1</code></a></td>
+<td>Iterate decoded text lines.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L292"><code>openai_body:iter_raw/1,2</code></a></td>
+<td>Iterate original entity byte chunks.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L369"><code>APIResponse.iter_text</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L301"><code>openai_body:iter_text/1,2</code></a></td>
+<td>Iterate decoded text chunks.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L348"><code>APIResponse.json</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L190"><code>openai_body:json/1</code></a></td>
+<td>Decode the complete JSON body.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L83"><code>APIResponse.headers</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L229"><code>openai_body:metadata/1</code></a></td>
+<td>Read response metadata.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L349"><code>openai_body:next/1</code></a></td>
+<td>Pull the next item from the existing cursor.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L281"><code>APIResponse.parse</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L198"><code>openai_body:parse/1,2</code></a></td>
+<td>Parse retained response bytes.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L333"><code>APIResponse.read</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L172"><code>openai_body:read/1</code></a></td>
+<td>Materialize decoded body bytes.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L244"><code>openai_body:release/1</code></a></td>
+<td>Release I/O, cursors and cache; confirm owner termination.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L343"><code>APIResponse.text</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_body.erl#L177"><code>openai_body:text/1</code></a></td>
+<td>Materialize decoded UTF-8 text.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py#L351"><code>BaseSyncPage.get_next_page</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_page.erl#L697"><code>openai_page:get_next_page/1</code></a></td>
+<td>Fetch one continuation page.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py#L265"><code>BasePage.has_next_page</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_page.erl#L629"><code>openai_page:has_next_page/1</code></a></td>
+<td>Inspect continuation availability.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/pagination.py"><code>SyncPage.data (property)</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_page.erl#L594"><code>openai_page:items/1</code></a></td>
+<td>Read loaded Page items without fetching.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_page.erl#L622"><code>openai_page:metadata/1</code></a></td>
+<td>Read response metadata.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_base_client.py#L272"><code>BasePage.next_page_info</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_page.erl#L650"><code>openai_page:next_page_info/1</code></a></td>
+<td>Read continuation query information.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_models.py#L207"><code>BaseModel.to_json</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_page.erl#L871"><code>openai_page:to_json/1,2</code></a></td>
+<td>Serialize to JSON bytes.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_models.py#L169"><code>BaseModel.to_dict</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_page.erl#L860"><code>openai_page:to_map/1,2</code></a></td>
+<td>Serialize to an Erlang map.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/providers/bedrock.py#L381"><code>openai.providers.bedrock</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_providers.erl#L75"><code>openai_providers:bedrock/1</code></a></td>
+<td>Construct a Bedrock provider.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/providers/vertex.py#L169"><code>openai.providers.vertex</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_providers.erl#L43"><code>openai_providers:vertex/1</code></a></td>
+<td>Construct a Vertex provider.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/realtime/realtime.py#L114"><code>client.realtime.connect</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_realtime.erl#L23"><code>openai_realtime:connect/2</code></a></td>
+<td>Open a direct raw WebSocket connection.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/realtime/realtime.py"><code>RealtimeConnection.close</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_realtime_connection.erl#L37"><code>openai_realtime_connection:close/1,2</code></a></td>
+<td>Close the WebSocket connection.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_realtime_connection.erl#L27"><code>openai_realtime_connection:recv_bytes/1,2</code></a></td>
+<td>Receive one raw WebSocket message.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_realtime_connection.erl#L22"><code>openai_realtime_connection:send_raw/2</code></a></td>
+<td>Send an explicit text/binary WebSocket message.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_response.erl#L909"><code>openai_response:body/1</code></a></td>
+<td>Read original buffered entity bytes.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_models.py#L251"><code>BaseModel.construct</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_response.erl#L509"><code>openai_response:construct/2</code></a></td>
+<td>Construct a finite model from decoded JSON.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L83"><code>APIResponse.headers</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_response.erl#L895"><code>openai_response:metadata/1</code></a></td>
+<td>Read response metadata.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/types/responses/response.py#L683"><code>Response.output_text</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_response.erl#L1001"><code>openai_response:output_text/1</code></a></td>
+<td>Collect output text.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_response.py#L281"><code>APIResponse.parse</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_response.erl#L920"><code>openai_response:parse/1</code></a></td>
+<td>Parse retained response bytes.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_response.erl#L442"><code>openai_response:parsed/1</code></a></td>
+<td>Read separate parsed values with their paths; server extras remain intact.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_models.py"><code>BaseModel._request_id</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_response.erl#L902"><code>openai_response:request_id/1</code></a></td>
+<td>Read the request ID.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_models.py#L207"><code>BaseModel.to_json</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_response.erl#L847"><code>openai_response:to_json/1,2</code></a></td>
+<td>Serialize to JSON bytes.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_models.py#L169"><code>BaseModel.to_dict</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/core/openai_response.erl#L816"><code>openai_response:to_map/1,2</code></a></td>
+<td>Serialize to an Erlang map.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_streaming.py#L131"><code>Stream.close</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_stream.erl#L92"><code>openai_stream:close/1</code></a></td>
+<td>Close the event stream.</td>
+</tr>
+<tr>
+<td>No direct Python counterpart</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_stream.erl#L176"><code>openai_stream:metadata/1</code></a></td>
+<td>Read response metadata.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_streaming.py#L47"><code>Stream.__next__</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/streaming/openai_stream.erl#L64"><code>openai_stream:next/1</code></a></td>
+<td>Pull the next item from the existing cursor.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/webhooks/webhooks.py#L504"><code>client.webhooks.verify_signature</code></a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/src/resources/openai_webhooks.erl#L31"><code>openai_webhooks:verify_signature/3,4</code></a></td>
+<td>Verify the signature of the original webhook payload.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../HELPERS/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Public helpers">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Public helpers
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../RELEASE_NOTES/" class="md-footer__link md-footer__link--next" aria-label="Next: Release notes">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Release notes
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 <a href="https://scalicon.com/">Scalicon Inc.</a>
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/scalicon/openai-erlang" target="_blank" rel="noopener" title="OpenAI Erlang SDK on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.top","navigation.footer","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>
