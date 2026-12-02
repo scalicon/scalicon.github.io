@@ -64,8 +64,9 @@ parts = [
 ]
 if args.site_url:
     parts.append(f"site_url = {quote(args.site_url)}")
-if args.navigation:
-    parts.append(args.navigation.read_text(encoding="utf-8"))
+navigation = args.navigation or root / "navigation" / (args.repository.lower() + ".toml")
+if args.navigation or navigation.is_file():
+    parts.append(navigation.read_text(encoding="utf-8"))
 parts.extend([
     theme_header, logo, "[project.theme.icon]" + other_tables, brand_tables,
     "[project.extra.repository_summary]",

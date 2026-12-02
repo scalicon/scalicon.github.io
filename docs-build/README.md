@@ -23,3 +23,7 @@ An API failure leaves the counters hidden.
 
 The local Docker preview uses the same generator in offline mode and supplies
 its own navigation and demo version list.
+
+Use `navigation/<owner>/<repository>.toml` to customize the menu with a
+`nav` list. Other repositories use Zensical's automatic navigation. An
+explicit `--navigation` takes precedence.
