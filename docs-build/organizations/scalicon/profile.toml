@@ -3,6 +3,7 @@ extra_css = ["assets/brand.css"]
 
 [project.theme]
 logo = "assets/scalicon-logo.svg"
+favicon = "assets/favicon.svg"
 
 [project.theme.palette]
 scheme = "default"

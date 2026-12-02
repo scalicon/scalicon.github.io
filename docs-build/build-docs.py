@@ -31,8 +31,8 @@ theme = root / "theme"
 profile = root / "organizations" / args.organization
 profile_text = (profile / "profile.toml").read_text(encoding="utf-8")
 brand_keys, brand_tables = profile_text.split("\n[project.theme]\n", 1)
-logo, brand_tables = brand_tables.split("\n", 1)
-brand_tables = brand_tables.strip()
+brand_theme, brand_tables = brand_tables.split("\n[", 1)
+brand_tables = "[" + brand_tables
 base = (theme / "base.toml").read_text(encoding="utf-8")
 theme_header, other_tables = base.split("\n[project.theme.icon]", 1)
 quote = lambda value: json.dumps(value, ensure_ascii=False)
@@ -68,7 +68,7 @@ navigation = args.navigation or root / "navigation" / (args.repository.lower() +
 if args.navigation or navigation.is_file():
     parts.append(navigation.read_text(encoding="utf-8"))
 parts.extend([
-    theme_header, logo, "[project.theme.icon]" + other_tables, brand_tables,
+    theme_header, brand_theme.strip(), "[project.theme.icon]" + other_tables, brand_tables,
     "[project.extra.repository_summary]",
     f"version = {quote(args.version)}",
     'version_label = "Documentation version"',
