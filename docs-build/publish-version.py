@@ -54,6 +54,10 @@ target = root / args.tag
 if target.exists():
     shutil.rmtree(target)
 shutil.copytree(args.site, target)
+latest_target = root / "latest"
+if latest_target.exists():
+    shutil.rmtree(latest_target)
+shutil.copytree(root / latest, latest_target)
 manifest.write_text(json.dumps(versions, indent=2) + "\n", encoding="utf-8")
 owner_file.write_text(json.dumps(args.repository.lower()) + "\n", encoding="utf-8")
 
@@ -72,4 +76,3 @@ def redirect(page, destination):
 
 
 redirect(root / "index.html", "./latest/")
-redirect(root / "latest/index.html", f"../{latest}/")

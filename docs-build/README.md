@@ -11,8 +11,8 @@ before the first run, and run the workflow from the default branch.
 
 The workflow uploads a downloadable build artifact and deploys the full Pages
 snapshot. The `gh-pages` branch preserves earlier builds between runs.
-The documentation entry point is `/<publish_path>/`, which redirects through
-`latest/` to the current tag. For example, use `openai-erlang/sdk` or
+The documentation entry point is `/<publish_path>/`, which redirects to
+`latest/`, a full copy of the current tag. For example, use `openai-erlang/sdk` or
 `openai-erlang/agents`. Enter the path without a leading or trailing slash. Leave `promote_latest` enabled for a new release;
 disable it to publish an older tag without changing the current version.
 Each documentation site has an independent version list. Different repositories

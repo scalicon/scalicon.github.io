@@ -10,6 +10,7 @@ scheme = "default"
 
 [project.markdown_extensions]
 pymdownx.superfences = {}
+toc.toc_depth = "2-6"
 
 [project.theme.font]
 text = false
