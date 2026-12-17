@@ -1,0 +1,4880 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://scalicon.github.io/anthropic-erlang/sdk/0.1.0/examples/">
+      
+      
+      
+      
+        <link rel="prev" href="../docs/managed-agents/workers/">
+      
+      
+        <link rel="next" href="../docs/reference/client/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.svg">
+      <meta name="generator" content="zensical-0.1.4">
+    
+    
+      
+        <title>Examples - Anthropic Erlang SDK</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=False:300,300i,400,400i,500,500i,700,700i%7CFalse:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"False";--md-code-font:"False"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/brand.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Anthropic Erlang SDK" class="md-header__button md-logo" aria-label="Anthropic Erlang SDK" data-md-component="logo">
+      
+  <img src="../assets/scalicon-logo.svg" alt="Anthropic Erlang SDK">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Anthropic Erlang SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Examples
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        
+<a href="https://github.com/scalicon/anthropic-sdk-erlang" title="Open repository on GitHub" class="md-source">
+  <div class="md-source__icon md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg></div>
+  <div class="md-source__repository">
+    GitHub
+    <ul class="md-source__facts">
+      
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="1 stars">1</li>
+      
+      
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="0 forks">0</li>
+      
+    </ul>
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Anthropic Erlang SDK" class="md-nav__button md-logo" aria-label="Anthropic Erlang SDK" data-md-component="logo">
+      
+  <img src="../assets/scalicon-logo.svg" alt="Anthropic Erlang SDK">
+
+    </a>
+    Anthropic Erlang SDK
+  </label>
+  
+    <div class="md-nav__source">
+      
+<a href="https://github.com/scalicon/anthropic-sdk-erlang" title="Open repository on GitHub" class="md-source">
+  <div class="md-source__icon md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg></div>
+  <div class="md-source__repository">
+    GitHub
+    <ul class="md-source__facts">
+      
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      
+      
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="1 stars">1</li>
+      
+      
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="0 forks">0</li>
+      
+    </ul>
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  First steps
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  First steps
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/first-steps/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/first-steps/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Connect to the API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Building with Claude
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Building with Claude
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/building-with-claude/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Features overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/building-with-claude/messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using the Messages API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/building-with-claude/stop-reasons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stop reasons and fallback
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/building-with-claude/fallbacks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Refusals and fallback
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/building-with-claude/text-watermark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Text watermark
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model capabilities
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Model capabilities
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/model-capabilities/task-budgets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Task budgets (beta)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/model-capabilities/fast-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fast mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/model-capabilities/structured-outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structured outputs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/model-capabilities/citations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Citations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/model-capabilities/streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Streaming Messages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/model-capabilities/batch-processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Batch processing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/model-capabilities/search-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Search results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/model-capabilities/multilingual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multilingual support
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/model-capabilities/embeddings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Embeddings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/model-capabilities/thinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Thinking and effort
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tools
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tools
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorial: Build a tool-using agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/function-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Function tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/parallel-tool-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parallel tool use
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/tool-runner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tool runner (SDK)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/strict-tool-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Strict tool use
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/server-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Server tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/web-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Web search tool
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/web-fetch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Web fetch tool
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/code-execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Code execution tool
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/advisor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Advisor tool
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/tool-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tool search tool
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Memory tool
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/bash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bash tool
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/workspace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Text editor tool
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/browser-and-computer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Browser and computer use (SDK)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tool reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tools/async-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Async tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tool infrastructure
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tool infrastructure
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tool-infrastructure/context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Manage tool context
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tool-infrastructure/combinations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tool combinations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tool-infrastructure/programmatic-tool-calling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Programmatic tool calling
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/tool-infrastructure/fine-grained-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine-grained tool streaming
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Context management
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Context management
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/context-management/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Context windows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/context-management/context-editing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Context editing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/context-management/prompt-caching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prompt caching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/context-management/message-threads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Message threads
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/context-management/mid-conversation-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mid-conversation messages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/context-management/orchestration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Build an orchestration mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/context-management/cache-diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cache diagnostics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/context-management/token-counting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Token counting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/context-management/compaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compaction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Working with files
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Working with files
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/working-with-files/files-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Files API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/working-with-files/pdf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PDF support
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/working-with-files/images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Images and vision
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skills
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Skills
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/skills/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/skills/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/skills/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skills in the API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MCP
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  MCP
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/mcp/remote-servers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote MCP servers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/mcp/tunnels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MCP tunnels
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/mcp/local-adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Local MCP adapters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OpenTelemetry
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  OpenTelemetry
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/observability/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/observability/tracing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get Anthropic SDK spans
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/observability/api-spans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get Claude API spans
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Claude on cloud platforms
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_12">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Claude on cloud platforms
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/cloud-platforms/bedrock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Amazon Bedrock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/cloud-platforms/claude-platform-on-aws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Claude Platform on AWS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/cloud-platforms/foundry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Microsoft Foundry
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/cloud-platforms/google-cloud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Google Cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Managed Agents
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_13">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Managed Agents
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/managed-agents/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Managed Agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/managed-agents/sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Managed Sessions and tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/managed-agents/workers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment workers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Getting started
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agentserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        agents.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents_comprehensiveerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        agents_comprehensive.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents_with_fileserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        agents_with_files.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#batch_resultserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        batch_results.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imageserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        images.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#managed-agents-streaming-deltas-manualerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        managed-agents-streaming-deltas-manual.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#message_threadserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        message_threads.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#messageserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        messages.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#messages_streamerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        messages_stream.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured_outputserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        structured_outputs.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured_outputs_streamingerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        structured_outputs_streaming.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thinkingerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        thinking.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thinking_streamerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        thinking_stream.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toolserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tools.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools_runnererl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tools_runner.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools_runner_deferred_streamingerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tools_runner_deferred_streaming.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools_runner_search_toolerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tools_runner_search_tool.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools_streamerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tools_stream.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web_searcherl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        web_search.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web_search_streamerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        web_search_stream.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Memory
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Memory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#memorybasicerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        memory/basic.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SDK
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SDK">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sdkcatalog_and_fileserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/catalog_and_files.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdkclienterl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/client.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdkconcurrent_clienterl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/concurrent_client.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdklocal_toolseterl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/local_toolset.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdklocal_workspaceerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/local_workspace.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdkrepresentationserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/representations.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdkresource_modeserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/resource_modes.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Planned examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Native SDK reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_15">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Native SDK reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/reference/client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Client configuration and lifecycle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/reference/concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Concurrent requests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/reference/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Errors and retries
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/reference/limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Limits of the SDK
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/reference/models-and-serialization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models and serialization
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/reference/multipart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multipart requests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/reference/pagination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pagination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/reference/request-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Request options
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/reference/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Resource directory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/reference/response-and-body/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Raw Response and Body
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/reference/streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Streaming reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/reference/webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Webhooks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release notes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/PYTHON-ERLANG-API-MAPPING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python → Erlang mapping
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Getting started
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agentserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        agents.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents_comprehensiveerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        agents_comprehensive.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents_with_fileserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        agents_with_files.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#batch_resultserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        batch_results.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imageserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        images.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#managed-agents-streaming-deltas-manualerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        managed-agents-streaming-deltas-manual.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#message_threadserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        message_threads.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#messageserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        messages.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#messages_streamerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        messages_stream.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured_outputserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        structured_outputs.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured_outputs_streamingerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        structured_outputs_streaming.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thinkingerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        thinking.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thinking_streamerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        thinking_stream.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toolserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tools.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools_runnererl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tools_runner.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools_runner_deferred_streamingerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tools_runner_deferred_streaming.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools_runner_search_toolerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tools_runner_search_tool.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools_streamerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tools_stream.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web_searcherl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        web_search.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web_search_streamerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        web_search_stream.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Memory
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Memory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#memorybasicerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        memory/basic.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SDK
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SDK">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sdkcatalog_and_fileserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/catalog_and_files.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdkclienterl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/client.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdkconcurrent_clienterl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/concurrent_client.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdklocal_toolseterl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/local_toolset.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdklocal_workspaceerl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/local_workspace.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdkrepresentationserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/representations.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sdkresource_modeserl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sdk/resource_modes.erl
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Planned examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="examples">Examples</h1>
+<p><img alt="Erlang shell demo of approving a simulated file deletion" src="assets/deferred-tool-runner.gif" /></p>
+<h2 id="getting-started">Getting started</h2>
+<p>Run these commands from the project root. Network examples use the Anthropic API and may incur usage charges. Set <code>ANTHROPIC_API_KEY</code> for an account with access to the selected model and resources. The SDK reads it by default.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span><span class="s1">'your-api-key'</span>
+rebar3<span class="w"> </span>shell
+</code></pre></div>
+<p>In the Erlang shell, start the application once:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">anthropic</span><span class="p">).</span>
+</code></pre></div>
+<p>Example output in a fresh Erlang VM</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,[</span><span class="n">crypto</span><span class="p">,</span><span class="n">asn1</span><span class="p">,</span><span class="n">public_key</span><span class="p">,</span><span class="n">ssl</span><span class="p">,</span><span class="n">cowlib</span><span class="p">,</span><span class="n">gun</span><span class="p">,</span><span class="n">anthropic</span><span class="p">]}</span>
+</code></pre></div>
+<p>The list contains the applications started by this call. If all required applications are already running, the result is:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,[]}</span>
+</code></pre></div>
+<p>Run the commands for the module you choose. A line containing <code>% ...</code> marks omitted output. These examples use smaller output budgets than the Python originals. For another supported model, edit the <code>model</code> field before compiling. The examples show the normal cleanup path. Production code also needs cleanup after partial failure. For API details, see the <a href="../docs/API/">API reference</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#agentserl"><code>agents.erl</code></a> — Create a Managed Agent Session, send a message and read its events until idle.</li>
+<li><a href="#agents_comprehensiveerl"><code>agents_comprehensive.erl</code></a> — Use versioned agents, a Vault credential, remote MCP, Skills and a custom tool in one Session.</li>
+<li><a href="#agents_with_fileserl"><code>agents_with_files.erl</code></a> — Upload a CSV, mount it in a Managed Agent Session and ask the agent to read it.</li>
+<li><a href="#batch_resultserl"><code>batch_results.erl</code></a> — Read the JSONL result records of an existing completed Message Batch.</li>
+<li><a href="#imageserl"><code>images.erl</code></a> — Send a greeting with a PNG file and print the complete Message.</li>
+<li><a href="#managed-agents-streaming-deltas-manualerl"><code>managed-agents-streaming-deltas-manual.erl</code></a> — Fold streamed Managed Agent message deltas into per-event previews.</li>
+<li><a href="#message_threadserl"><code>message_threads.erl</code></a> — Send, fork and stream turns on independent immutable beta Message Thread views.</li>
+<li><a href="#messageserl"><code>messages.erl</code></a> — Send a buffered message and continue the conversation with a second turn.</li>
+<li><a href="#messages_streamerl"><code>messages_stream.erl</code></a> — Print streamed text, completed blocks and the final Message from the same request.</li>
+<li><a href="#structured_outputserl"><code>structured_outputs.erl</code></a> — Extract an Order using an application JSON Schema and local validation.</li>
+<li><a href="#structured_outputs_streamingerl"><code>structured_outputs_streaming.erl</code></a> — Read partial JSON snapshots and validate the final Order.</li>
+<li><a href="#thinkingerl"><code>thinking.erl</code></a> — Request extended thinking and print the observed thinking and answer blocks.</li>
+<li><a href="#thinking_streamerl"><code>thinking_stream.erl</code></a> — Print adaptive thinking and answer deltas in separate sections.</li>
+<li><a href="#toolserl"><code>tools.erl</code></a> — Handle a tool call manually and send its result in the next Messages request.</li>
+<li><a href="#tools_runnererl"><code>tools_runner.erl</code></a> — Use a beta Messages runner to execute the local weather callback.</li>
+<li><a href="#tools_runner_deferred_streamingerl"><code>tools_runner_deferred_streaming.erl</code></a> — Hold a streamed tool call for approval before the runner dispatches it.</li>
+<li><a href="#tools_runner_search_toolerl"><code>tools_runner_search_tool.erl</code></a> — Search local tool definitions and return a reference to a deferred weather tool.</li>
+<li><a href="#tools_streamerl"><code>tools_stream.erl</code></a> — Compare weather tool input fragments with the accumulated JSON snapshot.</li>
+<li><a href="#web_searcherl"><code>web_search.erl</code></a> — Use server-side web search and print Claude's content and usage.</li>
+<li><a href="#web_search_streamerl"><code>web_search_stream.erl</code></a> — Watch a beta web search stream and inspect its final Message and usage.</li>
+<li><a href="#memory">Memory</a> — Persistent local memory used by Claude during chat.</li>
+<li><a href="#memorybasicerl"><code>memory/basic.erl</code></a> — Chat with Claude using a persistent local memory tool.</li>
+<li><a href="#sdk">SDK</a> — Client, response and local tool demonstrations.</li>
+<li><a href="#sdkcatalog_and_fileserl"><code>sdk/catalog_and_files.erl</code></a> — List models and download a Files object.</li>
+<li><a href="#sdkclienterl"><code>sdk/client.erl</code></a> — Share a Client context and read response metadata.</li>
+<li><a href="#sdkconcurrent_clienterl"><code>sdk/concurrent_client.erl</code></a> — Share a Client across two monitored processes.</li>
+<li><a href="#sdklocal_toolseterl"><code>sdk/local_toolset.erl</code></a> — Run a resource-backed tool and a synthetic computer driver.</li>
+<li><a href="#sdklocal_workspaceerl"><code>sdk/local_workspace.erl</code></a> — Write, read, and glob files in a temporary workspace.</li>
+<li><a href="#sdkrepresentationserl"><code>sdk/representations.erl</code></a> — Read Models as a raw Response, lazy Body, and Page.</li>
+<li><a href="#sdkresource_modeserl"><code>sdk/resource_modes.erl</code></a> — Use Message response modes and read Batch results.</li>
+<li><a href="#planned-examples">Planned examples</a></li>
+</ul>
+<h2 id="agentserl">agents.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/agents.erl">Source</a>. Create a Managed Agent Session, send a message and read its events until idle.</p>
+<p>Requires Managed Agents permission to create and archive a Session, Agent and Environment. The example archives only the resources it creates.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/agents.erl"</span><span class="p">).</span>
+<span class="nn">agents</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Created</span><span class="w"> </span><span class="n">environment</span><span class="w"> </span><span class="n">env_01EeekvNfgqmmEhaQ1eoYHRv</span>
+<span class="nv">Created</span><span class="w"> </span><span class="n">agent</span><span class="w"> </span><span class="n">agent_01MsEcqRHUg4cF6JmNqCoBWF</span>
+<span class="nv">Session</span><span class="w"> </span><span class="n">sesn_012oouGBYFyaHV9eFbuCZWH1</span><span class="p">,</span><span class="w"> </span><span class="n">agent</span><span class="w"> </span><span class="n">agent_01MsEcqRHUg4cF6JmNqCoBWF</span><span class="p">,</span><span class="w"> </span><span class="n">environment</span><span class="w"> </span><span class="n">env_01EeekvNfgqmmEhaQ1eoYHRv</span>
+<span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"sevt_01ShiGY6TYg4n3zwuubcytSA"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"processed_at"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"2026-12-16T22:22:12.867837Z"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"session.status_running"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+<span class="c">% ...</span>
+<span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"sevt_018dZa9TBVjvcVs7B9bjUxAz"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"processed_at"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"2026-12-16T22:22:13.297580Z"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"stop_details"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">null</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"stop_reason"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"end_turn"</span><span class="o">&gt;&gt;</span><span class="p">},</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"session.status_idle"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="agents_comprehensiveerl">agents_comprehensive.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/agents_comprehensive.erl">Source</a>. Use versioned agents, a Vault credential, remote MCP, Skills and a custom tool in one Session.</p>
+<p>Requires Managed Agents, Skills and Vault permissions and a restricted GitHub token. Export GITHUB_TOKEN before starting the shell. Remote MCP calls use this credential. The callback temperature is demonstration data. Archive or delete only the IDs printed by this run if it is interrupted.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/agents_comprehensive.erl"</span><span class="p">).</span>
+<span class="nn">agents_comprehensive</span><span class="p">:</span><span class="nf">run</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"examples/data/greeting-SKILL.md"</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+</code></pre></div>
+<p>Example output (expected shape, live NOT RUN)</p>
+<div class="highlight"><pre><span></span><code><span class="c">% Version metadata and Session events shortened.</span>
+<span class="nv">Versions</span><span class="p">:</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"data"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"version"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">}]}</span>
+<span class="nv">Created</span><span class="w"> </span><span class="n">session</span><span class="w"> </span><span class="n">sesn_</span><span class="p">...,</span><span class="w"> </span><span class="n">agent</span><span class="w"> </span><span class="n">agent_</span><span class="p">...,</span><span class="w"> </span><span class="n">environment</span><span class="w"> </span><span class="n">env_</span><span class="p">...,</span><span class="w"> </span><span class="n">skill</span><span class="w"> </span><span class="n">skill_</span><span class="p">...,</span><span class="w"> </span><span class="n">vault</span><span class="w"> </span><span class="n">vlt_</span><span class="p">...,</span><span class="w"> </span><span class="n">credential</span><span class="w"> </span><span class="n">cred_</span><span class="p">...</span>
+<span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"session.status_idle"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="agents_with_fileserl">agents_with_files.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/agents_with_files.erl">Source</a>. Upload a CSV, mount it in a Managed Agent Session and ask the agent to read it.</p>
+<p>Requires Managed Agents permission to create and archive a Session, Agent and Environment. The example archives only the resources it creates. Requires Files upload and delete permissions. Use only non-sensitive data with the enabled agent toolset.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/agents_with_files.erl"</span><span class="p">).</span>
+<span class="nn">agents_with_files</span><span class="p">:</span><span class="nf">run</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"examples/data/data.csv"</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Created</span><span class="w"> </span><span class="n">environment</span><span class="w"> </span><span class="n">env_01EWN23RCPNqU7nwXn6GWytz</span>
+<span class="nv">Created</span><span class="w"> </span><span class="n">agent</span><span class="w"> </span><span class="n">agent_019ZZ9v6EtuKBrZXfJ32J64D</span>
+<span class="nv">File</span><span class="w"> </span><span class="n">file_017KP7s1Vu8Y4K91NqeTgbYh</span>
+<span class="nv">Session</span><span class="w"> </span><span class="n">sesn_012nrigmnkU5YPJfXHFGsXku</span><span class="p">,</span><span class="w"> </span><span class="n">agent</span><span class="w"> </span><span class="n">agent_019ZZ9v6EtuKBrZXfJ32J64D</span><span class="p">,</span><span class="w"> </span><span class="n">environment</span><span class="w"> </span><span class="n">env_01EWN23RCPNqU7nwXn6GWytz</span>
+<span class="c">% ...</span>
+<span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">      </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">             </span><span class="o">&lt;&lt;</span><span class="s">"The file is at `/mnt/session/uploads/data.csv`, not `/uploads/data.csv`. It has three columns:</span><span class="se">\n\n</span><span class="s">1. `alpha`</span><span class="se">\n</span><span class="s">2. `bravo`</span><span class="se">\n</span><span class="s">3. `charlie`</span><span class="se">\n\n</span><span class="s">It also has two data rows: `1,2,3` and `4,5,6`."</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">         </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}],</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"sevt_01RthRhq1k65Sbcmo5DweK9W"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"processed_at"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"2026-12-16T22:28:51.116366Z"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"agent.message"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+<span class="c">% ...</span>
+<span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"sevt_01EBvs1tpE1wwkndHiFhpsY4"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"processed_at"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"2026-12-16T22:28:51.216422Z"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"stop_details"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">null</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"stop_reason"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"end_turn"</span><span class="o">&gt;&gt;</span><span class="p">},</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"session.status_idle"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="batch_resultserl">batch_results.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/batch_results.erl">Source</a>. Read the JSONL result records of an existing completed Message Batch.</p>
+<p>Supply a completed Batch ID in your workspace. The example does not create or delete the Batch.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/batch_results.erl"</span><span class="p">).</span>
+<span class="nn">batch_results</span><span class="p">:</span><span class="nf">run</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"msgbatch_replace_me"</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"custom_id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"erlang-example"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"result"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">      </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"message"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="c">% ...</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"succeeded"</span><span class="o">&gt;&gt;</span><span class="p">}}</span>
+<span class="nv">Records</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="imageserl">images.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/images.erl">Source</a>. Send a greeting with a PNG file and print the complete Message.</p>
+<p>Use a readable PNG file. The repository includes a small sample image.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/images.erl"</span><span class="p">).</span>
+<span class="nn">images</span><span class="p">:</span><span class="nf">run</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"examples/data/logo.png"</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+</code></pre></div>
+<p>Output from one run</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="s">"container"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"content"</span><span class="p">:[{</span><span class="s">"text"</span><span class="p">:</span><span class="s">"Hello! The image you sent is a small 2×2 checkerboard pattern. It has two colors:</span><span class="se">\n\n</span><span class="s">- **Burnt orange / terracotta** in the top-left and bottom-right squares</span><span class="se">\n</span><span class="s">- **Pale peach / cream** in the top-right and bottom-left squares</span><span class="se">\n\n</span><span class="s">Is there something specific you'd like to do with it? I could describe it in more detail, suggest ways to use it in a design, or help with something else entirely."</span><span class="p">,</span><span class="s">"type"</span><span class="p">:</span><span class="s">"text"</span><span class="p">}],</span><span class="s">"diagnostics"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"id"</span><span class="p">:</span><span class="s">"msg_011Ci6BnqR3H2iDXtJaRknW2"</span><span class="p">,</span><span class="s">"model"</span><span class="p">:</span><span class="s">"claude-sonnet-5-5"</span><span class="p">,</span><span class="s">"role"</span><span class="p">:</span><span class="s">"assistant"</span><span class="p">,</span><span class="s">"stop_details"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"stop_reason"</span><span class="p">:</span><span class="s">"end_turn"</span><span class="p">,</span><span class="s">"stop_sequence"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"type"</span><span class="p">:</span><span class="s">"message"</span><span class="p">,</span><span class="s">"usage"</span><span class="p">:{</span><span class="s">"cache_creation"</span><span class="p">:{</span><span class="s">"ephemeral_1h_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s">"ephemeral_5m_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">},</span><span class="s">"cache_creation_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s">"cache_read_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s">"inference_geo"</span><span class="p">:</span><span class="s">"global"</span><span class="p">,</span><span class="s">"input_tokens"</span><span class="p">:</span><span class="mi">24</span><span class="p">,</span><span class="s">"output_tokens"</span><span class="p">:</span><span class="mi">134</span><span class="p">,</span><span class="s">"output_tokens_details"</span><span class="p">:{</span><span class="s">"thinking_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">},</span><span class="s">"service_tier"</span><span class="p">:</span><span class="s">"standard"</span><span class="p">,</span><span class="s">"speed"</span><span class="p">:</span><span class="s">"standard"</span><span class="p">}}</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="managed-agents-streaming-deltas-manualerl">managed-agents-streaming-deltas-manual.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/managed-agents-streaming-deltas-manual.erl">Source</a>. Fold streamed Managed Agent message deltas into per-event previews.</p>
+<p>Requires Managed Agents permission to create and archive a Session, Agent and Environment. The example archives only the resources it creates.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/managed-agents-streaming-deltas-manual.erl"</span><span class="p">).</span>
+<span class="nn">'managed-agents-streaming-deltas-manual'</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="c">% ...</span>
+<span class="nv">Preview</span><span class="p">:</span><span class="w"> </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Waves f"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}]</span>
+<span class="nv">Preview</span><span class="p">:</span><span class="w"> </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Waves fold into"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}]</span>
+<span class="c">% ...</span>
+<span class="nv">Final</span><span class="p">:</span><span class="w"> </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="s">"Waves fold into foam,</span><span class="se">\n</span><span class="s">Salt wind whispers to the shore.</span><span class="se">\n</span><span class="s">The deep keeps its song."</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">          </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}]</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="message_threadserl">message_threads.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/message_threads.erl">Source</a>. Send, fork and stream turns on independent immutable beta Message Thread views.</p>
+<p>Use an account with beta Message Threads enabled.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/message_threads.erl"</span><span class="p">).</span>
+<span class="nn">message_threads</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Stop</span><span class="w"> </span><span class="nn">reason</span><span class="p">:</span><span class="w"> </span><span class="n">end_turn</span>
+<span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">       </span><span class="o">&lt;&lt;</span><span class="s">"Happy to help! What's your order number, and what would you like to know about it?"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">   </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}]</span>
+<span class="nv">I</span><span class="w"> </span><span class="n">don't have Acme's</span><span class="w"> </span><span class="n">standard</span><span class="w"> </span><span class="n">shipping</span><span class="w"> </span><span class="n">times</span><span class="p">,</span><span class="w"> </span><span class="n">so</span><span class="w"> </span><span class="nv">I</span><span class="w"> </span><span class="n">don't want to guess. If you send me the order number, I can look up your order's</span><span class="w"> </span><span class="n">shipping</span><span class="w"> </span><span class="n">status</span><span class="p">.</span>
+<span class="nv">Stop</span><span class="w"> </span><span class="nn">reason</span><span class="p">:</span><span class="w"> </span><span class="n">end_turn</span>
+<span class="c">% ...</span>
+<span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"caller"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"direct"</span><span class="o">&gt;&gt;</span><span class="p">},</span>
+<span class="w">   </span><span class="o">&lt;&lt;</span><span class="s">"id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"toolu_01WnMZK2KuygGVCKVtKP7xEF"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">   </span><span class="o">&lt;&lt;</span><span class="s">"input"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"order_id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"4821"</span><span class="o">&gt;&gt;</span><span class="p">},</span>
+<span class="w">   </span><span class="o">&lt;&lt;</span><span class="s">"name"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"lookup_order"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"tool_use"</span><span class="o">&gt;&gt;</span><span class="p">}]</span>
+<span class="nv">Stop</span><span class="w"> </span><span class="nn">reason</span><span class="p">:</span><span class="w"> </span><span class="n">tool_use</span>
+<span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">       </span><span class="o">&lt;&lt;</span><span class="s">"Order #4821 shipped two days ago and should arrive tomorrow. Is there anything else I can help with?"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">   </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}]</span>
+<span class="nv">Stop</span><span class="w"> </span><span class="nn">reason</span><span class="p">:</span><span class="w"> </span><span class="n">end_turn</span>
+<span class="c">% ...</span>
+<span class="nv">Stop</span><span class="w"> </span><span class="nn">reason</span><span class="p">:</span><span class="w"> </span><span class="n">end_turn</span>
+<span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">       </span><span class="o">&lt;&lt;</span><span class="s">"You're welcome! I hope your order arrives on time tomorrow. Have a great day!"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">   </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}]</span>
+<span class="c">% ...</span>
+<span class="nv">Stop</span><span class="w"> </span><span class="nn">reason</span><span class="p">:</span><span class="w"> </span><span class="n">end_turn</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="messageserl">messages.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/messages.erl">Source</a>. Send a buffered message and continue the conversation with a second turn.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/messages.erl"</span><span class="p">).</span>
+<span class="nn">messages</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"container"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">null</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">      </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Hello! How can I help you today?"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">         </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}],</span>
+<span class="c">% ...</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"service_tier"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"standard"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"speed"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"standard"</span><span class="o">&gt;&gt;</span><span class="p">}}</span>
+<span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"container"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">null</span><span class="p">,</span>
+<span class="c">% ...</span>
+<span class="w">       </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">             </span><span class="o">&lt;&lt;</span><span class="s">"I'm doing well, thanks for asking! How about you? Is there anything on your mind today, or did you just want to chat?"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">         </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}],</span>
+<span class="c">% ...</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"service_tier"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"standard"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"speed"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"standard"</span><span class="o">&gt;&gt;</span><span class="p">}}</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="messages_streamerl">messages_stream.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/messages_stream.erl">Source</a>. Print streamed text, completed blocks and the final Message from the same request.</p>
+<p>Call run_text/0 for the derived text stream or run_final/0 for its final Message.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/messages_stream.erl"</span><span class="p">).</span>
+<span class="nn">messages_stream</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Hello</span><span class="w"> </span><span class="n">there</span><span class="o">!</span><span class="w"> </span><span class="err">\</span><span class="n">x</span><span class="p">{</span><span class="mi">1</span><span class="nv">F44B</span><span class="p">}</span><span class="w"> </span><span class="nv">How</span><span class="w"> </span><span class="n">can</span><span class="w"> </span><span class="nv">I</span><span class="w"> </span><span class="n">help</span><span class="w"> </span><span class="n">you</span><span class="w"> </span><span class="n">today</span><span class="o">?</span>
+
+<span class="n">content</span><span class="w"> </span><span class="n">block</span><span class="w"> </span><span class="n">finished</span><span class="w"> </span><span class="nn">accumulating</span><span class="p">:</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">                                           </span><span class="o">&lt;&lt;</span><span class="mi">72</span><span class="p">,</span><span class="mi">101</span><span class="p">,</span><span class="mi">108</span><span class="p">,</span><span class="mi">108</span><span class="p">,</span><span class="mi">111</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="mi">116</span><span class="p">,</span><span class="mi">104</span><span class="p">,</span><span class="mi">101</span><span class="p">,</span>
+<span class="w">                                             </span><span class="mi">114</span><span class="p">,</span><span class="mi">101</span><span class="p">,</span><span class="mi">33</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="mi">240</span><span class="p">,</span><span class="mi">159</span><span class="p">,</span><span class="mi">145</span><span class="p">,</span><span class="mi">139</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span>
+<span class="w">                                             </span><span class="mi">72</span><span class="p">,</span><span class="mi">111</span><span class="p">,</span><span class="mi">119</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="mi">99</span><span class="p">,</span><span class="mi">97</span><span class="p">,</span><span class="mi">110</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="mi">73</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span>
+<span class="w">                                             </span><span class="mi">104</span><span class="p">,</span><span class="mi">101</span><span class="p">,</span><span class="mi">108</span><span class="p">,</span><span class="mi">112</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="mi">121</span><span class="p">,</span><span class="mi">111</span><span class="p">,</span><span class="mi">117</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span>
+<span class="w">                                             </span><span class="mi">116</span><span class="p">,</span><span class="mi">111</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">97</span><span class="p">,</span><span class="mi">121</span><span class="p">,</span><span class="mi">63</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                                       </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+
+<span class="n">accumulated</span><span class="w"> </span><span class="nn">message</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="s">"container"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"content"</span><span class="p">:[{</span><span class="s">"text"</span><span class="p">:</span><span class="s">"Hello there! </span><span class="se">\x{1F44B}</span><span class="s"> How can I help you today?"</span><span class="p">,</span><span class="s">"type"</span><span class="p">:</span><span class="s">"text"</span><span class="p">}],</span><span class="s">"diagnostics"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"id"</span><span class="p">:</span><span class="s">"msg_011Ci6BgMQPU9T8cKd4qKn6P"</span><span class="p">,</span><span class="s">"model"</span><span class="p">:</span><span class="s">"claude-sonnet-5-5"</span><span class="p">,</span><span class="s">"role"</span><span class="p">:</span><span class="s">"assistant"</span><span class="p">,</span><span class="s">"stop_details"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"stop_reason"</span><span class="p">:</span><span class="s">"end_turn"</span><span class="p">,</span><span class="s">"stop_sequence"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"type"</span><span class="p">:</span><span class="s">"message"</span><span class="p">,</span><span class="s">"usage"</span><span class="p">:{</span><span class="s">"cache_creation"</span><span class="p">:{</span><span class="s">"ephemeral_1h_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s">"ephemeral_5m_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">},</span><span class="s">"cache_creation_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s">"cache_read_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s">"inference_geo"</span><span class="p">:</span><span class="s">"global"</span><span class="p">,</span><span class="s">"input_tokens"</span><span class="p">:</span><span class="mi">14</span><span class="p">,</span><span class="s">"output_tokens"</span><span class="p">:</span><span class="mi">18</span><span class="p">,</span><span class="s">"output_tokens_details"</span><span class="p">:{</span><span class="s">"thinking_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">},</span><span class="s">"service_tier"</span><span class="p">:</span><span class="s">"standard"</span><span class="p">,</span><span class="s">"speed"</span><span class="p">:</span><span class="s">"standard"</span><span class="p">}}</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="structured_outputserl">structured_outputs.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/structured_outputs.erl">Source</a>. Extract an Order using an application JSON Schema and local validation.</p>
+<p>Requires structured outputs on Claude Sonnet 5.5. This example supplies its Order schema through output_config and validates the result locally.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/structured_outputs.erl"</span><span class="p">).</span>
+<span class="nn">structured_outputs</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Parsed</span><span class="w"> </span><span class="nn">order</span><span class="p">:</span><span class="w"> </span><span class="p">#{</span><span class="n">product_name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Green Tea"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="n">price</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">.</span><span class="mi">5</span><span class="p">,</span><span class="n">quantity</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">}</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="structured_outputs_streamingerl">structured_outputs_streaming.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/structured_outputs_streaming.erl">Source</a>. Read partial JSON snapshots and validate the final Order.</p>
+<p>Requires structured outputs on Claude Sonnet 5.5. This example supplies its Order schema through output_config and validates the result locally.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/structured_outputs_streaming.erl"</span><span class="p">).</span>
+<span class="nn">structured_outputs_streaming</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output from one run</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,#{}}</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,#{</span><span class="o">&lt;&lt;</span><span class="s">"price"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">.</span><span class="mi">5</span><span class="p">}}</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,#{</span><span class="o">&lt;&lt;</span><span class="s">"price"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">.</span><span class="mi">5</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"product_name"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Green T"</span><span class="o">&gt;&gt;</span><span class="p">}}</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,#{</span><span class="o">&lt;&lt;</span><span class="s">"price"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">.</span><span class="mi">5</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"product_name"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Green Tea"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">      </span><span class="o">&lt;&lt;</span><span class="s">"quantity"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">}}</span>
+<span class="nv">Final</span><span class="w"> </span><span class="n">parsed</span><span class="w"> </span><span class="nn">order</span><span class="p">:</span><span class="w"> </span><span class="p">#{</span><span class="n">product_name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Green Tea"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="n">price</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">.</span><span class="mi">5</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">quantity</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">}</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="thinkingerl">thinking.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/thinking.erl">Source</a>. Request extended thinking and print the observed thinking and answer blocks.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/thinking.erl"</span><span class="p">).</span>
+<span class="nn">thinking</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="c">% ...</span>
+<span class="nv">Text</span><span class="p">:</span><span class="w"> </span><span class="o">**</span><span class="nv">Careful</span><span class="w"> </span><span class="n">minds</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">work</span><span class="o">**</span>
+<span class="o">**</span><span class="nv">Building</span><span class="w"> </span><span class="nv">AI</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">safe</span><span class="o">**</span>
+<span class="o">**</span><span class="nv">Helpful</span><span class="p">,</span><span class="w"> </span><span class="n">honest</span><span class="p">,</span><span class="w"> </span><span class="n">kind</span><span class="o">**</span>
+
+<span class="nv">Syllable</span><span class="w"> </span><span class="nn">check</span><span class="p">:</span>
+<span class="p">-</span><span class="err"> L</span><span class="ni">ine</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="w"> </span><span class="nv">Care</span><span class="o">-</span><span class="n">ful</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">minds</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">work</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="p">-</span><span class="err"> L</span><span class="ni">ine</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span><span class="w"> </span><span class="nv">Build</span><span class="o">-</span><span class="n">ing</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="nv">A</span><span class="o">-</span><span class="nv">I</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">safe</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+<span class="p">-</span><span class="err"> L</span><span class="ni">ine</span><span class="w"> </span><span class="mi">3</span><span class="p">:</span><span class="w"> </span><span class="nv">Help</span><span class="o">-</span><span class="n">ful</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">hon</span><span class="o">-</span><span class="n">est</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">kind</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="thinking_streamerl">thinking_stream.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/thinking_stream.erl">Source</a>. Print adaptive thinking and answer deltas in separate sections.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/thinking_stream.erl"</span><span class="p">).</span>
+<span class="nn">thinking_stream</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="c">% ...</span>
+<span class="nv">Text</span><span class="p">:</span>
+<span class="p">-</span><span class="err">----</span>
+<span class="o">**</span><span class="nv">Anthropic</span><span class="o">**</span>
+
+<span class="nv">Careful</span><span class="w"> </span><span class="n">minds</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">work</span><span class="p">,</span>
+<span class="nv">Building</span><span class="w"> </span><span class="nv">AI</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="nn">safe</span><span class="p">:</span>
+<span class="nv">Helpful</span><span class="p">,</span><span class="w"> </span><span class="n">honest</span><span class="p">,</span><span class="w"> </span><span class="n">kind</span><span class="p">.</span>
+
+<span class="o">**</span><span class="nv">Syllable</span><span class="w"> </span><span class="nn">check</span><span class="p">:</span><span class="o">**</span>
+<span class="p">-</span><span class="err"> L</span><span class="ni">ine</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="w"> </span><span class="nv">Care</span><span class="o">-</span><span class="n">ful</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">minds</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">work</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">**</span><span class="mi">5</span><span class="o">**</span>
+<span class="p">-</span><span class="err"> L</span><span class="ni">ine</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span><span class="w"> </span><span class="nv">Build</span><span class="o">-</span><span class="n">ing</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="nv">A</span><span class="o">-</span><span class="nv">I</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">safe</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">**</span><span class="mi">7</span><span class="o">**</span>
+<span class="p">-</span><span class="err"> L</span><span class="ni">ine</span><span class="w"> </span><span class="mi">3</span><span class="p">:</span><span class="w"> </span><span class="nv">Help</span><span class="o">-</span><span class="n">ful</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">hon</span><span class="o">-</span><span class="n">est</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">kind</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">**</span><span class="mi">5</span><span class="o">**</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="toolserl">tools.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/tools.erl">Source</a>. Handle a tool call manually and send its result in the next Messages request.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/tools.erl"</span><span class="p">).</span>
+<span class="nn">tools</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Initial</span><span class="w"> </span><span class="nn">response</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="s">"container"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"content"</span><span class="p">:[{</span><span class="s">"caller"</span><span class="p">:{</span><span class="s">"type"</span><span class="p">:</span><span class="s">"direct"</span><span class="p">},</span><span class="s">"id"</span><span class="p">:</span><span class="s">"toolu_011PtgWcNVQKje6HqEd1ZBk9"</span><span class="p">,</span><span class="s">"input"</span><span class="p">:{</span><span class="s">"location"</span><span class="p">:</span><span class="s">"San Francisco, CA"</span><span class="p">},</span><span class="s">"name"</span><span class="p">:</span><span class="s">"get_weather"</span><span class="p">,</span><span class="s">"type"</span><span class="p">:</span><span class="s">"tool_use"</span><span class="p">}],</span><span class="s">"diagnostics"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"id"</span><span class="p">:</span><span class="s">"msg_011Ci6BoezkdojQH1uBUTxqq"</span><span class="p">,</span><span class="s">"model"</span><span class="p">:</span><span class="s">"claude-sonnet-5-5"</span><span class="p">,</span><span class="s">"role"</span><span class="p">:</span><span class="s">"assistant"</span><span class="p">,</span><span class="s">"stop_details"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"stop_reason"</span><span class="p">:</span><span class="s">"tool_use"</span><span class="p">,</span><span class="s">"stop_sequence"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"type"</span><span class="p">:</span><span class="s">"message"</span><span class="p">,</span><span class="s">"usage"</span><span class="p">:{</span><span class="s">"cache_creation"</span><span class="p">:{</span><span class="s">"ephemeral_1h_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s">"ephemeral_5m_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">},</span><span class="s">"cache_creation_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s">"cache_read_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s">"inference_geo"</span><span class="p">:</span><span class="s">"global"</span><span class="p">,</span><span class="s">"input_tokens"</span><span class="p">:</span><span class="mi">396</span><span class="p">,</span><span class="s">"output_tokens"</span><span class="p">:</span><span class="mi">55</span><span class="p">,</span><span class="s">"output_tokens_details"</span><span class="p">:{</span><span class="s">"thinking_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">},</span><span class="s">"service_tier"</span><span class="p">:</span><span class="s">"standard"</span><span class="p">,</span><span class="s">"speed"</span><span class="p">:</span><span class="s">"standard"</span><span class="p">}}</span>
+<span class="nv">Final</span><span class="w"> </span><span class="nn">response</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="s">"container"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"content"</span><span class="p">:[{</span><span class="s">"text"</span><span class="p">:</span><span class="s">"It's currently 73°F in San Francisco, CA."</span><span class="p">,</span><span class="s">"type"</span><span class="p">:</span><span class="s">"text"</span><span class="p">}],</span><span class="s">"diagnostics"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"id"</span><span class="p">:</span><span class="s">"msg_011Ci6BoiW6KjACp7CtvZE2q"</span><span class="p">,</span><span class="s">"model"</span><span class="p">:</span><span class="s">"claude-sonnet-5-5"</span><span class="p">,</span><span class="s">"role"</span><span class="p">:</span><span class="s">"assistant"</span><span class="p">,</span><span class="s">"stop_details"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"stop_reason"</span><span class="p">:</span><span class="s">"end_turn"</span><span class="p">,</span><span class="s">"stop_sequence"</span><span class="p">:</span><span class="n">null</span><span class="p">,</span><span class="s">"type"</span><span class="p">:</span><span class="s">"message"</span><span class="p">,</span><span class="s">"usage"</span><span class="p">:{</span><span class="s">"cache_creation"</span><span class="p">:{</span><span class="s">"ephemeral_1h_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s">"ephemeral_5m_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">},</span><span class="s">"cache_creation_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s">"cache_read_input_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s">"inference_geo"</span><span class="p">:</span><span class="s">"global"</span><span class="p">,</span><span class="s">"input_tokens"</span><span class="p">:</span><span class="mi">463</span><span class="p">,</span><span class="s">"output_tokens"</span><span class="p">:</span><span class="mi">20</span><span class="p">,</span><span class="s">"output_tokens_details"</span><span class="p">:{</span><span class="s">"thinking_tokens"</span><span class="p">:</span><span class="mi">0</span><span class="p">},</span><span class="s">"service_tier"</span><span class="p">:</span><span class="s">"standard"</span><span class="p">,</span><span class="s">"speed"</span><span class="p">:</span><span class="s">"standard"</span><span class="p">}}</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="tools_runnererl">tools_runner.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/tools_runner.erl">Source</a>. Use a beta Messages runner to execute the local weather callback.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/tools_runner.erl"</span><span class="p">).</span>
+<span class="nn">tools_runner</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Fetching</span><span class="w"> </span><span class="n">weather</span><span class="w"> </span><span class="n">for</span><span class="w"> </span><span class="nv">San</span><span class="w"> </span><span class="nv">Francisco</span><span class="p">,</span><span class="w"> </span><span class="nv">CA</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">f</span>
+<span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"container"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">null</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">      </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">             </span><span class="o">&lt;&lt;</span><span class="s">"It's sunny in San Francisco, CA right now, and the temperature is 68°F."</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">         </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}],</span>
+<span class="c">% ...</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="tools_runner_deferred_streamingerl">tools_runner_deferred_streaming.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/tools_runner_deferred_streaming.erl">Source</a>. Hold a streamed tool call for approval before the runner dispatches it.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/tools_runner_deferred_streaming.erl"</span><span class="p">).</span>
+<span class="nn">tools_runner_deferred_streaming</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>When <code>Allow? [y/N]</code> appears, enter <code>y</code> and press Enter to approve the simulated deletion.</p>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">The</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="n">wants</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="nn">run</span><span class="p">:</span>
+<span class="w">  </span><span class="n">delete_file</span><span class="p">(#{</span><span class="o">&lt;&lt;</span><span class="s">"path"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"/tmp/demo/app.log"</span><span class="o">&gt;&gt;</span><span class="p">})</span>
+<span class="nv">Deleted</span><span class="w"> </span><span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">demo</span><span class="o">/</span><span class="n">app</span><span class="p">.</span><span class="n">log</span><span class="w"> </span><span class="p">(</span><span class="n">demo</span><span class="p">).</span>
+<span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">       </span><span class="o">&lt;&lt;</span><span class="s">"I listed `/tmp/demo`, which had two files: `app.log` and `notes.txt`. Only `app.log` ends in `.log`, so I deleted it and left `notes.txt` alone."</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">   </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}]</span>
+<span class="n">ok</span>
+</code></pre></div>
+<p>Run the example again and enter <code>n</code> at the same prompt to decline.</p>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">The</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="n">wants</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="nn">run</span><span class="p">:</span>
+<span class="w">  </span><span class="n">delete_file</span><span class="p">(#{</span><span class="o">&lt;&lt;</span><span class="s">"path"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"/tmp/demo/app.log"</span><span class="o">&gt;&gt;</span><span class="p">})</span>
+<span class="nv">Stopped</span><span class="w"> </span><span class="n">before</span><span class="w"> </span><span class="n">running</span><span class="w"> </span><span class="n">them</span><span class="p">.</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="tools_runner_search_toolerl">tools_runner_search_tool.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/tools_runner_search_tool.erl">Source</a>. Search local tool definitions and return a reference to a deferred weather tool.</p>
+<p>Use an account with the tool-search beta enabled.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/tools_runner_search_tool.erl"</span><span class="p">).</span>
+<span class="nn">tools_runner_search_tool</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"container"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">null</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">      </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"caller"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"direct"</span><span class="o">&gt;&gt;</span><span class="p">},</span>
+<span class="w">         </span><span class="o">&lt;&lt;</span><span class="s">"id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"toolu_01LcEjQ1zoqNHyNKouWXz1Pb"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">         </span><span class="o">&lt;&lt;</span><span class="s">"input"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"keyword"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"weather"</span><span class="o">&gt;&gt;</span><span class="p">},</span>
+<span class="w">         </span><span class="o">&lt;&lt;</span><span class="s">"name"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"search_available_tools"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">         </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"tool_use"</span><span class="o">&gt;&gt;</span><span class="p">}],</span>
+<span class="c">% ...</span>
+<span class="w">      </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"caller"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"direct"</span><span class="o">&gt;&gt;</span><span class="p">},</span>
+<span class="w">         </span><span class="o">&lt;&lt;</span><span class="s">"id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"toolu_01Uj9EuHBKPXfUkvJthoKiLK"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">         </span><span class="o">&lt;&lt;</span><span class="s">"input"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">             </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"location"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"San Francisco, CA"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">               </span><span class="o">&lt;&lt;</span><span class="s">"units"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"f"</span><span class="o">&gt;&gt;</span><span class="p">},</span>
+<span class="w">         </span><span class="o">&lt;&lt;</span><span class="s">"name"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"get_weather"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"tool_use"</span><span class="o">&gt;&gt;</span><span class="p">}],</span>
+<span class="c">% ...</span>
+<span class="nv">Fetching</span><span class="w"> </span><span class="n">weather</span><span class="w"> </span><span class="n">for</span><span class="w"> </span><span class="nv">San</span><span class="w"> </span><span class="nv">Francisco</span><span class="p">,</span><span class="w"> </span><span class="nv">CA</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">f</span>
+<span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"container"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">null</span><span class="p">,</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">      </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">             </span><span class="o">&lt;&lt;</span><span class="s">"It's sunny in San Francisco right now, and the temperature is 68°F (20°C)."</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">         </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}],</span>
+<span class="c">% ...</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="tools_streamerl">tools_stream.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/tools_stream.erl">Source</a>. Compare weather tool input fragments with the accumulated JSON snapshot.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/tools_stream.erl"</span><span class="p">).</span>
+<span class="nn">tools_stream</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="c">% ...</span>
+<span class="nn">delta</span><span class="p">:</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"{</span><span class="se">\"</span><span class="s">locat"</span><span class="o">&gt;&gt;</span>
+<span class="nn">snapshot</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="s">"locat</span>
+<span class="s">delta: &lt;&lt;"</span><span class="n">ion</span><span class="err">\</span><span class="s">": </span><span class="se">\"</span><span class="s">"</span><span class="o">&gt;&gt;</span>
+<span class="nn">snapshot</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="s">"location"</span><span class="p">:</span><span class="w"> </span><span class="s">"</span>
+<span class="s">delta: &lt;&lt;"</span><span class="nv">San</span><span class="w"> </span><span class="nv">Fra</span><span class="s">"&gt;&gt;</span>
+<span class="s">snapshot: {"</span><span class="n">location</span><span class="s">": "</span><span class="nv">San</span><span class="w"> </span><span class="nv">Fra</span>
+<span class="nn">delta</span><span class="p">:</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"ncisco,"</span><span class="o">&gt;&gt;</span>
+<span class="nn">snapshot</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="s">"location"</span><span class="p">:</span><span class="w"> </span><span class="s">"San Francisco,</span>
+<span class="s">delta: &lt;&lt;"</span><span class="w"> </span><span class="nv">CA</span><span class="err">\</span><span class="s">"}"</span><span class="o">&gt;&gt;</span>
+<span class="nn">snapshot</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="s">"location"</span><span class="p">:</span><span class="w"> </span><span class="s">"San Francisco, CA"</span><span class="p">}</span>
+
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="web_searcherl">web_search.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/web_search.erl">Source</a>. Use server-side web search and print Claude's content and usage.</p>
+<p>Server-side web search must be enabled for your organization. This example permits one search.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/web_search.erl"</span><span class="p">).</span>
+<span class="nn">web_search</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="c">% ...</span>
+<span class="nv">Bring</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">jacket</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">umbrella</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">you</span><span class="err">'</span><span class="n">re</span><span class="w"> </span><span class="n">heading</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">morning</span><span class="p">.</span><span class="w"> </span><span class="nv">The</span><span class="w"> </span><span class="n">wind</span><span class="w"> </span><span class="n">will</span><span class="w"> </span><span class="n">make</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="n">feel</span><span class="w"> </span><span class="n">colder</span><span class="w"> </span><span class="n">than</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">thermometer</span><span class="w"> </span><span class="n">says</span><span class="p">.</span>
+<span class="nv">Input</span><span class="w"> </span><span class="nn">tokens</span><span class="p">:</span><span class="w"> </span><span class="mi">13751</span>
+<span class="nv">Output</span><span class="w"> </span><span class="nn">tokens</span><span class="p">:</span><span class="w"> </span><span class="mi">749</span>
+<span class="nv">Web</span><span class="w"> </span><span class="n">search</span><span class="w"> </span><span class="nn">requests</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="web_search_streamerl">web_search_stream.erl</h2>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/web_search_stream.erl">Source</a>. Watch a beta web search stream and inspect its final Message and usage.</p>
+<p>Server-side web search must be enabled for your organization. This example permits one search.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/web_search_stream.erl"</span><span class="p">).</span>
+<span class="nn">web_search_stream</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span><span class="nv">Web</span><span class="w"> </span><span class="n">search</span><span class="w"> </span><span class="n">started</span><span class="p">...][</span><span class="nv">Web</span><span class="w"> </span><span class="n">search</span><span class="w"> </span><span class="n">completed</span><span class="p">]</span>
+<span class="c">% ...</span>
+<span class="nv">New</span><span class="w"> </span><span class="nv">York</span><span class="w"> </span><span class="nv">City</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">cloudy</span><span class="p">,</span><span class="w"> </span><span class="n">cool</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">windy</span><span class="w"> </span><span class="n">today</span><span class="w"> </span><span class="p">(</span><span class="nv">Wednesday</span><span class="p">,</span><span class="w"> </span><span class="nv">Dec</span><span class="w"> </span><span class="mi">16</span><span class="p">),</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">some</span><span class="w"> </span><span class="n">rain</span><span class="p">.</span>
+<span class="c">% ...</span>
+<span class="nv">Input</span><span class="w"> </span><span class="nn">tokens</span><span class="p">:</span><span class="w"> </span><span class="mi">13751</span>
+<span class="nv">Output</span><span class="w"> </span><span class="nn">tokens</span><span class="p">:</span><span class="w"> </span><span class="mi">861</span>
+<span class="nv">Web</span><span class="w"> </span><span class="n">search</span><span class="w"> </span><span class="nn">requests</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="memory">Memory</h2>
+<h3 id="memorybasicerl">memory/basic.erl</h3>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/memory/basic.erl">Source</a>. Chat with Claude using a persistent local memory tool and explicit history controls.</p>
+<p>From the project root, the example creates a local store under memory/memories. Enter a prompt or /quit, /exit, /clear, /memory_view, /memory_clear, or /debug. Memory survives exit. Run /memory_clear only in the dedicated directory you intend to clear.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/memory/basic.erl"</span><span class="p">).</span>
+<span class="nn">basic</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>At each <code>You:</code> prompt, enter the next input and press Enter. The input blocks below are typed by you.</p>
+<p><code>/memory_clear</code> removes stored files. Use a dedicated checkout or store before replaying the sequence.</p>
+<p>Input</p>
+<div class="highlight"><pre><span></span><code>Your favorite color is teal. Please remember it.
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="c">% ...</span>
+<span class="nv">Claude</span><span class="p">:</span><span class="w"> </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">               </span><span class="o">&lt;&lt;</span><span class="s">"Got it. My favorite color is teal, and I've saved that to memory."</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">           </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}]</span>
+<span class="c">% ...</span>
+</code></pre></div>
+<p>Input</p>
+<div class="highlight"><pre><span></span><code>/debug
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="c">% ...</span>
+<span class="nv">Last</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="nv">ID</span><span class="p">:</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"msg_011Ci6C4e1PJtDj65dzh9Cyy"</span><span class="o">&gt;&gt;</span>
+<span class="nv">Last</span><span class="w"> </span><span class="nv">API</span><span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="nn">usage</span><span class="p">:</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"cache_creation"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">                           </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"ephemeral_1h_input_tokens"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                             </span><span class="o">&lt;&lt;</span><span class="s">"ephemeral_5m_input_tokens"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span>
+<span class="w">                       </span><span class="o">&lt;&lt;</span><span class="s">"cache_creation_input_tokens"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                       </span><span class="o">&lt;&lt;</span><span class="s">"cache_read_input_tokens"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                       </span><span class="o">&lt;&lt;</span><span class="s">"inference_geo"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"global"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                       </span><span class="o">&lt;&lt;</span><span class="s">"input_tokens"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">2159</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"output_tokens"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span>
+<span class="w">                       </span><span class="o">&lt;&lt;</span><span class="s">"output_tokens_details"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">                           </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"thinking_tokens"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span>
+<span class="w">                       </span><span class="o">&lt;&lt;</span><span class="s">"service_tier"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"standard"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                       </span><span class="o">&lt;&lt;</span><span class="s">"speed"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"standard"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+</code></pre></div>
+<p>Input</p>
+<div class="highlight"><pre><span></span><code>/memory_view
+</code></pre></div>
+<p>Output from one run</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,#{</span><span class="n">type</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tool_result</span><span class="p">,</span>
+<span class="w">      </span><span class="n">content</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">          </span><span class="o">&lt;&lt;</span><span class="s">"Here're the files and directories up to 2 levels deep in /memories, excluding hidden items:</span><span class="se">\n</span><span class="s">4K</span><span class="se">\t</span><span class="s">/memories</span><span class="se">\n</span><span class="s">84B</span><span class="se">\t</span><span class="s">/memories/profile.xml"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">      </span><span class="n">tool_use_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"local-view"</span><span class="o">&gt;&gt;</span><span class="p">}}</span>
+</code></pre></div>
+<p>Input</p>
+<div class="highlight"><pre><span></span><code>/clear
+</code></pre></div>
+<p>The terminal prompts again. The next <code>/debug</code> shows that the conversation is empty.</p>
+<p>Input</p>
+<div class="highlight"><pre><span></span><code>/debug
+</code></pre></div>
+<p>Output from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Conversation</span><span class="w"> </span><span class="nn">history</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="nv">Last</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="nv">ID</span><span class="p">:</span><span class="w"> </span><span class="n">undefined</span>
+<span class="nv">Last</span><span class="w"> </span><span class="nv">API</span><span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="nn">usage</span><span class="p">:</span><span class="w"> </span><span class="p">#{}</span>
+</code></pre></div>
+<p>Input</p>
+<div class="highlight"><pre><span></span><code>/memory_clear
+</code></pre></div>
+<p>Output from one run</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"All memory cleared"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+</code></pre></div>
+<p>Input</p>
+<div class="highlight"><pre><span></span><code>/quit
+</code></pre></div>
+<p>Output from one run</p>
+<div class="highlight"><pre><span></span><code><span class="n">ok</span>
+</code></pre></div>
+<h2 id="sdk">SDK</h2>
+<h3 id="sdkcatalog_and_fileserl">sdk/catalog_and_files.erl</h3>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/sdk/catalog_and_files.erl">Source</a>. List available models and read a downloadable Files object into a binary.</p>
+<p>Supply a downloadable service-generated File ID and scoped access. An ordinary upload is not necessarily downloadable. This example does not mutate Files.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/catalog_and_files.erl"</span><span class="p">).</span>
+<span class="nn">catalog_and_files</span><span class="p">:</span><span class="nf">run</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"file_replace_me"</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+</code></pre></div>
+<p>Example output (expected shape, live NOT RUN)</p>
+<div class="highlight"><pre><span></span><code><span class="c">% Model metadata shortened. The file field contains the downloaded bytes.</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">models</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"model"</span><span class="o">&gt;&gt;</span><span class="p">}],</span>
+<span class="w">       </span><span class="n">file</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"example file bytes"</span><span class="o">&gt;&gt;</span><span class="p">}}</span>
+</code></pre></div>
+<h3 id="sdkclienterl">sdk/client.erl</h3>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/sdk/client.erl">Source</a>. Share a Client context across views and return metadata from a Models request.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/client.erl"</span><span class="p">).</span>
+<span class="nn">client</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,#{</span><span class="n">value</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">          </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"data"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="c">% ...</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"first_id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"claude-fable-5-2"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"has_more"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">true</span><span class="p">,</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"last_id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"claude-fable-5-2"</span><span class="o">&gt;&gt;</span><span class="p">},</span>
+<span class="w">      </span><span class="n">metadata</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">          </span><span class="p">#{</span><span class="n">status</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span>
+<span class="w">            </span><span class="n">request_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"req_011Ci6BjMEo9r7idcUz9yHpG"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="c">% ...</span>
+<span class="w">                 </span><span class="p">#{</span><span class="n">name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"cf-ray"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                   </span><span class="n">value</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"a6b116485a8877b9-KBP"</span><span class="o">&gt;&gt;</span><span class="p">}]}}}</span>
+</code></pre></div>
+<h3 id="sdkconcurrent_clienterl">sdk/concurrent_client.erl</h3>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/sdk/concurrent_client.erl">Source</a>. List models concurrently with two monitored workers and one shared Client.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/concurrent_client.erl"</span><span class="p">).</span>
+<span class="nn">concurrent_client</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="p">#{</span><span class="n">first</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="n">ok</span><span class="p">,{</span><span class="n">ok</span><span class="p">,#{</span><span class="o">&lt;&lt;</span><span class="s">"data"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="c">% ...</span>
+<span class="w">                </span><span class="o">&lt;&lt;</span><span class="s">"first_id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"claude-fable-5-2"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;&lt;</span><span class="s">"has_more"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">true</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;&lt;</span><span class="s">"last_id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"claude-fable-5-2"</span><span class="o">&gt;&gt;</span><span class="p">}}},</span>
+<span class="w">  </span><span class="n">second</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="n">ok</span><span class="p">,{</span><span class="n">ok</span><span class="p">,#{</span><span class="o">&lt;&lt;</span><span class="s">"data"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="c">% ...</span>
+<span class="w">                </span><span class="o">&lt;&lt;</span><span class="s">"first_id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"claude-fable-5-2"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;&lt;</span><span class="s">"has_more"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">true</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;&lt;</span><span class="s">"last_id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"claude-haiku-5-5"</span><span class="o">&gt;&gt;</span><span class="p">}}}}</span>
+</code></pre></div>
+<h3 id="sdklocal_toolseterl">sdk/local_toolset.erl</h3>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/sdk/local_toolset.erl">Source</a>. Exercise a resource-backed tool and a synthetic computer driver locally.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/local_toolset.erl"</span><span class="p">).</span>
+<span class="nn">local_toolset</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Resource</span><span class="o">-</span><span class="n">backed</span><span class="w"> </span><span class="nn">counter</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="nv">Synthetic</span><span class="w"> </span><span class="n">cursor</span><span class="w"> </span><span class="nn">position</span><span class="p">:</span><span class="w"> </span><span class="nv">X</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span><span class="nv">Y</span><span class="o">=</span><span class="mi">34</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h3 id="sdklocal_workspaceerl">sdk/local_workspace.erl</h3>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/sdk/local_workspace.erl">Source</a>. Write, read and glob files in a private child directory, then remove that directory.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/local_workspace.erl"</span><span class="p">).</span>
+<span class="nn">local_workspace</span><span class="p">:</span><span class="nf">run</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"."</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+</code></pre></div>
+<p>Output from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Write</span><span class="p">:</span><span class="w"> </span><span class="n">wrote</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">notes</span><span class="p">.</span><span class="n">txt</span>
+<span class="nv">Read</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span><span class="w"> </span><span class="n">two</span>
+<span class="nv">Glob</span><span class="w"> </span><span class="p">.</span><span class="o">/*</span><span class="p">.</span><span class="nn">txt</span><span class="p">:</span><span class="w"> </span><span class="n">notes</span><span class="p">.</span><span class="n">txt</span>
+<span class="nv">Removed</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">temporary</span><span class="w"> </span><span class="n">workspace</span><span class="p">.</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h3 id="sdkrepresentationserl">sdk/representations.erl</h3>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/sdk/representations.erl">Source</a>. Read Models as a raw Response, a lazy Body and an immutable Page.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/representations.erl"</span><span class="p">).</span>
+<span class="nn">representations</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<p>Output excerpt from one run</p>
+<div class="highlight"><pre><span></span><code><span class="nv">JSON</span><span class="p">:</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"data"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">            </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"capabilities"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="c">% ...</span>
+<span class="w">               </span><span class="o">&lt;&lt;</span><span class="s">"id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"claude-fable-5-2"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">               </span><span class="o">&lt;&lt;</span><span class="s">"lifecycle"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"active"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"line"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"fable"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">               </span><span class="o">&lt;&lt;</span><span class="s">"max_input_tokens"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1000000</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"max_tokens"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">128000</span><span class="p">,</span>
+<span class="w">               </span><span class="o">&lt;&lt;</span><span class="s">"retires_at"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">null</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"model"</span><span class="o">&gt;&gt;</span><span class="p">}],</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"first_id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"claude-fable-5-2"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="o">&lt;&lt;</span><span class="s">"has_more"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">true</span><span class="p">,</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"last_id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"claude-fable-5-2"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+<span class="nv">First</span><span class="w"> </span><span class="nn">bytes</span><span class="p">:</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"{</span><span class="se">\"</span><span class="s">data</span><span class="se">\"</span><span class="s">:[{</span><span class="se">\"</span><span class="s">type</span><span class="se">\"</span><span class="s">:</span><span class="se">\"</span><span class="s">model</span><span class="se">\"</span><span class="s">,</span><span class="se">\"</span><span class="s">id</span><span class="se">\"</span><span class="s">:</span><span class="se">\"</span><span class="s">c"</span><span class="o">&gt;&gt;</span>
+<span class="nv">Items</span><span class="p">:</span><span class="w"> </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"capabilities"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="c">% ...</span>
+<span class="nv">Next</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="n">ok</span><span class="p">,#{</span><span class="n">info</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="c">% ...</span>
+<span class="w">                  </span><span class="o">&lt;&lt;</span><span class="s">"first_id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"claude-haiku-5-5"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                  </span><span class="o">&lt;&lt;</span><span class="s">"has_more"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">true</span><span class="p">,</span>
+<span class="w">                  </span><span class="o">&lt;&lt;</span><span class="s">"last_id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"claude-haiku-5-5"</span><span class="o">&gt;&gt;</span><span class="p">}}}</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h3 id="sdkresource_modeserl">sdk/resource_modes.erl</h3>
+<p><a href="https://github.com/scalicon/anthropic-sdk-erlang/blob/main/examples/sdk/resource_modes.erl">Source</a>. Count tokens, parse and stream Messages, then read a Batches Page and JSONL result.</p>
+<p>Supply a completed Batch ID and use a model with structured outputs enabled.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/resource_modes.erl"</span><span class="p">).</span>
+<span class="nn">resource_modes</span><span class="p">:</span><span class="nf">run</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"msgbatch_replace_me"</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+</code></pre></div>
+<p>Output from one run</p>
+<div class="highlight"><pre><span></span><code><span class="mi">13</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="n">tokens</span><span class="p">;</span><span class="w"> </span><span class="nv">Message</span><span class="w"> </span><span class="n">msg_011Ci6CG8xEYqupLZRZpju8X</span><span class="p">;</span><span class="w"> </span><span class="n">parsed</span><span class="w"> </span><span class="p">[#{</span><span class="n">index</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                                                 </span><span class="n">value</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">                                                                     </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">                                                                           </span><span class="o">&lt;&lt;</span><span class="s">"Hello, it's nice to meet you!"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                                                                       </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">                                                                           </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">}}];</span><span class="w"> </span><span class="n">streamed</span><span class="w"> </span><span class="nv">Hello</span><span class="o">!</span><span class="w"> </span><span class="nv">It</span><span class="err">'</span><span class="n">s</span><span class="w"> </span><span class="n">nice</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">meet</span><span class="w"> </span><span class="n">you</span><span class="p">.;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">batches</span><span class="p">;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">records</span>
+<span class="n">ok</span>
+</code></pre></div>
+<h2 id="planned-examples">Planned examples</h2>
+<table>
+<thead>
+<tr>
+<th>Official Python example</th>
+<th>Future Erlang path</th>
+<th>Purpose</th>
+<th>Current limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/anthropics/anthropic-sdk-python/blob/c7000d81a2ebb2c449b4b46d4aa70718e1ee5df5/examples/azure.py"><code>azure.py</code></a></td>
+<td><code>azure.erl</code></td>
+<td>Foundry Messages</td>
+<td>Requires the Foundry constructor, authentication and routing.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/anthropic-sdk-python/blob/c7000d81a2ebb2c449b4b46d4aa70718e1ee5df5/examples/bedrock.py"><code>bedrock.py</code></a></td>
+<td><code>bedrock.erl</code></td>
+<td>Bedrock Messages and streaming</td>
+<td>Requires AWS signing, provider routing and EventStream.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/anthropic-sdk-python/blob/c7000d81a2ebb2c449b4b46d4aa70718e1ee5df5/examples/fallbacks.py"><code>fallbacks.py</code></a></td>
+<td><code>fallbacks.erl</code></td>
+<td>Server and client model fallback</td>
+<td>The server option exists. The full example still needs pinned refusal middleware state.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/anthropic-sdk-python/blob/c7000d81a2ebb2c449b4b46d4aa70718e1ee5df5/examples/google_cloud.py"><code>google_cloud.py</code></a></td>
+<td><code>google_cloud.erl</code></td>
+<td>Google Cloud gateway</td>
+<td>Requires provider authentication and routing.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/anthropic-sdk-python/blob/c7000d81a2ebb2c449b4b46d4aa70718e1ee5df5/examples/managed-agents-observe-tool-calls.py"><code>managed-agents-observe-tool-calls.py</code></a></td>
+<td><code>managed-agents-observe-tool-calls.erl</code></td>
+<td>Observe tool calls during worker processing</td>
+<td>The original workflow depends on a context-owned Bash toolset.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/anthropic-sdk-python/blob/c7000d81a2ebb2c449b4b46d4aa70718e1ee5df5/examples/managed-agents-self-hosted-sandbox-worker.py"><code>managed-agents-self-hosted-sandbox-worker.py</code></a></td>
+<td><code>managed-agents-self-hosted-sandbox-worker.erl</code></td>
+<td>Poll and process work in a self-hosted worker</td>
+<td>The full toolset requires context-owned Bash and overflow handling.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/anthropic-sdk-python/blob/c7000d81a2ebb2c449b4b46d4aa70718e1ee5df5/examples/managed-agents-worker-dispatch.py"><code>managed-agents-worker-dispatch.py</code></a></td>
+<td><code>managed-agents-worker-dispatch.erl</code></td>
+<td>Dispatch a work item with per-Session tools</td>
+<td>The original per-Session toolset requires the deferred context-owned Bash.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/anthropic-sdk-python/blob/c7000d81a2ebb2c449b4b46d4aa70718e1ee5df5/examples/mcp_tool_runner.py"><code>mcp_tool_runner.py</code></a></td>
+<td><code>mcp_tool_runner.erl</code></td>
+<td>Discover tools over stdio and dispatch through the runner</td>
+<td>An external stdio MCP adapter integration still needs verification.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/anthropic-sdk-python/blob/c7000d81a2ebb2c449b4b46d4aa70718e1ee5df5/examples/vertex.py"><code>vertex.py</code></a></td>
+<td><code>vertex.erl</code></td>
+<td>Vertex Messages</td>
+<td>Requires Vertex authentication and provider routing.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/anthropic-sdk-python/blob/c7000d81a2ebb2c449b4b46d4aa70718e1ee5df5/examples/workload_identity.py"><code>workload_identity.py</code></a></td>
+<td><code>workload_identity.erl</code></td>
+<td>Workload identity federation</td>
+<td>Requires the automatic token exchange and refresh workflow.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../LICENSE">License</a> · <a href="../SECURITY/">Security policy</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../docs/managed-agents/workers/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Environment workers">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Environment workers
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../docs/reference/client/" class="md-footer__link md-footer__link--next" aria-label="Next: Client configuration and lifecycle">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Client configuration and lifecycle
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 <a href="https://scalicon.com/">Scalicon Inc.</a>
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/scalicon/anthropic-sdk-erlang" target="_blank" rel="noopener" title="Anthropic Erlang SDK on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.top","navigation.footer","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>
