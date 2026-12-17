@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url>
+        <loc>https://scalicon.github.io/openai-erlang/sdk/0.1.0/</loc>
+      </url>
+      <url>
+        <loc>https://scalicon.github.io/openai-erlang/sdk/0.1.0/LICENSE/</loc>
+      </url>
+      <url>
+        <loc>https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/API/</loc>
+      </url>
+      <url>
+        <loc>https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/CONTRACTS/</loc>
+      </url>
+      <url>
+        <loc>https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/CONTRIBUTING/</loc>
+      </url>
+      <url>
+        <loc>https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/HELPERS/</loc>
+      </url>
+      <url>
+        <loc>https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/PYTHON-ERLANG-API-MAPPING/</loc>
+      </url>
+      <url>
+        <loc>https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/RELEASE_NOTES/</loc>
+      </url>
+      <url>
+        <loc>https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/TRANSPORT/</loc>
+      </url>
+      <url>
+        <loc>https://scalicon.github.io/openai-erlang/sdk/0.1.0/examples/</loc>
+      </url>
+</urlset>

@@ -175,10 +175,10 @@
       <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
       
       
-      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="0 stars">0</li>
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
       
       
-      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="0 forks">0</li>
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="4 forks">4</li>
       
     </ul>
   </div>
@@ -229,10 +229,10 @@
       <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
       
       
-      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="0 stars">0</li>
+      <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
       
       
-      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="0 forks">0</li>
+      <li class="md-source__fact md-source__fact--forks" title="Forks" aria-label="4 forks">4</li>
       
     </ul>
   </div>
@@ -280,8 +280,6 @@
       
       
       
-        
-      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -322,8 +320,6 @@
 <nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
-  
-    
   
   
     <label class="md-nav__title" for="__toc">
@@ -447,6 +443,511 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Client request methods
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Client request methods">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multipart-and-upload-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multipart and upload sources
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Request security
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Basic resources
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Basic resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Embeddings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#models-and-moderations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Models and moderations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Files
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Responses
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Responses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#openai_responsescreate23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_responses:create/2,3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responses-sse-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Responses SSE streams
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Responses SSE streams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#raw-streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Raw streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typed-text-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Typed text format
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#streaming-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Streaming retrieve
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openai_responsesretrieve234" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_responses:retrieve/2,3,4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openai_responsesdelete23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_responses:delete/2,3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openai_responsescancel23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_responses:cancel/2,3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openai_responsescompact23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_responses:compact/2,3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openai_responses_input_tokenscount23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_responses_input_tokens:count/2,3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat-completions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chat Completions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chat Completions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#buffered-chat-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Buffered Chat methods
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#raw-chat-streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Raw Chat streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chat-streaming-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chat streaming helpers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pagination-and-list-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pagination and list resources
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lazy-http-bodies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lazy HTTP bodies
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#realtime-raw-wss" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Realtime raw WSS
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Realtime raw WSS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#openai_realtimeconnect2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_realtime:connect/2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openai_realtime_connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_realtime_connection
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Webhooks
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Webhooks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#openai_webhooksverify_signature34" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_webhooks:verify_signature/3,4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Response values
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Options
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-providers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        HTTP providers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#subject-workload-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Subject workload authentication
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Subject workload authentication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#x509-workload-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        X.509 workload authentication
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tls-proxy-and-redirects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TLS, proxy and redirects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openai-and-asyncopenai" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OpenAI and AsyncOpenAI
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Error values
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#media-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Media resources
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Media resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#audio" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audio
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Images
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uploads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Uploads
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#batches-fine-tuning-and-vector-stores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Batches, fine-tuning and vector stores
       </span>
     </span>
   </a>
@@ -683,8 +1184,6 @@
                     
                     
                     
-                      
-                    
                     
                       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
                       <div class="md-sidebar-button__wrapper">
@@ -699,8 +1198,6 @@
 <nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
-  
-    
   
   
     <label class="md-nav__title" for="__toc">
@@ -824,6 +1321,511 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Client request methods
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Client request methods">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multipart-and-upload-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multipart and upload sources
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Request security
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Basic resources
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Basic resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Embeddings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#models-and-moderations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Models and moderations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Files
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Responses
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Responses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#openai_responsescreate23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_responses:create/2,3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responses-sse-streams" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Responses SSE streams
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Responses SSE streams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#raw-streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Raw streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typed-text-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Typed text format
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#streaming-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Streaming retrieve
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openai_responsesretrieve234" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_responses:retrieve/2,3,4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openai_responsesdelete23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_responses:delete/2,3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openai_responsescancel23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_responses:cancel/2,3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openai_responsescompact23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_responses:compact/2,3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openai_responses_input_tokenscount23" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_responses_input_tokens:count/2,3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat-completions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chat Completions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chat Completions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#buffered-chat-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Buffered Chat methods
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#raw-chat-streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Raw Chat streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chat-streaming-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chat streaming helpers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pagination-and-list-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pagination and list resources
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lazy-http-bodies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lazy HTTP bodies
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#realtime-raw-wss" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Realtime raw WSS
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Realtime raw WSS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#openai_realtimeconnect2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_realtime:connect/2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openai_realtime_connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_realtime_connection
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Webhooks
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Webhooks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#openai_webhooksverify_signature34" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        openai_webhooks:verify_signature/3,4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Response values
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Options
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-providers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        HTTP providers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#subject-workload-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Subject workload authentication
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Subject workload authentication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#x509-workload-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        X.509 workload authentication
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tls-proxy-and-redirects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TLS, proxy and redirects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openai-and-asyncopenai" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OpenAI and AsyncOpenAI
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Error values
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#media-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Media resources
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Media resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#audio" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audio
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Images
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uploads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Uploads
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#batches-fine-tuning-and-vector-stores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Batches, fine-tuning and vector stores
       </span>
     </span>
   </a>
