@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import posixpath
 from pathlib import Path
 import re
 import shutil
@@ -65,8 +66,16 @@ parts = [
 if args.site_url:
     parts.append(f"site_url = {quote(args.site_url)}")
 navigation = args.navigation or root / "navigation" / (args.repository.lower() + ".toml")
+homepage = "README.md"
+duplicate_heading_ids = {}
 if args.navigation or navigation.is_file():
-    parts.append(navigation.read_text(encoding="utf-8"))
+    navigation_text = navigation.read_text(encoding="utf-8")
+    navigation_options = tomllib.loads(navigation_text)
+    homepage = navigation_options.get("homepage", homepage)
+    duplicate_heading_ids = navigation_options.get("duplicate_heading_ids", {})
+    # The navigation fragment keeps the nav array before optional metadata tables.
+    nav_text = navigation_text.split("\n[duplicate_heading_ids]", 1)[0]
+    parts.append(re.sub(r"(?m)^homepage\s*=.*\n?", "", nav_text))
 parts.extend([
     theme_header, brand_theme.strip(), "[project.theme.icon]" + other_tables, brand_tables,
     "[project.extra.repository_summary]",
@@ -81,6 +90,9 @@ parts.extend([
 if args.versions:
     parts.append(args.versions.read_text(encoding="utf-8"))
 config = "\n".join(parts) + "\n"
+if duplicate_heading_ids:
+    config = config.replace("[project.markdown_extensions]\n",
+                            "[project.markdown_extensions]\nattr_list = {}\n", 1)
 tomllib.loads(config)
 Path("zensical.toml").write_text(config, encoding="utf-8")
 
@@ -93,21 +105,56 @@ if docs.exists():
 docs.mkdir()
 if (source / "docs").is_dir():
     shutil.copytree(source / "docs", docs / "docs")
-for name in ("examples/README.md", "LICENSE.md"):
+for name in ("examples/README.md", "LICENSE.md", "SECURITY.md", "CONTRIBUTING.md"):
     if (source / name).is_file():
         target = docs / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / name, target)
+if (source / "examples/assets").is_dir():
+    shutil.copytree(source / "examples/assets", docs / "examples/assets")
 shutil.copytree(profile / "assets", docs / "assets")
 overrides = Path("overrides")
 if overrides.exists():
     shutil.rmtree(overrides)
 shutil.copytree(theme / "overrides", overrides)
-shutil.copyfile(source / "README.md", docs / "index.md")
+homepage_source = (source / homepage).resolve()
+if source not in homepage_source.parents:
+    parser.error("Homepage must be inside the source checkout")
+shutil.copyfile(homepage_source, docs / "index.md")
+if homepage != "README.md":
+    # Preserve the repository README as a separate target for existing links.
+    if (source / "README.md").is_file():
+        shutil.copyfile(source / "README.md", docs / "repository-readme.md")
+    staged_homepage = docs / homepage
+    if staged_homepage.is_file():
+        staged_homepage.unlink()
+
 for file in docs.rglob("*.md"):
-    root_link = "../" * len(file.parent.relative_to(docs).parts) + "index.md"
+    published_path = file.relative_to(docs).as_posix()
+    source_path = {"index.md": homepage, "repository-readme.md": "README.md"}.get(
+        published_path, published_path
+    )
+
+    def rewrite_link(match):
+        path = match[2]
+        destination = posixpath.normpath(posixpath.join(posixpath.dirname(source_path), path))
+        if destination == homepage:
+            destination = "index.md"
+        elif destination == "README.md" and homepage != "README.md":
+            destination = "repository-readme.md"
+        elif source_path == published_path:
+            return match[0]
+        relative = posixpath.relpath(destination, posixpath.dirname(published_path) or ".")
+        return match[1] + relative
+
     text = file.read_text(encoding="utf-8")
-    text = re.sub(r"(\]\()(?:(?:\.\./)+)?README\.md(?=[)#])",
-                  lambda match: match[1] + root_link, text)
+    text = re.sub(r"(\]\()((?![a-zA-Z][a-zA-Z0-9+.-]*:|/|#)[^\s)#]+)",
+                  rewrite_link, text)
+    for heading in duplicate_heading_ids.get(source_path, []):
+        pattern = re.compile(r"(?m)^#{1,6} " + re.escape(heading) + r"$")
+        matches = list(pattern.finditer(text))
+        for occurrence, match in reversed(list(enumerate(matches))[1:]):
+            anchor = f"{heading.lower()}-{occurrence}"
+            text = text[:match.end()] + f" {{#{anchor}}}" + text[match.end():]
     file.write_text(text, encoding="utf-8")
 subprocess.run(["zensical", "build", "--clean"], check=True)

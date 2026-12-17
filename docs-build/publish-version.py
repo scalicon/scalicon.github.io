@@ -38,6 +38,7 @@ owner_file = root / "repository.json"
 if owner_file.exists() and json.loads(owner_file.read_text()) != args.repository.lower():
     parser.error(f"{args.publish_path} is already assigned to a different repository")
 versions = json.loads(manifest.read_text()) if manifest.exists() else []
+versions = [item for item in versions if item["version"] != "latest"]
 record = next((item for item in versions if item["version"] == args.tag), None)
 if record is None:
     record = {"version": args.tag, "title": args.tag, "aliases": []}
@@ -58,7 +59,8 @@ latest_target = root / "latest"
 if latest_target.exists():
     shutil.rmtree(latest_target)
 shutil.copytree(root / latest, latest_target)
-manifest.write_text(json.dumps(versions, indent=2) + "\n", encoding="utf-8")
+latest_entry = {"version": "latest", "title": "latest", "aliases": []}
+manifest.write_text(json.dumps([latest_entry, *versions], indent=2) + "\n", encoding="utf-8")
 owner_file.write_text(json.dumps(args.repository.lower()) + "\n", encoding="utf-8")
 
 
