@@ -1,0 +1,12 @@
+nav = [
+  { "Overview" = "index.md" },
+  { "API" = "docs/API.md" },
+  { "Contracts" = "docs/CONTRACTS.md" },
+  { "Helpers" = "docs/HELPERS.md" },
+  { "Transport" = "docs/TRANSPORT.md" },
+  { "Examples" = "examples/README.md" },
+  { "Python API mapping" = "docs/PYTHON-ERLANG-API-MAPPING.md" },
+  { "Release notes" = "docs/RELEASE_NOTES.md" },
+  { "Contributing" = "docs/CONTRIBUTING.md" },
+  { "License" = "LICENSE.md" },
+]

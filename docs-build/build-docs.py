@@ -66,6 +66,10 @@ parts = [
 if args.site_url:
     parts.append(f"site_url = {quote(args.site_url)}")
 navigation = args.navigation or root / "navigation" / (args.repository.lower() + ".toml")
+if not args.navigation and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.version):
+    versioned = navigation.with_suffix(f".{args.version}.toml")
+    if versioned.is_file():
+        navigation = versioned
 homepage = "README.md"
 duplicate_heading_ids = {}
 if args.navigation or navigation.is_file():
@@ -142,6 +146,12 @@ for file in docs.rglob("*.md"):
             destination = "index.md"
         elif destination == "README.md" and homepage != "README.md":
             destination = "repository-readme.md"
+        elif destination == "docs" and homepage == "docs/README.md":
+            destination = "index.md"
+        elif (destination != ".." and not destination.startswith("../")
+              and not (docs / destination).exists() and (source / destination).exists()):
+            kind = "tree" if (source / destination).is_dir() else "blob"
+            return match[1] + f"{repo_url}/{kind}/{args.version}/{destination}"
         elif source_path == published_path:
             return match[0]
         relative = posixpath.relpath(destination, posixpath.dirname(published_path) or ".")
