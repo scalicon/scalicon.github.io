@@ -7,9 +7,6 @@
         <loc>https://scalicon.github.io/openai-erlang/sdk/0.2.0/LICENSE/</loc>
       </url>
       <url>
-        <loc>https://scalicon.github.io/openai-erlang/sdk/0.2.0/docs/</loc>
-      </url>
-      <url>
         <loc>https://scalicon.github.io/openai-erlang/sdk/0.2.0/docs/API/</loc>
       </url>
       <url>
@@ -242,5 +239,8 @@
       </url>
       <url>
         <loc>https://scalicon.github.io/openai-erlang/sdk/0.2.0/examples/</loc>
+      </url>
+      <url>
+        <loc>https://scalicon.github.io/openai-erlang/sdk/0.2.0/repository-readme/</loc>
       </url>
 </urlset>
