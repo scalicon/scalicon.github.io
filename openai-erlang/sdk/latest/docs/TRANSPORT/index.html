@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/TRANSPORT/">
+        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.2.0/docs/TRANSPORT/">
       
       
       
@@ -172,7 +172,7 @@
     GitHub
     <ul class="md-source__facts">
       
-      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.2.0</li>
       
       
       <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
@@ -226,7 +226,7 @@
     GitHub
     <ul class="md-source__facts">
       
-      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.2.0</li>
       
       
       <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
@@ -556,16 +556,17 @@
 <p>Transport architecture, dependency ownership and developer build commands live
 here. For public calls see <a href="../API/">API.md</a>, composed workflows
 <a href="../HELPERS/">HELPERS.md</a>, and behavioral guarantees <a href="../CONTRACTS/">CONTRACTS.md</a>.</p>
-<p>Gun <strong>2.8.0</strong> is the sole SDK transport dependency and starts with the <code>openai</code>
+<p>Gun <strong>2.9.0</strong> is the sole direct SDK transport dependency and starts with the <code>openai</code>
 application. Application startup does not open network connections. The internal
-SDK transport implements buffered HTTPS over HTTP/1.1 with sequential connection
-reuse. Stable Realtime additionally exposes direct verified WSS and raw messages.
-Controlled SSE-over-HTTPS and WSS fixtures exercise Gun. SDK SSE streaming and
-raw WSS are implemented; typed Realtime WS events and automatic reconnect
-remain unimplemented. Buffered Responses create/retrieve/delete,
-cancel, compact and input-token count use this same
-pipeline. HTTP/2 is not enabled.</p>
-<p>Gun and Cowlib <strong>2.22.0</strong> are locked in <code>rebar.lock</code>. Cowboy <strong>2.21.0</strong> and Ranch
+SDK transport uses HTTPS by default. <a href="../CONTRACTS/#url-and-redirect-boundaries">Explicit HTTP</a> uses direct Gun TCP with HTTP/1.1, port 80 by default and no TLS handshake. The pool separates schemes even at the same host and port. Both transports reuse connections and support lazy bodies and SSE. Stable Realtime additionally exposes direct verified WSS and raw messages.
+HTTP/2 and WSS reconnect are opt-in. See <a href="../CONTRACTS/">public contracts</a>.
+<a href="https://ninenines.eu/docs/en/gun/2.9/guide/migrating_from_2.8/">Gun 2.9</a>
+validates request targets and headers more strictly and checks the TLS origin
+through a cleartext CONNECT proxy. Its defaults limit informational responses
+and HTTP/2 pushes to eight each. The SDK parses SSE itself, so the new
+<code>gun_sse_h</code> event limit does not apply. SOCKS remains disabled because fragmented
+handshakes can crash Gun and crash reports can expose proxy credentials.</p>
+<p>Gun <strong>2.9.0</strong> and Cowlib <strong>2.24.0</strong> are locked in <code>rebar.lock</code>. Cowboy <strong>2.21.0</strong> and Ranch
 <strong>2.4.0</strong> are pinned only in the <code>test</code> profile for HTTPS/SSE/WSS fixtures;
 fixtures explicitly start Cowboy with <code>application:ensure_all_started(cowboy)</code>.
 Cowboy and Ranch are not required applications of <code>openai</code>. Rebar3 does not lock

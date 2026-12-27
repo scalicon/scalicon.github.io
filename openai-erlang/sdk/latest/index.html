@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/">
+        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.2.0/">
       
       
       
@@ -170,7 +170,7 @@
     GitHub
     <ul class="md-source__facts">
       
-      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.2.0</li>
       
       
       <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
@@ -224,7 +224,7 @@
     GitHub
     <ul class="md-source__facts">
       
-      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.2.0</li>
       
       
       <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
@@ -719,6 +719,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Requirements
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deprecated-apis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deprecated APIs
       </span>
     </span>
   </a>
@@ -1451,6 +1462,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#deprecated-apis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deprecated APIs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#contributing" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1493,11 +1515,15 @@
 
 
 <h1 id="openai-erlang-sdk">OpenAI Erlang SDK</h1>
+<p><a href="https://github.com/scalicon/openai-erlang/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/scalicon/openai-erlang/actions/workflows/ci.yml/badge.svg" /></a>
+<a href="https://hexdocs.pm/openai_erlang/"><img alt="Hex Docs" src="https://img.shields.io/badge/Hex-Docs-green" /></a>
+<a href="https://scalicon.github.io/openai-erlang/sdk/latest/"><img alt="Guides" src="https://img.shields.io/badge/Guides-blue" /></a>
+<a href="https://hex.pm/packages/openai_erlang"><img alt="Hex.pm" src="https://img.shields.io/badge/Hex.pm-openai__erlang-purple" /></a></p>
 <p>OpenAI Erlang SDK is an unofficial library that gives Erlang/OTP
 applications access to the OpenAI API. Developed by
 <strong>Scalicon (SCALICON INC.)</strong>, it supports Responses, Chat Completions,
 streaming, structured outputs, tool calling, file uploads, audio,
-images and organization administration.</p>
+images, Agents, Realtime WebSockets and organization administration.</p>
 <h2 id="contents">Contents</h2>
 <ul>
 <li><a href="#documentation">Documentation</a></li>
@@ -1543,40 +1569,40 @@ images and organization administration.</p>
 </ul>
 <h2 id="documentation">Documentation</h2>
 <ul>
-<li><a href="https://platform.openai.com/docs/api-reference">Official OpenAI REST API reference</a>.</li>
+<li><a href="docs/integrations/ollama/">Use Ollama locally</a> without a cloud key. Try the <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/ollama.erl">runnable Erlang example</a>.</li>
+<li><a href="docs/integrations/overview/">Compare local servers and gateways</a> with llama.cpp, LM Studio, vLLM, LiteLLM and Bifrost.</li>
+<li>Full SDK documentation with built-in search at <a href="https://scalicon.github.io/openai-erlang/sdk/latest/">https://scalicon.github.io/openai-erlang/sdk/latest/</a></li>
+<li><a href="https://hexdocs.pm/openai_erlang/">HexDocs</a> — generated module, function and type reference.</li>
+<li><a href="docs/">SDK guides</a> and <a href="docs/first-steps/quickstart/">Quickstart</a>.</li>
+<li><a href="https://developers.openai.com/api/reference/overview">Official OpenAI REST API reference</a>.</li>
 <li><a href="https://github.com/openai/openai-openapi">Official OpenAI OpenAPI specification</a>.</li>
 <li><a href="docs/API/">Erlang API</a>: direct resource operations and common SDK APIs.</li>
 <li><a href="docs/HELPERS/">Public helpers</a>: parsing, polling, upload and iteration workflows.</li>
-<li><a href="docs/RELEASE_NOTES/">Release notes</a>: version 0.1.0 scope, features and limitations.</li>
+<li><a href="docs/RELEASE_NOTES/#020">Release notes for 0.2.0</a> cover the Python v3.76.1 update, new resources and deprecated APIs.</li>
 <li><a href="docs/CONTRACTS/">Detailed contracts</a>: authentication, transport,
   serialization, lifecycle and limitations.</li>
 <li><a href="docs/PYTHON-ERLANG-API-MAPPING/">Python → Erlang API mapping</a>: resource
   operations, public helpers and common SDK APIs.</li>
-<li><a href="examples/">Runnable examples</a>, including controlled local fixtures.</li>
-<li>Documentation website: <strong>planned, not published</strong> at
-  <a href="https://scalicon.github.io/sdk/openai/">https://scalicon.github.io/sdk/openai/</a>.</li>
+<li><a href="examples/">Runnable examples</a> for OpenAI, including <a href="examples/#responses">Responses</a> and <a href="examples/#interactive-realtime">Realtime</a>, plus <a href="examples/#sdk">local SDK recipes</a>.</li>
 </ul>
 <h2 id="installation">Installation</h2>
-<p><strong>Hex installation will be available after publication of version 0.1.0.</strong>
-These configurations describe that release; Hex installation has not been
-verified because the package is not published yet.</p>
-<p>The Hex package is <code>openai_erlang</code>; the OTP application and module prefix
-remain <code>openai</code>.</p>
+<p>Use the Hex package <a href="https://hex.pm/packages/openai_erlang"><code>openai_erlang</code></a>.
+The OTP application and module prefix are both <code>openai</code>.</p>
 <p>For rebar3, add to <code>rebar.config</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">deps</span><span class="p">,</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span><span class="n">openai</span><span class="p">,</span><span class="w"> </span><span class="s">"0.1.0"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">pkg</span><span class="p">,</span><span class="w"> </span><span class="n">openai_erlang</span><span class="p">}}</span>
+<span class="w">    </span><span class="p">{</span><span class="n">openai</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">pkg</span><span class="p">,</span><span class="w"> </span><span class="n">openai_erlang</span><span class="p">}}</span>
 <span class="p">]}.</span>
 </code></pre></div>
 <p>For Erlang.mk, put this <strong>before</strong> <code>include erlang.mk</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">DEPS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>openai
-<span class="nv">dep_openai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hex<span class="w"> </span><span class="m">0</span>.1.0<span class="w"> </span>openai_erlang
+<div class="highlight"><pre><span></span><code><span class="nv">DEPS</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>openai
+<span class="nv">dep_openai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hex<span class="w"> </span><span class="m">0</span>.2.0<span class="w"> </span>openai_erlang
 
 <span class="cp">include erlang.mk</span>
 </code></pre></div>
 <p>For Mix, add the dependency to <code>deps/0</code> in <code>mix.exs</code> (keep your other entries):</p>
 <div class="highlight"><pre><span></span><code><span class="kd">defp</span><span class="w"> </span><span class="n">deps</span><span class="w"> </span><span class="k">do</span>
 <span class="w">  </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span><span class="ss">:openai</span><span class="p">,</span><span class="w"> </span><span class="s2">"~&gt; 0.1.0"</span><span class="p">,</span><span class="w"> </span><span class="ss">hex</span><span class="p">:</span><span class="w"> </span><span class="ss">:openai_erlang</span><span class="p">}</span>
+<span class="w">    </span><span class="p">{</span><span class="ss">:openai</span><span class="p">,</span><span class="w"> </span><span class="s2">"~&gt; 0.2"</span><span class="p">,</span><span class="w"> </span><span class="ss">hex</span><span class="p">:</span><span class="w"> </span><span class="ss">:openai_erlang</span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="k">end</span>
 </code></pre></div>
@@ -1590,13 +1616,12 @@ command. Preserve <code>kernel</code>, <code>stdlib</code> and all your other ap
 <span class="w">    </span><span class="n">openai</span>
 <span class="p">]}</span>
 </code></pre></div>
-<p>Before publication, build and try the SDK from a local checkout. Run these
-commands from the root of that checkout:</p>
+<p>To build and try a source checkout, run these commands from its root:</p>
 <div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>compile
 rebar3<span class="w"> </span>shell
 </code></pre></div>
 <h2 id="usage">Usage</h2>
-<p>Set your API key before starting the Erlang node:</p>
+<p>Create a <a href="https://platform.openai.com/api-keys">project API key</a>. Set your API key before starting the Erlang node:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s1">'your-api-key'</span>
 rebar3<span class="w"> </span>shell
 </code></pre></div>
@@ -1607,20 +1632,19 @@ Responses request:</p>
 <span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Response</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">    </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
 <span class="w">    </span><span class="n">instructions</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"You are a coding assistant that talks like a pirate."</span><span class="o">&gt;&gt;</span><span class="p">,</span>
-<span class="w">    </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"How do I check if a Python object is an instance of a class?"</span><span class="o">&gt;&gt;</span>
+<span class="w">    </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"How do I check if a Python object is an instance of a class?"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span>
 <span class="p">}),</span>
-<span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"~ts</span><span class="si">~n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">output_text</span><span class="p">(</span><span class="nv">Response</span><span class="p">)]).</span>
+<span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"~ts</span><span class="si">~n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">output_text</span><span class="p">(</span><span class="nv">Response</span><span class="p">)]),</span>
+<span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai</span><span class="p">:</span><span class="nf">close</span><span class="p">(</span><span class="nv">Client</span><span class="p">).</span>
 </code></pre></div>
 <p><code>new/1</code> reads <code>OPENAI_API_KEY</code> by default; <code>api_key</code> can also be an explicit
 binary or zero-arity credential callback. Startup and Client construction do
 not open network connections. Model availability depends on your account.
-Unless stated otherwise, request examples below use this open <code>Client</code> and a
-fresh set of shell bindings; they are not one continuous paste. Paths and
-environment-dependent examples list their prerequisites. See
-<a href="#managing-resources">Managing resources</a> for ownership and closing Clients.
-Paired examples retain the pinned README's models and payloads, including the
-omission of <code>store</code>; no <code>store =&gt; false</code> is silently added. Model access and
-service defaults still depend on your account.</p>
+The first request closes its client. For the independent snippets below, start
+with fresh shell bindings and create a new client with <code>{ok, Client} = openai:new(#{}).</code>
+Reuse it across requests and call <code>openai:close(Client)</code> when finished. See
+<a href="#managing-resources">Managing resources</a> for ownership and cleanup.</p>
 <p>Chat Completions is also available:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Completion</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_chat_completions</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">    </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
@@ -1665,22 +1689,51 @@ other outcomes. Additional SDK-specific examples use the same Client:</p>
 <td><a href="examples/#media-resources">Media examples</a>, <a href="docs/API/#media-resources">API</a></td>
 </tr>
 <tr>
-<td>Batches, fine-tuning, Vector Stores</td>
-<td><a href="docs/HELPERS/#vector-store-workflows">Upload/poll workflows</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/vector_stores.erl">example</a>, <a href="docs/API/#batches-fine-tuning-and-vector-stores">API</a></td>
+<td>Batches and Vector Stores</td>
+<td><a href="docs/HELPERS/#vector-store-workflows">Upload/poll workflows</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/vector_stores.erl">Local vector store workflow</a>, <a href="docs/API/#batches-and-vector-stores">API</a></td>
 </tr>
 <tr>
 <td>Containers, Conversations, Decisions, Skills, Safety, signaling and provenance</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/platform_resources.erl">Platform examples</a>, <a href="docs/API/#platform-resources">API</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/platform_resources.erl">Local Conversations and container files</a>, <a href="docs/API/#platform-resources">API</a></td>
 </tr>
 <tr>
 <td>Organization administration</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/admin_organization.erl">Admin example</a>, <a href="docs/API/#organization-administration">API</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/admin_organization.erl">Admin example</a>, <a href="docs/API/#organization-administration">API</a></td>
+</tr>
+<tr>
+<td>Agents, ChatKit and Beta Responses</td>
+<td><a href="docs/API/#agents-chatkit-and-beta-responses">API</a>, <a href="docs/HELPERS/#agents-workflows">helpers</a>, <a href="examples/#agents-workflows">example</a>. ChatKit positive live coverage remains unverified.</td>
+</tr>
+<tr>
+<td>Webhook endpoint management and event unwrap</td>
+<td><a href="docs/API/#webhook-endpoints-and-events">API</a>, <a href="docs/HELPERS/#webhook-unwrap">helpers</a>, <a href="examples/#local-webhook-verification">example</a></td>
+</tr>
+<tr>
+<td>PCM/WAV and application audio drivers</td>
+<td><a href="docs/API/#audio-application-drivers">Capture and playback</a>, including Response/Body sources, <a href="docs/HELPERS/#application-audio-capture-and-playback">helpers</a> and <a href="examples/#local-audio-http-roundtrip">local HTTP roundtrip</a>; no native device backend.</td>
+</tr>
+<tr>
+<td>Trusted HTTP adapters and frozen proxy discovery</td>
+<td><a href="docs/API/#trusted-http-adapters">Adapter contract</a> and <a href="docs/API/#frozen-proxy-discovery">proxy routing</a>; Gun remains default.</td>
+</tr>
+<tr>
+<td>Shared cookies, bounded pool waiting, observational hooks and opt-in HTTP/2</td>
+<td><a href="docs/API/#transport-extensions">Transport options</a> and <a href="docs/CONTRACTS/#http-context-capacity">contracts</a>. Direct HTTP/2 supports concurrent stream leases; CONNECT remains exclusive.</td>
+</tr>
+<tr>
+<td>Explicit Decisions/computer callbacks and pure query/tool builders</td>
+<td><a href="docs/HELPERS/#application-tool-workflows">Application tool workflows</a> and <a href="docs/HELPERS/#query-and-tool-builders">pure builders</a>; no native browser/device backend is provided.</td>
+</tr>
+<tr>
+<td>Browser callback toolsets and foreground Responses runner</td>
+<td><a href="docs/HELPERS/#browser-callback-toolsets">Browser helpers</a>, <a href="docs/HELPERS/#foreground-responses-runner">pull cursor and ledger</a>, <a href="examples/#browser-callbacks">local callback example</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>Polling/upload helpers can make multiple requests; they do not automatically
-execute tools or roll back remote uploads. Retired endpoints retain their pinned
-request contract; that does not make the remote service available.
+<p>Polling/upload helpers can make multiple requests and do not roll back remote
+uploads. Ordinary Responses/Chat calls expose tool calls without executing them;
+Agents helpers invoke only explicitly registered handlers.
+See <a href="#deprecated-apis">Deprecated APIs</a> for the compatibility surface.
 Admin methods use <code>admin_api_key</code> / <code>OPENAI_ADMIN_KEY</code>; an admin-only Client is
 allowed. An admin key is not a fallback for ordinary bearer-only resources.</p>
 <p>For a read-only example with <code>OPENAI_ADMIN_KEY</code> set:</p>
@@ -1716,7 +1769,12 @@ audience/issuer, and an OpenAI workload identity mapping for that subject.</p>
 <span class="k">try</span>
 <span class="w">    </span><span class="nn">openai_chat_completions</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">WorkloadClient</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
-<span class="w">        </span><span class="n">messages</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"role"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"user"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Hello!"</span><span class="o">&gt;&gt;</span><span class="p">}]</span>
+<span class="w">        </span><span class="n">messages</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">#{</span>
+<span class="w">                </span><span class="o">&lt;&lt;</span><span class="s">"role"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"user"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Hello!"</span><span class="o">&gt;&gt;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">})</span>
 <span class="k">after</span>
 <span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai</span><span class="p">:</span><span class="nf">close</span><span class="p">(</span><span class="nv">WorkloadClient</span><span class="p">)</span>
@@ -1835,26 +1893,32 @@ See <a href="docs/API/#subject-workload-authentication">subject authentication</
 <a href="docs/API/#x509-workload-authentication">X.509 contracts</a> for refresh and cleanup.
 Vertex supports supplied callbacks and native Google credential subsets through
 <code>openai_providers:vertex/1</code>; see <a href="docs/API/#http-providers">provider options</a>.</p>
-<p><strong>TODO: executable credential providers (AWS <code>credential_process</code>
-and Google executable sources), AWS AssumeRole with MFA, and
-automatic provider/workload authentication for WebSocket connections
-are not implemented.</strong></p>
-<p>Application-supplied credential callbacks are supported separately.</p>
+<p>WebSocket handshakes resolve configured provider/workload credentials through
+the existing auth jobs and caches, refreshing them before recovery. See
+<a href="docs/CONTRACTS/#wss-reconnect-and-credential-refresh">WSS authentication and recovery</a>.</p>
+<p>Use application callbacks for credentials. The SDK does not run AWS
+<code>credential_process</code> or Google executable sources.</p>
 <h3 id="vision">Vision</h3>
 <p>Prerequisites: an open <code>Client</code>, model access, and an image accessible to the
-service. The SDK passes the URL to OpenAI without fetching it locally. This
-retains the pinned example's image URL, prompt and payload:</p>
+service. The SDK passes the URL to OpenAI without fetching it locally.</p>
 <div class="highlight"><pre><span></span><code><span class="nv">Prompt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"What is in this image?"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
 <span class="nv">ImageURL</span><span class="w"> </span><span class="o">=</span>
 <span class="w">    </span><span class="o">&lt;&lt;</span><span class="s">"https://api.nga.gov/iiif/a2e6da57-3cd1-4235-b20e-95dcaefed6c8/full/!800,800/0/default.jpg"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
 <span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Vision</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">    </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">,</span>
 <span class="w">    </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">#{</span>
 <span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"role"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"user"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
 <span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span>
-<span class="w">                </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"input_text"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">Prompt</span><span class="p">},</span>
-<span class="w">                </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"input_image"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"image_url"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">ImageURL</span><span class="p">}</span>
+<span class="w">                </span><span class="p">#{</span>
+<span class="w">                    </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"input_text"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                    </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">Prompt</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="p">#{</span>
+<span class="w">                    </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"input_image"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                    </span><span class="o">&lt;&lt;</span><span class="s">"image_url"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">ImageURL</span>
+<span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">]</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">]</span>
@@ -1868,12 +1932,19 @@ example sends the same prompt with a data URI:</p>
 <span class="nv">ImageURL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"data:image/png;base64,"</span><span class="p">,</span><span class="w"> </span><span class="nv">Base64Image</span><span class="o">/</span><span class="n">binary</span><span class="o">&gt;&gt;</span><span class="p">,</span>
 <span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Vision</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">    </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">,</span>
 <span class="w">    </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">#{</span>
 <span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"role"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"user"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
 <span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span>
-<span class="w">                </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"input_text"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">Prompt</span><span class="p">},</span>
-<span class="w">                </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"input_image"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"image_url"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">ImageURL</span><span class="p">}</span>
+<span class="w">                </span><span class="p">#{</span>
+<span class="w">                    </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"input_text"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                    </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">Prompt</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="p">#{</span>
+<span class="w">                    </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"input_image"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                    </span><span class="o">&lt;&lt;</span><span class="s">"image_url"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">ImageURL</span>
+<span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">]</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">]</span>
@@ -1888,6 +1959,7 @@ required. For example:</p>
 <span class="p">{</span><span class="nv">Worker</span><span class="p">,</span><span class="w"> </span><span class="nv">Monitor</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">spawn_monitor</span><span class="p">(</span><span class="k">fun</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span>
 <span class="w">    </span><span class="nv">Result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">,</span>
 <span class="w">        </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Explain disestablishmentarianism to a smart five year old."</span><span class="o">&gt;&gt;</span>
 <span class="w">    </span><span class="p">}),</span>
 <span class="w">    </span><span class="nv">Parent</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="p">{</span><span class="nv">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">self</span><span class="p">(),</span><span class="w"> </span><span class="nv">Result</span><span class="p">}</span>
@@ -1910,15 +1982,17 @@ handles termination before a result. The result branch releases the monitor
 with <code>demonitor(..., [flush])</code>. Unrelated mailbox messages are left untouched;
 the example adds no HTTP deadline.</p>
 <p>A Client survives its creating process. Keep its shared HTTP context open until
-workers finish; use <code>openai:close/1</code> when their work is complete. Concurrent
-requests use separate connections; sequential HTTP/1.1 requests can reuse one.
-Capacity refusal is immediate rather than a waiting pool. A Stream must be
+workers finish. Call <code>openai:close/1</code> when their work is complete. Concurrent
+HTTP/1.1 requests use separate connections. With direct HTTP/2, streams can
+share a connection. By default, a full pool rejects new requests immediately.
+You can <a href="docs/production/connections/">enable a bounded queue</a>. A Stream must be
 opened and read by the same owner process.</p>
 <h2 id="streaming-responses">Streaming responses</h2>
-<p>Responses and Chat support pull-based SSE. This is the pinned raw SSE example
-with the same model/prompt. Prerequisites: an open <code>Client</code> and model access.</p>
+<p>Responses and Chat support pull-based SSE. To print each event as it arrives,
+open a stream and consume it in the owning process.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Stream</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">    </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">,</span>
 <span class="w">    </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Write a one-sentence bedtime story about a unicorn."</span><span class="o">&gt;&gt;</span><span class="p">,</span>
 <span class="w">    </span><span class="n">stream</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">true</span>
 <span class="p">}),</span>
@@ -1934,6 +2008,7 @@ with the same model/prompt. Prerequisites: an open <code>Client</code> and model
 state. For example, to collect a final Response (same payload, new request):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Stream</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">stream</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">    </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">,</span>
 <span class="w">    </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Write a one-sentence bedtime story about a unicorn."</span><span class="o">&gt;&gt;</span>
 <span class="p">}),</span>
 <span class="k">try</span>
@@ -1949,13 +2024,13 @@ state. For example, to collect a final Response (same payload, new request):</p>
 closing. <code>consume/2</code> and <code>fold/3</code> always close, including on callback exceptions.
 The final helper drains its cursor and requires <code>response.completed</code>.
 Failed/incomplete responses remain events followed by <code>eos</code>. Open streams are
-not automatically replayed. See <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/responses_stream.erl">Responses</a> and
-<a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/chat_completions_stream.erl">Chat streaming examples</a>.</p>
+not automatically replayed. Try <a href="examples/#responses_streaming">streaming structured Responses</a> or <a href="examples/#streaming">streaming Chat text</a>. For local fixtures, see <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/responses_stream.erl">Responses</a> and
+<a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/chat_completions_stream.erl">Chat streaming examples</a>.</p>
 <h2 id="realtime-api">Realtime API</h2>
 <p>Direct WSS supports raw text/binary exchange. Prerequisites: an open <code>Client</code>,
 Realtime model access and a direct WSS-compatible network configuration.
-The following adapts the reference's <code>gpt-realtime-2</code> text conversation to raw
-JSON messages; typed session/conversation methods are not available:</p>
+This example sends raw JSON messages. <a href="docs/API/#typed-websocket-protocols">Typed protocol connections and event builders</a>
+are also available; this example deliberately shows the raw interface:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Connection</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_realtime</span><span class="p">:</span><span class="nf">connect</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-realtime-2"</span><span class="o">&gt;&gt;</span><span class="p">}),</span>
 <span class="nv">Send</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">fun</span><span class="p">(</span><span class="nv">Event</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
 <span class="w">    </span><span class="nv">Bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">iolist_to_binary</span><span class="p">(</span><span class="nn">json</span><span class="p">:</span><span class="nf">encode</span><span class="p">(</span><span class="nv">Event</span><span class="p">)),</span>
@@ -1998,7 +2073,12 @@ JSON messages; typed session/conversation methods are not available:</p>
 <span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"item"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"message"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
 <span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"role"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"user"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
-<span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"input_text"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Say hello!"</span><span class="o">&gt;&gt;</span><span class="p">}]</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">#{</span>
+<span class="w">                    </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"input_text"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                    </span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Say hello!"</span><span class="o">&gt;&gt;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}),</span>
 <span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Send</span><span class="p">(#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"response.create"</span><span class="o">&gt;&gt;</span><span class="p">}),</span>
@@ -2013,7 +2093,12 @@ survives Client close; Connection close does not close the HTTP Client.
 Owner death and application shutdown release it. See <a href="docs/API/#realtime-raw-wss">WSS contracts</a>.
 The 15000ms receive timeout is an explicit Erlang example choice, not a reference
 default. A first <code>session.created</code> message is not a completed answer.</p>
-<p><strong>TODO: typed Realtime events/helpers and automatic reconnect are not implemented.</strong>
+<p>Opt-in reconnect callbacks refresh credentials without replaying frames; see
+<a href="docs/CONTRACTS/#raw-realtime-websockets">WSS contracts</a>.
+Typed Realtime/Responses/Live/Translations connections share the checked transport.
+<a href="docs/HELPERS/#websocket-workflows">Deferred managers, Responses lanes and transcript grouping</a>
+compose it without automatic tools or audio devices. Native socket/factory/SSL
+options and <code>ping_timeout</code> are unsupported; see the precise option subset in API.md.
 HTTP SDP signaling is available; the SDK does not include a WebRTC media engine.</p>
 <h2 id="using-types">Using types</h2>
 <p>Resources export Erlang types/specs for params, options and results. Client,
@@ -2056,10 +2141,10 @@ overwriting server extras. Chat uses <code>response_format =&gt; {typed, Format}
 See <a href="docs/HELPERS/#buffered-structured-parsing">structured parsing</a>.</p>
 <h2 id="pagination">Pagination</h2>
 <p>List methods return immutable Pages. Prerequisites: an open <code>Client</code> and read
-access to fine-tuning jobs. This preserves the reference's resource and limit;
+access to Batches. Each example uses the requested resource and limit;
 no following page is prefetched:</p>
 <p><strong>Manual next page</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Page</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_fine_tuning_jobs</span><span class="p">:</span><span class="nf">list</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">limit</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">20</span><span class="p">}),</span>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Page</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_batches</span><span class="p">:</span><span class="nf">list</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">limit</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">20</span><span class="p">}),</span>
 <span class="nv">Items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_page</span><span class="p">:</span><span class="nf">items</span><span class="p">(</span><span class="nv">Page</span><span class="p">),</span>
 <span class="nv">Next</span><span class="w"> </span><span class="o">=</span>
 <span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nn">openai_page</span><span class="p">:</span><span class="nf">has_next_page</span><span class="p">(</span><span class="nv">Page</span><span class="p">)</span><span class="w"> </span><span class="k">of</span>
@@ -2073,44 +2158,48 @@ no following page is prefetched:</p>
 <span class="w">    </span><span class="k">end</span><span class="p">.</span>
 </code></pre></div>
 <p><strong>Alternatively, fold all pages</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Page</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_fine_tuning_jobs</span><span class="p">:</span><span class="nf">list</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">limit</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">20</span><span class="p">}),</span>
-<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">JobsReversed</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_page</span><span class="p">:</span><span class="nf">fold</span><span class="p">(</span><span class="nv">Page</span><span class="p">,</span><span class="w"> </span><span class="k">fun</span><span class="p">(</span><span class="nv">Job</span><span class="p">,</span><span class="w"> </span><span class="nv">Acc</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">[</span><span class="nv">Job</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nv">Acc</span><span class="p">]</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="p">[]),</span>
-<span class="nv">Jobs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">to_map</span><span class="p">(</span><span class="nv">Job</span><span class="p">)</span><span class="w"> </span><span class="p">||</span><span class="w"> </span><span class="nv">Job</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nn">lists</span><span class="p">:</span><span class="nf">reverse</span><span class="p">(</span><span class="nv">JobsReversed</span><span class="p">)],</span>
-<span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"</span><span class="si">~p~n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">Jobs</span><span class="p">]).</span>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Page</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_batches</span><span class="p">:</span><span class="nf">list</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">limit</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">20</span><span class="p">}),</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">BatchesReversed</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_page</span><span class="p">:</span><span class="nf">fold</span><span class="p">(</span><span class="nv">Page</span><span class="p">,</span><span class="w"> </span><span class="k">fun</span><span class="p">(</span><span class="nv">Batch</span><span class="p">,</span><span class="w"> </span><span class="nv">Acc</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">[</span><span class="nv">Batch</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nv">Acc</span><span class="p">]</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="p">[]),</span>
+<span class="nv">Batches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">to_map</span><span class="p">(</span><span class="nv">Batch</span><span class="p">)</span><span class="w"> </span><span class="p">||</span><span class="w"> </span><span class="nv">Batch</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nn">lists</span><span class="p">:</span><span class="nf">reverse</span><span class="p">(</span><span class="nv">BatchesReversed</span><span class="p">)],</span>
+<span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"</span><span class="si">~p~n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nv">Batches</span><span class="p">]).</span>
 </code></pre></div>
 <p><code>fold/3</code> visits items, <code>fold_pages/3</code> visits pages, fetching only as needed. Early
 halt, for example <code>fun(Item, _) -&gt; {halt, Item} end</code>, sends no next request.
 Choose one of the alternatives above; they are independent traversals.
 Loaded data/metadata survive Client close; fetching another page requires its
 open HTTP context. See <a href="docs/API/#pagination-and-list-resources">pagination</a>
-and the <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/pagination.erl">runnable example</a>.</p>
+and the <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/pagination.erl">runnable example</a>.</p>
 <h2 id="nested-params">Nested params</h2>
 <p>Use atom keys for named top-level params and binary wire keys for nested JSON.
-With an open <code>Client</code>, the pinned nested-parameter example becomes:</p>
+Ask for JSON in the prompt and select JSON mode in the nested text format.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">NestedResponse</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">    </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"role"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"user"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"How much ?"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+<span class="w">        </span><span class="p">#{</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"role"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"user"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Return the sum of 2 and 3 as a JSON object."</span><span class="o">&gt;&gt;</span>
+<span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="w">    </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">,</span>
 <span class="w">    </span><span class="n">text</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"format"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"json_object"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}).</span>
 </code></pre></div>
-<p>Function tools are likewise nested data; the application explicitly handles
-returned tool calls. The SDK never executes them automatically.</p>
+<p>Function tools are likewise nested data; ordinary Responses/Chat calls leave
+execution to the application. Agents helpers invoke only explicitly
+registered tool handlers.</p>
 <h2 id="file-uploads">File uploads</h2>
 <p>Prerequisites: an open <code>Client</code>, Files access and a readable <code>input.jsonl</code>.
-This preserves the pinned <code>fine-tune</code> purpose and eager path upload:</p>
+Upload the file for fine-tuning. Uploading alone does not start a training job.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Uploaded</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_files</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">    </span><span class="n">file</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"input.jsonl"</span><span class="o">&gt;&gt;</span><span class="p">},</span>
 <span class="w">    </span><span class="n">purpose</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"fine-tune"</span><span class="o">&gt;&gt;</span>
 <span class="p">}),</span>
 <span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"id"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="nv">FileID</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">to_map</span><span class="p">(</span><span class="nv">Uploaded</span><span class="p">).</span>
 </code></pre></div>
-<p>For in-memory audio, provide a readable <code>audio.wav</code>; this preserves the reference
-model, multipart filename and MIME. The SDK accepts bytes rather than a foreign
-file-like object:</p>
+<p>Delete the uploaded file with <code>openai_files:delete(Client, FileID)</code> when it is no longer needed.</p>
+<p>For in-memory audio, read a WAV file and send its bytes with the filename and media type.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">AudioBytes</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">file</span><span class="p">:</span><span class="nf">read_file</span><span class="p">(</span><span class="s">"audio.wav"</span><span class="p">),</span>
 <span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Transcription</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_audio_transcriptions</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">    </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-4o-transcribe"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
@@ -2126,7 +2215,7 @@ See <a href="docs/API/#multipart-and-upload-sources">multipart</a>.</p>
 when no longer needed. Client close is local cleanup, not remote deletion.
 <code>openai_files:content/2,3</code> returns decoded binary bytes; raw/Body add metadata and
 streaming download helpers. Download permissions depend on the service/purpose.
-See <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/multipart_upload.erl">upload examples</a>.</p>
+Try <a href="examples/#uploads">uploading and deleting a file</a> or the <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/multipart_upload.erl">local multipart example</a>.</p>
 <h2 id="webhook-verification">Webhook verification</h2>
 <p>Verification is local: pass <strong>original body bytes</strong>, not decoded/re-encoded
 JSON. Prerequisites: a Client configured with <code>webhook_secret</code> or
@@ -2144,20 +2233,18 @@ server; it does not start a web server:</p>
 <p><code>OriginalBody</code> is a binary; headers are an ordered list of binary name/value pairs.
 The result is <code>ok</code> or <code>{error, Error}</code>. Tolerance is in <strong>seconds</strong>, default 300.
 The secret snapshot works after Client close and is never an API credential.
-See <a href="docs/API/#webhooks">webhooks</a> and the <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/webhook_signature.erl">synthetic local example</a>.</p>
-<p><strong>TODO: webhook <code>unwrap</code> and typed event models are not implemented.</strong></p>
+See <a href="docs/API/#webhooks">webhooks</a> and the <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/webhook_signature.erl">synthetic local example</a>.</p>
+<p>The SDK provides <code>openai_webhooks:unwrap/3,4</code>, pinned event schemas and project
+webhook endpoint management.
+See the <a href="docs/API/#webhook-endpoints-and-events">API</a> and
+<a href="docs/HELPERS/#webhook-unwrap">unwrap helper</a>. Local verification
+and synthetic fixtures do not establish authentic delivery coverage.</p>
 <h2 id="handling-errors">Handling errors</h2>
 <p>Calls return error maps rather than API-error exception classes. Match the
-fields needed, not an exact map. The reference example below needs fine-tuning
-access and a valid training File; <code>file-abc123</code> is illustrative. A real successful
-call creates a training job:</p>
-<div class="highlight"><pre><span></span><code><span class="k">case</span>
-<span class="w">    </span><span class="nn">openai_fine_tuning_jobs</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
-<span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-4o"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
-<span class="w">        </span><span class="n">training_file</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"file-abc123"</span><span class="o">&gt;&gt;</span>
-<span class="w">    </span><span class="p">})</span>
-<span class="k">of</span>
-<span class="w">    </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Job</span><span class="p">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Job</span><span class="p">};</span>
+fields needed, not an exact map. This example retrieves a caller-accessible File;
+<code>file-abc123</code> is illustrative:</p>
+<div class="highlight"><pre><span></span><code><span class="k">case</span><span class="w"> </span><span class="nn">openai_files</span><span class="p">:</span><span class="nf">retrieve</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"file-abc123"</span><span class="o">&gt;&gt;</span><span class="p">)</span><span class="w"> </span><span class="k">of</span>
+<span class="w">    </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">File</span><span class="p">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">File</span><span class="p">};</span>
 <span class="w">    </span><span class="p">{</span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">kind</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="n">rate_limit</span><span class="p">}}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="n">try_later</span><span class="p">};</span>
 <span class="w">    </span><span class="p">{</span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">kind</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="nv">Kind</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Error</span><span class="p">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="nv">Kind</span><span class="p">,</span><span class="w"> </span><span class="nn">maps</span><span class="p">:</span><span class="nb">get</span><span class="p">(</span><span class="n">request_id</span><span class="p">,</span><span class="w"> </span><span class="nv">Error</span><span class="p">,</span><span class="w"> </span><span class="n">undefined</span><span class="p">)}</span>
 <span class="k">end</span><span class="p">.</span>
@@ -2192,9 +2279,7 @@ call creates a training job:</p>
 request ID when available. <code>code</code> retains its JSON type. Server data can contain
 reflected sensitive input; do not log the entire error.</p>
 <h2 id="request-ids">Request IDs</h2>
-<p>Prerequisite: the <code>Response</code> obtained in Usage. This metadata-only adaptation
-reuses that value instead of issuing another reference example request.
-Metadata is separate from API data:</p>
+<p>Given a successful <code>Response</code>, read its metadata without making another request.</p>
 <div class="highlight"><pre><span></span><code><span class="nv">RequestID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">request_id</span><span class="p">(</span><span class="nv">Response</span><span class="p">),</span>
 <span class="nv">Metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">metadata</span><span class="p">(</span><span class="nv">Response</span><span class="p">).</span>
 </code></pre></div>
@@ -2204,8 +2289,7 @@ close. Error maps expose <code>request_id</code> when provided by the server.</p
 <p>The default is two retries, up to three attempts. Eligible connection/phase
 timeout failures and HTTP 408/409/429/5xx use backoff and supported server hints,
 subject to replayability. Open streams are not replayed after delivery.</p>
-<p>With API credentials/model access, configure zero Client retries but override
-this Chat request to five, preserving the reference's model and prompt:</p>
+<p>Disable retries on the client and allow up to five retries for one Chat request:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">RetryClient</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai</span><span class="p">:</span><span class="nf">new</span><span class="p">(#{</span><span class="n">max_retries</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">}),</span>
 <span class="k">try</span>
 <span class="w">    </span><span class="nn">openai_chat_completions</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span>
@@ -2225,16 +2309,14 @@ this Chat request to five, preserving the reference's model and prompt:</p>
 <span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai</span><span class="p">:</span><span class="nf">close</span><span class="p">(</span><span class="nv">RetryClient</span><span class="p">)</span>
 <span class="k">end</span><span class="p">.</span>
 </code></pre></div>
-<p>Per-request Options are the Erlang mapping used here for the reference's
-per-call <code>with_options</code> override. A handle derived with <code>openai:with_options/2</code>
+<p>Request options affect only that call. A handle derived with <code>openai:with_options/2</code>
 shares its original HTTP context; closing either closes both.</p>
 <h2 id="timeouts">Timeouts</h2>
 <p>Timeouts are <strong>milliseconds</strong>, not seconds. Defaults: connect 5000,
 read/write/pool 600000. A scalar applies to all four phases; a phase map must
 specify all four. <code>null</code> disables timers. No total deadline is enabled by default:</p>
-<p>With API credentials/model access, this preserves the reference's 20-second
-Client setting, granular 2/5/10/60-second settings and 5-second request override,
-converted to milliseconds:</p>
+<p>The following example sets a 20-second client timeout, assigns separate phase
+timeouts to a derived client and overrides them for one request:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">TimedClient</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai</span><span class="p">:</span><span class="nf">new</span><span class="p">(#{</span><span class="n">timeout</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">20000</span><span class="p">}),</span>
 <span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Granular</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai</span><span class="p">:</span><span class="nf">with_options</span><span class="p">(</span><span class="nv">TimedClient</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">    </span><span class="n">timeout</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span>
@@ -2284,12 +2366,15 @@ applicable nulls.
 See <a href="docs/API/#response-values">serialization</a> for exact presence/alias rules.</p>
 <h3 id="raw-responses">Raw responses</h3>
 <p>Prerequisites: an open <code>Client</code> and Chat model access. Raw methods expose bytes,
-headers and repeatable parsing. This preserves the reference's raw Chat payload:</p>
+headers and repeatable parsing:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">RawResponse</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_chat_completions</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span>
 <span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
 <span class="w">    </span><span class="p">#{</span>
 <span class="w">        </span><span class="n">messages</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"role"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"user"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Say this is a test"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+<span class="w">            </span><span class="p">#{</span>
+<span class="w">                </span><span class="o">&lt;&lt;</span><span class="s">"role"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"user"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Say this is a test"</span><span class="o">&gt;&gt;</span>
+<span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span>
 <span class="w">    </span><span class="p">},</span>
@@ -2313,14 +2398,16 @@ cached. See <a href="docs/HELPERS/#buffered-structured-parsing">structured parsi
 <h3 id="streaming-http-bodies">Streaming HTTP bodies</h3>
 <p>Body mode returns after headers, then supports bytes/text/lines and file helpers.
 This is HTTP body streaming, not semantic SSE. With an open <code>Client</code> and Chat
-model access, read chunks without first materializing the body. The request
-payload matches the reference; this variant uses byte chunks instead of its line
-iterator. The explicit 64-byte reading unit is not a default or a response limit:</p>
+model access, read chunks without first materializing the body. The 64-byte
+chunk size controls how much the reader returns at a time.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Body</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_chat_completions</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span>
 <span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
 <span class="w">    </span><span class="p">#{</span>
 <span class="w">        </span><span class="n">messages</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"role"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"user"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Say this is a test"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+<span class="w">            </span><span class="p">#{</span>
+<span class="w">                </span><span class="o">&lt;&lt;</span><span class="s">"role"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"user"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&lt;&lt;</span><span class="s">"content"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Say this is a test"</span><span class="o">&gt;&gt;</span>
+<span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">],</span>
 <span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span>
 <span class="w">    </span><span class="p">},</span>
@@ -2349,12 +2436,11 @@ iterator. The explicit 64-byte reading unit is not a default or a response limit
 continue with <code>NextReader</code>. Partial reading does not create a replay cache.
 Full reads/parses materialize the body. Optional request <code>body_limits</code> set
 explicit raw/decoded byte limits, without a hidden common cap.
-See <a href="docs/API/#lazy-http-bodies">Body API</a> and <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/http_body.erl">example</a>.</p>
+See <a href="docs/API/#lazy-http-bodies">Body API</a> and <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/http_body.erl">example</a>.</p>
 <h3 id="custom-requests-and-extra-fields">Custom requests and extra fields</h3>
 <p>Generic verb calls reuse the authenticated pipeline and require a response mode.
-The reference's custom POST becomes a buffered raw JSON result; foreign HTTP
-response objects are intentionally not exposed. Prerequisites: a server at your
-configured base URL implementing <code>/foo</code>, and an open <code>Client</code>:</p>
+This custom POST requires a trusted server that implements <code>/foo</code> and a
+dedicated client with credentials for that server. OpenAI does not provide this route.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">RawResponse</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai</span><span class="p">:</span><span class="nf">post</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"/foo"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">    </span><span class="n">response_mode</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">raw</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="p">},</span>
 <span class="w">    </span><span class="n">security</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="n">bearer_auth</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">true</span><span class="p">},</span>
@@ -2369,6 +2455,7 @@ and model access:</p>
 <span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
 <span class="w">    </span><span class="p">#{</span>
 <span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">,</span>
 <span class="w">        </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Hello"</span><span class="o">&gt;&gt;</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">#{</span>
@@ -2387,8 +2474,9 @@ are explicit, never inferred from URL text.</p>
 transport options are unsupported. Configure typed <code>tls</code>, <code>proxy</code>, <code>base_url</code>,
 <code>default_headers</code> and <code>default_query</code> settings instead. HTTPS peer/hostname
 verification remains enabled.</p>
-<p>The reference's test host/proxy are retained, with <strong>HTTPS instead of HTTP</strong> to
-fit this SDK's URL policy. This snippet configures Clients only; requests need
+<p>The example retains the reference test addresses and uses HTTPS. HTTP CONNECT
+control-leg restrictions are described in the <a href="docs/CONTRACTS/#tls-and-proxy-isolation">transport contract</a>.
+Targets remain HTTPS. This snippet configures Clients only; requests need
 reachable servers/proxy and trusted certificates at those addresses. Foreign
 <code>local_address</code>/HTTP transport objects are intentionally not translated:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">ProxyClient</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai</span><span class="p">:</span><span class="nf">new</span><span class="p">(#{</span>
@@ -2439,7 +2527,7 @@ Clients dedicated to the configured API origin; do not repurpose a copy for
 another origin. Keep redirects disabled. Rotate certificates by constructing a
 new Client and closing the old one after its requests finish.
 See <a href="docs/API/#tls-proxy-and-redirects">TLS/proxy/redirect options</a>, including
-the current HTTPS-only URL policy and credential isolation rules.</p>
+the <a href="docs/CONTRACTS/#url-and-redirect-boundaries">URL and credential isolation rules</a>.</p>
 <h3 id="managing-resources">Managing resources</h3>
 <p>A Client's HTTP context survives its creating process. Close it explicitly with
 <code>openai:close/1</code>; application shutdown also closes SDK contexts.
@@ -2452,6 +2540,7 @@ Use <code>try/after</code> in application code:</p>
 <span class="k">try</span>
 <span class="w">    </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Response</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">OwnedClient</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
 <span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.5"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">,</span>
 <span class="w">        </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Say this is a test"</span><span class="o">&gt;&gt;</span>
 <span class="w">    </span><span class="p">}),</span>
 <span class="w">    </span><span class="nn">io</span><span class="p">:</span><span class="nf">format</span><span class="p">(</span><span class="s">"~ts</span><span class="si">~n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">output_text</span><span class="p">(</span><span class="nv">Response</span><span class="p">)])</span>
@@ -2469,10 +2558,12 @@ materialized values survive release. Stream close finally closes its cursor.
 Use <code>try/after</code> or <code>openai_body:with/2</code> for release. Local cleanup never deletes
 remote Files, Vector Stores or other API objects.</p>
 <h2 id="microsoft-azure-openai">Microsoft Azure OpenAI</h2>
-<p><strong>TODO: a dedicated Azure OpenAI client with deployment routing, API-version
-handling and Azure-specific authentication options is not implemented.</strong> Azure
-managed identity as a workload subject provider is available; it is not an
-Azure OpenAI client.</p>
+<p><code>openai_azure:new/1</code> supports deployment routing,
+API-version and Azure key/AD authentication options. Resource methods use the
+existing modules; see <a href="docs/API/#azure-and-legacy-bedrock-clients">provider clients</a>
+and <a href="docs/HELPERS/#provider-client-copies">copy helpers</a>.
+Positive Azure cloud coverage remains unverified.
+Azure managed identity as a workload subject provider remains a separate mechanism.</p>
 <h2 id="amazon-bedrock">Amazon Bedrock</h2>
 <p>Prerequisites: AWS credentials with access to Bedrock's OpenAI-compatible API,
 the selected model in <code>us-west-2</code>, and the application started as in Usage.
@@ -2507,22 +2598,26 @@ credentials) in your AWS files. The request below uses the same payload:</p>
 </code></pre></div>
 <p>Supported modes include supplied bearer credentials, SigV4 static/callback
 credentials and native AWS discovery subsets. Executable credential discovery
-and AssumeRole MFA remain unsupported. AWS controls endpoint/model availability.
+remains unsupported. The SDK supports legacy <code>openai_bedrock:new/1</code> mapping
+and explicit application-callback AssumeRole MFA. See <a href="docs/API/#azure-and-legacy-bedrock-clients">provider clients</a>.
+AWS controls endpoint/model availability.
 Routing/credentials belong inside the factory, not top-level <code>api_key</code>/<code>base_url</code>.
-See <a href="docs/API/#http-providers">provider limits</a> and <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/providers.erl">examples</a>.</p>
+See <a href="docs/API/#http-providers">provider limits</a> and examples for <a href="examples/#azure">Azure</a>, <a href="examples/#bedrock">Bedrock</a> and <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/providers.erl">local provider fixtures</a>.</p>
 <h2 id="compatibility">Compatibility</h2>
 <p>The SDK follows the request and response behavior of the official
-OpenAI Python SDK <strong>3.52.0</strong>, pinned to
-<a href="https://github.com/openai/openai-python/tree/311924f055110122991cc23b988a1836793551a1"><code>311924f055110122991cc23b988a1836793551a1</code></a>.</p>
+OpenAI Python SDK <strong>3.76.1</strong>, pinned to
+<a href="https://github.com/openai/openai-python/tree/81c165b9793f72bc6d5f1d55ba318b2adde8a27f"><code>81c165b9793f72bc6d5f1d55ba318b2adde8a27f</code></a>.</p>
 <p>Verification combines local integration tests, comparisons against
 the pinned SDK, and live end-to-end requests through the public
 Erlang API. Live checks compare requests and results with curl and
 the official Python SDK; offline comparisons also check how the
 clients process the same captured responses.</p>
-<p>Paired examples preserve reference request data. Erlang tuples,
-JSON maps, process concurrency and explicit resource ownership
-provide the corresponding Erlang interface. Intentional differences
-are documented.</p>
+<p>Historical live results and example transcripts retain their original SDK
+versions. Live smoke checks for this migration cover Responses, Chat
+Completions, Responses streaming over SSE and WebSocket, and a function call
+returned by the model. The application decides whether to execute the function.</p>
+<p>Examples use Erlang tuples, JSON maps, process concurrency and explicit
+resource ownership. Model choices and retention settings can differ from Python.</p>
 <p>Live coverage varies by operation and mode. Some scenarios remain
 unverified because they require additional permissions, cloud
 infrastructure or available services. Local tests and constructor
@@ -2531,15 +2626,23 @@ checks are recorded separately from live end-to-end results.</p>
 <a href="docs/API/">API reference</a>, <a href="docs/HELPERS/">public helpers</a> and <a href="docs/CONTRACTS/">contracts</a>
 for supported behavior, intentional differences and known limitations.</p>
 <h2 id="versioning">Versioning</h2>
-<p>Version 0.1.0 is the planned first Hex release; public API changes are still
-possible before release. Inspect the loaded OTP application version with:</p>
+<p>Inspect the loaded OTP application version with:</p>
 <div class="highlight"><pre><span></span><code><span class="nn">application</span><span class="p">:</span><span class="nf">get_key</span><span class="p">(</span><span class="n">openai</span><span class="p">,</span><span class="w"> </span><span class="n">vsn</span><span class="p">).</span>
 </code></pre></div>
-<p>Source checkouts derive their version from Git; that is not a published Hex
-release. Endpoint availability and model access are controlled by OpenAI.</p>
+<p>Source checkouts derive their version from Git. Endpoint availability and model
+access are controlled by OpenAI.</p>
 <h2 id="requirements">Requirements</h2>
 <p>Erlang/OTP 27 or later, including the built-in <code>json</code> module. The CI matrix is
 OTP 27/28/29. The SDK repository's development commands use rebar3.</p>
+<h2 id="deprecated-apis">Deprecated APIs</h2>
+<blockquote>
+<p>[!WARNING]
+OpenAI has deprecated legacy Completions and Fine-Tuning. This SDK retains
+both for existing applications and OpenAI-compatible providers.
+Availability depends on the provider.</p>
+</blockquote>
+<p>For new OpenAI integrations, use Responses instead of legacy Completions.
+See <a href="docs/API/#deprecated-apis">Deprecated APIs</a> for signatures and migration guidance.</p>
 <h2 id="contributing">Contributing</h2>
 <p>Scalicon maintains this library and is committed to reviewing bug reports and
 pull requests. Please use <a href="https://github.com/scalicon/openai-erlang/issues">GitHub Issues</a>
@@ -2560,7 +2663,7 @@ Keep API docs, mappings and runnable examples in sync with API changes.
 External reference checkouts/comparisons belong in ignored <code>_checkout/</code>;
 ordinary SDK builds/tests do not require Python.</p>
 <h2 id="license">License</h2>
-<p>Apache-2.0. See <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/LICENSE.md">LICENSE.md</a>.</p>
+<p>Apache-2.0. See <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/LICENSE.md">LICENSE.md</a>.</p>
 
 
 

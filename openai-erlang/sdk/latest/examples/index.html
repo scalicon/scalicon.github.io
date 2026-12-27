@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/examples/">
+        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.2.0/examples/">
       
       
       
@@ -172,7 +172,7 @@
     GitHub
     <ul class="md-source__facts">
       
-      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.2.0</li>
       
       
       <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
@@ -226,7 +226,7 @@
     GitHub
     <ul class="md-source__facts">
       
-      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.2.0</li>
       
       
       <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
@@ -433,6 +433,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Getting started
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example-catalogue" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -444,6 +455,653 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#top-level-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Top-level examples
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Top-level examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agents_budget_warnings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        agents_budget_warnings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#async_demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        async_demo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#azure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        azure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#azure_ad" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        azure_ad
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#background_discounted" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        background_discounted
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bedrock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        bedrock
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bedrock_runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        bedrock_runtime
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check_job_access" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        check_job_access
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check_job_inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        check_job_inputs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        demo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#embedding_queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        embedding_queue
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flex_queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        flex_queue
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#httpx2_client" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        httpx2_client
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image_stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        image_stream
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#module_client" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        module_client
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mtls_httpx" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        mtls_httpx
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operation_outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        operation_outcomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parsing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parsing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parsing_stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parsing_stream
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parsing_tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parsing_tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parsing_tools_stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parsing_tools_stream
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        picture
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responses_input_tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        responses_input_tokens
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responses_queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        responses_queue
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responses_websocket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        responses_websocket
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        retries
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#speech_to_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        speech_to_text
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stateless_responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        stateless_responses
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream_outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        stream_outcomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uploads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        uploads
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#x509_workload_identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        x509_workload_identity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Responses
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Responses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        background
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#background_streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        background_streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multi_agent_streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        multi_agent_streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multi_agent_websocket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        multi_agent_websocket
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responses_streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        responses_streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#streaming_tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        streaming_tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structured_outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        structured_outputs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structured_outputs_tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        structured_outputs_tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#websocket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        websocket
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#realtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Realtime
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Realtime">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#azure_realtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        azure_realtime
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interactive-realtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Interactive Realtime
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#speech" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        speech
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#live" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Live
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Live">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#audio_transcript" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        audio_transcript
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Browser
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Browser">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#read_only" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        read_only
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SDK
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SDK">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#local-example-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local example catalogue
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-servers-and-gateways" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local servers and gateways
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-ollama" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local Ollama
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-typed-websocket-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local typed WebSocket workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#organization-administration" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -453,8 +1111,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#platform-resources" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -464,8 +1122,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#vector-stores" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -475,8 +1133,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#media-resources" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -486,8 +1144,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#buffered-structured-parsing" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -497,8 +1155,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#basic-resources" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -508,8 +1166,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#multipart-upload" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -519,8 +1177,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#pagination" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -530,8 +1188,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#lazy-http-body" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -541,8 +1199,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#chat-completions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -552,8 +1210,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#responses-sse" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -563,8 +1221,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#local-webhook-verification" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -574,8 +1232,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#local-raw-realtime-wss" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -585,8 +1243,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#local-provider-and-subject-authentication" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -596,8 +1254,19 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
+  <a href="#provider-client-adapters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Provider client adapters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#local-protected-x509-and-google-file-flow" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -607,8 +1276,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#client-lifecycle" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -618,8 +1287,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#sequential-and-concurrent-public-requests" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -629,8 +1298,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#stored-responses-lifecycle" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -657,8 +1326,8 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#local-admin-security" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -668,8 +1337,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#count-compaction-and-background-cancellation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -679,12 +1348,116 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#fixture-inputs-and-cleanup" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Fixture inputs and cleanup
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agents workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#browser-callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Browser callbacks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application-audio-callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Application audio callbacks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-audio-http-roundtrip" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local audio HTTP roundtrip
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        embeddings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image_understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        image_understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synthesize" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        synthesize
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tool_result" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tool_result
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Planned examples
       </span>
     </span>
   </a>
@@ -840,6 +1613,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Getting started
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example-catalogue" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -851,6 +1635,653 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#top-level-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Top-level examples
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Top-level examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agents_budget_warnings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        agents_budget_warnings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#async_demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        async_demo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#azure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        azure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#azure_ad" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        azure_ad
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#background_discounted" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        background_discounted
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bedrock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        bedrock
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bedrock_runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        bedrock_runtime
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check_job_access" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        check_job_access
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check_job_inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        check_job_inputs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        demo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#embedding_queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        embedding_queue
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flex_queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        flex_queue
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#httpx2_client" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        httpx2_client
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image_stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        image_stream
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#module_client" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        module_client
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mtls_httpx" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        mtls_httpx
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operation_outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        operation_outcomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parsing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parsing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parsing_stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parsing_stream
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parsing_tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parsing_tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parsing_tools_stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        parsing_tools_stream
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        picture
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responses_input_tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        responses_input_tokens
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responses_queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        responses_queue
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responses_websocket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        responses_websocket
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        retries
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#speech_to_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        speech_to_text
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stateless_responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        stateless_responses
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stream_outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        stream_outcomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uploads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        uploads
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#x509_workload_identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        x509_workload_identity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Responses
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Responses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        background
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#background_streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        background_streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multi_agent_streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        multi_agent_streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multi_agent_websocket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        multi_agent_websocket
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#responses_streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        responses_streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#streaming_tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        streaming_tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structured_outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        structured_outputs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structured_outputs_tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        structured_outputs_tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#websocket" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        websocket
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#realtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Realtime
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Realtime">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#azure_realtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        azure_realtime
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interactive-realtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Interactive Realtime
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#speech" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        speech
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#live" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Live
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Live">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#audio_transcript" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        audio_transcript
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Browser
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Browser">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#read_only" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        read_only
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SDK
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SDK">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#local-example-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local example catalogue
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-servers-and-gateways" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local servers and gateways
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-ollama" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local Ollama
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-typed-websocket-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local typed WebSocket workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#organization-administration" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -860,8 +2291,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#platform-resources" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -871,8 +2302,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#vector-stores" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -882,8 +2313,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#media-resources" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -893,8 +2324,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#buffered-structured-parsing" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -904,8 +2335,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#basic-resources" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -915,8 +2346,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#multipart-upload" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -926,8 +2357,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#pagination" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -937,8 +2368,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#lazy-http-body" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -948,8 +2379,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#chat-completions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -959,8 +2390,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#responses-sse" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -970,8 +2401,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#local-webhook-verification" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -981,8 +2412,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#local-raw-realtime-wss" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -992,8 +2423,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#local-provider-and-subject-authentication" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1003,8 +2434,19 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
+  <a href="#provider-client-adapters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Provider client adapters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#local-protected-x509-and-google-file-flow" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1014,8 +2456,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#client-lifecycle" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1025,8 +2467,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#sequential-and-concurrent-public-requests" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1036,8 +2478,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#stored-responses-lifecycle" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1064,8 +2506,8 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#local-admin-security" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1075,8 +2517,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#count-compaction-and-background-cancellation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1086,12 +2528,116 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#fixture-inputs-and-cleanup" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Fixture inputs and cleanup
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agents-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agents workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#browser-callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Browser callbacks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application-audio-callbacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Application audio callbacks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-audio-http-roundtrip" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local audio HTTP roundtrip
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        embeddings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image_understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        image_understanding
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synthesize" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        synthesize
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tool_result" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tool_result
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Planned examples
       </span>
     </span>
   </a>
@@ -1118,12 +2664,338 @@
   
 
 
-<h1 id="client-examples">Client examples</h1>
+<h1 id="examples">Examples</h1>
+<h2 id="getting-started">Getting started</h2>
+<p>Start in the checkout root with Erlang/OTP 27 or later and rebar3. For OpenAI requests, set <code>OPENAI_API_KEY</code> in your shell and use the default endpoint. Remove any custom <code>OPENAI_BASE_URL</code> first. The client reads the key automatically. If you supply it explicitly, convert the environment string to a binary with <code>list_to_binary(os:getenv("OPENAI_API_KEY"))</code>. Never print the client or commit credentials.</p>
+<p>Real requests may incur charges. Model access, output and request IDs vary. Use a clean working directory for generated media. Run <a href="#picture">picture</a> before image understanding, <a href="#synthesize">synthesize</a> before speech recognition and <a href="#speech">speech</a> before live transcription. Each source includes copyable commands and a sample of actual output where available.</p>
+<h2 id="example-catalogue">Example catalogue</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#top-level-examples">Top-level examples</a></td>
+<td><a href="#agents_budget_warnings">agents_budget_warnings</a>, <a href="#async_demo">async_demo</a>, <a href="#azure">azure</a>, <a href="#azure_ad">azure_ad</a>, <a href="#background_discounted">background_discounted</a>, <a href="#bedrock">bedrock</a>, <a href="#bedrock_runtime">bedrock_runtime</a>, <a href="#check_job_access">check_job_access</a>, <a href="#check_job_inputs">check_job_inputs</a>, <a href="#demo">demo</a>, <a href="#embedding_queue">embedding_queue</a>, <a href="#flex_queue">flex_queue</a>, <a href="#httpx2_client">httpx2_client</a>, <a href="#image_stream">image_stream</a>, <a href="#module_client">module_client</a>, <a href="#mtls_httpx">mtls_httpx</a>, <a href="#operation_outcomes">operation_outcomes</a>, <a href="#parsing">parsing</a>, <a href="#parsing_stream">parsing_stream</a>, <a href="#parsing_tools">parsing_tools</a>, <a href="#parsing_tools_stream">parsing_tools_stream</a>, <a href="#picture">picture</a>, <a href="#responses_input_tokens">responses_input_tokens</a>, <a href="#responses_queue">responses_queue</a>, <a href="#responses_websocket">responses_websocket</a>, <a href="#retries">retries</a>, <a href="#speech_to_text">speech_to_text</a>, <a href="#stateless_responses">stateless_responses</a>, <a href="#stream_outcomes">stream_outcomes</a>, <a href="#streaming">streaming</a>, <a href="#uploads">uploads</a>, <a href="#x509_workload_identity">x509_workload_identity</a></td>
+</tr>
+<tr>
+<td><a href="#responses">Responses</a></td>
+<td><a href="#background">background</a>, <a href="#background_streaming">background_streaming</a>, <a href="#multi_agent_streaming">multi_agent_streaming</a>, <a href="#multi_agent_websocket">multi_agent_websocket</a>, <a href="#responses_streaming">responses_streaming</a>, <a href="#streaming_tools">streaming_tools</a>, <a href="#structured_outputs">structured_outputs</a>, <a href="#structured_outputs_tools">structured_outputs_tools</a>, <a href="#websocket">websocket</a></td>
+</tr>
+<tr>
+<td><a href="#realtime">Realtime</a></td>
+<td><a href="#azure_realtime">azure_realtime</a>, <a href="#interactive-realtime">realtime</a>, <a href="#speech">speech</a></td>
+</tr>
+<tr>
+<td><a href="#live">Live</a></td>
+<td><a href="#audio_transcript">audio_transcript</a></td>
+</tr>
+<tr>
+<td><a href="#browser">Browser</a></td>
+<td><a href="#read_only">read_only</a></td>
+</tr>
+<tr>
+<td><a href="#sdk">SDK</a></td>
+<td><a href="#embeddings">embeddings</a>, <a href="#image_understanding">image_understanding</a>, <a href="#synthesize">synthesize</a>, <a href="#tool_result">tool_result</a> and <a href="#local-example-catalogue">local recipes</a></td>
+</tr>
+</tbody>
+</table>
+<p>For the run/0 examples below, set the indicated variables before starting <code>rebar3 shell</code> (use <code>rebar3 as test shell</code> for embedding_queue) and paste the Erlang block. The <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/offline_transport.erl">offline transport</a> supplies synthetic responses only for offline examples. Local SDK recipes include their own setup. See also <a href="#planned-examples">planned examples</a>.</p>
+<h2 id="top-level-examples">Top-level examples</h2>
+<h3 id="agents_budget_warnings">agents_budget_warnings</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/agents_budget_warnings.erl">agents_budget_warnings.erl</a> · Summarize an existing Agent session and report budget threshold events. Supply OPENAI_API_KEY and OPENAI_AGENT_SESSION_ID for your own budget-enabled session. No output recorded for this external configuration.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/agents_budget_warnings.erl"</span><span class="p">).</span>
+<span class="nn">agents_budget_warnings</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="async_demo">async_demo</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/async_demo.erl">async_demo.erl</a> · Consume a Chat stream in the calling Erlang process. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/async_demo.erl"</span><span class="p">).</span>
+<span class="nn">async_demo</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="azure">azure</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/azure.erl">azure.erl</a> · Compare model routing with a deployment-bound Azure client. Set AZURE_OPENAI_ENDPOINT, OPENAI_API_VERSION, AZURE_OPENAI_API_KEY and AZURE_OPENAI_DEPLOYMENT_NAME. See the two local mock responses in the module.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/azure.erl"</span><span class="p">).</span>
+<span class="nn">azure</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="azure_ad">azure_ad</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/azure_ad.erl">azure_ad.erl</a> · Compare model routing with a deployment-bound Azure client. Set AZURE_OPENAI_ENDPOINT, OPENAI_API_VERSION, AZURE_OPENAI_AD_TOKEN and AZURE_OPENAI_DEPLOYMENT_NAME. Unset AZURE_OPENAI_API_KEY. See the two local mock responses in the module.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/azure_ad.erl"</span><span class="p">).</span>
+<span class="nn">azure_ad</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="background_discounted">background_discounted</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/background_discounted.erl">background_discounted.erl</a> · Save the job ID before retrieving the result. Offline. A two-hour window requires explicit consent. The local checkpoint records an unknown submission before sending and is removed after completion. No billing discount is measured.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/offline_transport.erl"</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/background_discounted.erl"</span><span class="p">).</span>
+<span class="nn">background_discounted</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="bedrock">bedrock</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/bedrock.erl">bedrock.erl</a> · Send a Responses request to Amazon Bedrock. Configure AWS credentials, AWS_REGION and BEDROCK_RESPONSES_MODEL for Mantle. The module shows local HTTPS fixture output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/bedrock.erl"</span><span class="p">).</span>
+<span class="nn">bedrock</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="bedrock_runtime">bedrock_runtime</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/bedrock_runtime.erl">bedrock_runtime.erl</a> · Use Bedrock Runtime Chat with bearer or signed authentication. Set BEDROCK_MODEL and AWS_REGION. Use AWS_PROFILE for signing or BEDROCK_AUTH=bearer and AWS_BEARER_TOKEN_BEDROCK. Set BEDROCK_STREAM=1 for streaming. The module shows local HTTPS fixture output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/bedrock_runtime.erl"</span><span class="p">).</span>
+<span class="nn">bedrock_runtime</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="check_job_access">check_job_access</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/check_job_access.erl">check_job_access.erl</a> · Verify one sample before reading the queue. Requires OPENAI_API_KEY. Optionally set OPENAI_MODEL to an exact model ID. Check the sample usage and type <code>run</code> to authorize two more requests. Any other input stops the example.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/check_job_access.erl"</span><span class="p">).</span>
+<span class="nn">check_job_access</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="check_job_inputs">check_job_inputs</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/check_job_inputs.erl">check_job_inputs.erl</a> · Check sampling settings, image URLs and a strict schema before submission. Offline. This checks the illustrated gpt-5.1 settings, remote image URLs and the root schema only.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/check_job_inputs.erl"</span><span class="p">).</span>
+<span class="nn">check_job_inputs</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="demo">demo</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/demo.erl">demo.erl</a> · Read buffered text, stream an answer and inspect the raw request ID. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/demo.erl"</span><span class="p">).</span>
+<span class="nn">demo</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="embedding_queue">embedding_queue</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/embedding_queue.erl">embedding_queue.erl</a> · Share a billing pause across two workers without splitting token arrays. Offline. Start <code>rebar3 as test shell</code> to load the local HTTPS fixture. Two clients share one billing pool. The example simulates an operator confirming a billing change.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/embedding_queue.erl"</span><span class="p">).</span>
+<span class="nn">embedding_queue</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="flex_queue">flex_queue</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/flex_queue.erl">flex_queue.erl</a> · Retry only the busy Flex job without changing tiers. Offline. The ready job runs while the first job waits for its retry window. Both jobs share one deadline.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/offline_transport.erl"</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/flex_queue.erl"</span><span class="p">).</span>
+<span class="nn">flex_queue</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="httpx2_client">httpx2_client</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/httpx2_client.erl">httpx2_client.erl</a> · Use the default Erlang HTTP transport for a Responses request. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/httpx2_client.erl"</span><span class="p">).</span>
+<span class="nn">httpx2_client</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="image_stream">image_stream</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/image_stream.erl">image_stream.erl</a> · Save partial images and require a completed sea otter image. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/image_stream.erl"</span><span class="p">).</span>
+<span class="nn">image_stream</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="module_client">module_client</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/module_client.erl">module_client.erl</a> · Send a custom default header on a streaming Chat request. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/module_client.erl"</span><span class="p">).</span>
+<span class="nn">module_client</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="mtls_httpx">mtls_httpx</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/mtls_httpx.erl">mtls_httpx.erl</a> · List the number of files on one page over mutual TLS. Set OPENAI_API_KEY, OPENAI_MTLS_CERTIFICATE_CHAIN and OPENAI_MTLS_PRIVATE_KEY for an mTLS-enabled account. No output recorded for this external configuration.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/mtls_httpx.erl"</span><span class="p">).</span>
+<span class="nn">mtls_httpx</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="operation_outcomes">operation_outcomes</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/operation_outcomes.erl">operation_outcomes.erl</a> · Count operations, SDK calls and HTTP attempts separately. Offline. Block one job locally, retry a retrieval and leave an uncertain submission unresolved.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/offline_transport.erl"</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/operation_outcomes.erl"</span><span class="p">).</span>
+<span class="nn">operation_outcomes</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="parsing">parsing</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/parsing.erl">parsing.erl</a> · Solve a linear equation with buffered structured Chat output. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/parsing.erl"</span><span class="p">).</span>
+<span class="nn">parsing</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="parsing_stream">parsing_stream</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/parsing_stream.erl">parsing_stream.erl</a> · Solve a linear equation with streamed structured Chat output. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/parsing_stream.erl"</span><span class="p">).</span>
+<span class="nn">parsing_stream</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="parsing_tools">parsing_tools</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/parsing_tools.erl">parsing_tools.erl</a> · Parse a strict order query from buffered Chat output without running SQL. Requires OPENAI_API_KEY and access to the selected model or resource. The model requires reasoning_effort set to none for this tool choice. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/parsing_tools.erl"</span><span class="p">).</span>
+<span class="nn">parsing_tools</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="parsing_tools_stream">parsing_tools_stream</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/parsing_tools_stream.erl">parsing_tools_stream.erl</a> · Stream parallel weather calls and print their arguments. Requires OPENAI_API_KEY and access to the selected model or resource. The model requires reasoning_effort set to none for this tool choice. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/parsing_tools_stream.erl"</span><span class="p">).</span>
+<span class="nn">parsing_tools_stream</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="picture">picture</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/picture.erl">picture.erl</a> · Generate a pixel art image and save it as picture.png. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/picture.erl"</span><span class="p">).</span>
+<span class="nn">picture</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="responses_input_tokens">responses_input_tokens</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/responses_input_tokens.erl">responses_input_tokens.erl</a> · Count input tokens including the strict weather tool. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/responses_input_tokens.erl"</span><span class="p">).</span>
+<span class="nn">responses_input_tokens</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="responses_queue">responses_queue</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/responses_queue.erl">responses_queue.erl</a> · Run two workers within a request and token budget. Offline. Reserve output tokens, block an oversized job and retry only the rate-limited job in the next window.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/offline_transport.erl"</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/responses_queue.erl"</span><span class="p">).</span>
+<span class="nn">responses_queue</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="responses_websocket">responses_websocket</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/responses_websocket.erl">responses_websocket.erl</a> · Complete two linked turns on one Responses WebSocket lane. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/responses_websocket.erl"</span><span class="p">).</span>
+<span class="nn">responses_websocket</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="retries">retries</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/retries.erl">retries.erl</a> · Observe two server-directed waits and the final attempt count. Offline with no credentials. See the source for offline output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/offline_transport.erl"</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/retries.erl"</span><span class="p">).</span>
+<span class="nn">retries</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="speech_to_text">speech_to_text</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/speech_to_text.erl">speech_to_text.erl</a> · Transcribe a recording from disk using its filename and media type. Requires OPENAI_API_KEY. Run synthesize:run/0 to create speech.wav or set OPENAI_AUDIO_FILE to a WAV, MP3, FLAC, M4A or WebM recording. This example does not record from a microphone.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/speech_to_text.erl"</span><span class="p">).</span>
+<span class="nn">speech_to_text</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="stateless_responses">stateless_responses</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/stateless_responses.erl">stateless_responses.erl</a> · Validate both stateless turns and replay the first output in order. Requires OPENAI_API_KEY. Optionally set OPENAI_MODEL. Preserve encrypted reasoning and commentary, remove only created_by and stop if history cannot be replayed.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/stateless_responses.erl"</span><span class="p">).</span>
+<span class="nn">stateless_responses</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="stream_outcomes">stream_outcomes</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/stream_outcomes.erl">stream_outcomes.erl</a> · Distinguish completion, timeout, disconnect, failure and user cancellation. Requires OPENAI_API_KEY. To stop an idle reader, call consume(Ref) and send {stop, Ref} to the calling process from another process.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/stream_outcomes.erl"</span><span class="p">).</span>
+<span class="nn">stream_outcomes</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="streaming">streaming</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/streaming.erl">streaming.erl</a> · Read the first Chat chunk manually, then print the remaining chunks as JSON. Requires OPENAI_API_KEY. Each line includes chunk metadata.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/streaming.erl"</span><span class="p">).</span>
+<span class="nn">streaming</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="uploads">uploads</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/uploads.erl">uploads.erl</a> · Upload from disk and memory, verify filename and size, then delete each file. Requires OPENAI_API_KEY. The bundled text sample exercises both paths. Use run(Path, disk) or run(Path, memory) for your own text file. Automatic retries are disabled to avoid duplicate uploads.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/uploads.erl"</span><span class="p">).</span>
+<span class="nn">uploads</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="x509_workload_identity">x509_workload_identity</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/x509_workload_identity.erl">x509_workload_identity.erl</a> · Choose workload identity or the default environment key. Requires OPENAI_API_KEY and access to the selected model or resource. Output uses key authentication. For OPENAI_AUTH_MODE=x509, unset OPENAI_API_KEY and set OPENAI_MTLS_CERTIFICATE_CHAIN, OPENAI_MTLS_PRIVATE_KEY, OPENAI_IDENTITY_PROVIDER_ID and OPENAI_SERVICE_ACCOUNT_ID. The certificate flow requires separate access. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/x509_workload_identity.erl"</span><span class="p">).</span>
+<span class="nn">x509_workload_identity</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h2 id="responses">Responses</h2>
+<h3 id="background">background</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/responses/background.erl">background.erl</a> · Resume a raw background stream once and delete the stored response. Requires OPENAI_API_KEY. Stop at sequence 10 unless completion comes first. Resume with starting_after. An HTTP 200 can still contain an SSE error.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/responses/background.erl"</span><span class="p">).</span>
+<span class="nn">background</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="background_streaming">background_streaming</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/responses/background_streaming.erl">background_streaming.erl</a> · Resume a structured background stream once and delete the stored response. Requires OPENAI_API_KEY. The structured helper filters earlier events locally. A recorded retrieval returned a server_error event after the first stream closed at sequence 10.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/responses/background_streaming.erl"</span><span class="p">).</span>
+<span class="nn">background_streaming</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="multi_agent_streaming">multi_agent_streaming</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/responses/multi_agent_streaming.erl">multi_agent_streaming.erl</a> · Compare fictional proposals and label each agent's output. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/responses/multi_agent_streaming.erl"</span><span class="p">).</span>
+<span class="nn">multi_agent_streaming</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="multi_agent_websocket">multi_agent_websocket</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/responses/multi_agent_websocket.erl">multi_agent_websocket.erl</a> · Compare fictional proposals and label each agent's output. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/responses/multi_agent_websocket.erl"</span><span class="p">).</span>
+<span class="nn">multi_agent_websocket</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="responses_streaming">responses_streaming</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/responses/responses_streaming.erl">responses_streaming.erl</a> · Print output text deltas as they arrive, then inspect the completed solution. Requires OPENAI_API_KEY and access to the selected model.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/responses/responses_streaming.erl"</span><span class="p">).</span>
+<span class="nn">responses_streaming</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="streaming_tools">streaming_tools</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/responses/streaming_tools.erl">streaming_tools.erl</a> · Parse a strict order query from streamed Responses output without running SQL. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/responses/streaming_tools.erl"</span><span class="p">).</span>
+<span class="nn">streaming_tools</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="structured_outputs">structured_outputs</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/responses/structured_outputs.erl">structured_outputs.erl</a> · Solve a linear equation with buffered structured Responses output. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/responses/structured_outputs.erl"</span><span class="p">).</span>
+<span class="nn">structured_outputs</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="structured_outputs_tools">structured_outputs_tools</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/responses/structured_outputs_tools.erl">structured_outputs_tools.erl</a> · Parse a strict order query from buffered Responses output without running SQL. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/responses/structured_outputs_tools.erl"</span><span class="p">).</span>
+<span class="nn">structured_outputs_tools</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="websocket">websocket</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/responses/websocket.erl">websocket.erl</a> · Run three linked inventory questions using local tool results on one socket. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/responses/websocket.erl"</span><span class="p">).</span>
+<span class="nn">websocket</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h2 id="realtime">Realtime</h2>
+<h3 id="azure_realtime">azure_realtime</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/realtime/azure_realtime.erl">azure_realtime.erl</a> · Send text to Azure Realtime until you enter q. Set AZURE_OPENAI_ENDPOINT, OPENAI_API_VERSION, AZURE_OPENAI_API_KEY and AZURE_OPENAI_DEPLOYMENT_NAME. Use a Realtime deployment. Type q to quit. The module shows the local WSS reply to <code>Hello</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/realtime/azure_realtime.erl"</span><span class="p">).</span>
+<span class="nn">azure_realtime</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="interactive-realtime">Interactive Realtime</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/realtime/realtime.erl">realtime.erl</a> · Send text to Realtime until you enter q. Requires OPENAI_API_KEY and access to the selected model or resource. Enter a line and wait for the reply. Example input on separate lines was Say hello. and q. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/realtime/realtime.erl"</span><span class="p">).</span>
+<span class="nn">realtime</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="speech">speech</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/realtime/speech.erl">speech.erl</a> · Write a mono WAV from Realtime speech without an audio device. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/realtime/speech.erl"</span><span class="p">).</span>
+<span class="nn">speech</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h2 id="live">Live</h2>
+<h3 id="audio_transcript">audio_transcript</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/live/audio_transcript.erl">audio_transcript.erl</a> · Send the mono WAV from speech:run/0 to Live and group transcript events. Requires OPENAI_API_KEY and access to the selected model or resource. Run speech first to create realtime.wav. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/live/audio_transcript.erl"</span><span class="p">).</span>
+<span class="nn">audio_transcript</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h2 id="browser">Browser</h2>
+<h3 id="read_only">read_only</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/browser/read_only.erl">read_only.erl</a> · Answer a visitor question using only three in-memory museum pages. Requires OPENAI_API_KEY and access to the selected model or resource. This uses the bundled reader-site.json with in-memory navigation and real model calls. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/browser/read_only.erl"</span><span class="p">).</span>
+<span class="nn">read_only</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h2 id="sdk">SDK</h2>
 <p><a href="../docs/API/">API.md</a> covers direct resource operations and common SDK
 primitives. <a href="../docs/HELPERS/">Public helpers</a> covers structured parsing,
 stream accumulation, Page folds, Body file/lifetime adapters, polling and uploads.</p>
 <p>Run commands from the <strong>checkout root</strong>, with the repository-supported Erlang/OTP,
-<code>erl</code>, <code>erlc</code> and <code>./rebar3</code> available. <code>mkdir -p</code> creates the working/output
+<code>erl</code>, <code>erlc</code> and <code>rebar3</code> available. <code>mkdir -p</code> creates the working/output
 directories before <code>erlc</code> writes compiled modules or the commands write files;
 it also creates parent directories such as <code>_checkout/tmp</code>.
 Local HTTPS/WSS fixtures generate test certificates and keys with Erlang/OTP
@@ -1133,8 +3005,16 @@ certificates or real credentials are needed for these fixture scenarios.</strong
 The optional <a href="#using-your-own-pem-files">own-PEM example</a> is separate and requires
 files supplied by you. See <a href="#fixture-inputs-and-cleanup">fixture inputs and cleanup</a>
 for repository-data prerequisites and files left behind.</p>
-<h2 id="example-catalogue">Example catalogue</h2>
-<p>Start with <a href="#client-lifecycle">Client lifecycle</a>: <code>api_key:run/0</code> needs no server
+<p>The local <code>responses_create</code> example checks the raw deletion's <code>call_summary</code>
+for one HTTP send with retries disabled.</p>
+<p>These examples use the default <code>protocols =&gt; [http]</code>. For HTTP/2-only requests,
+add <code>protocols =&gt; [http2]</code> to the Client options; either <code>[http, http2]</code> or
+<code>[http2, http]</code> permits ALPN fallback and shares the same normalized pool identity.
+For copies, use <code>openai:copy(Client, #{protocols =&gt; [http, http2]})</code>. WSS requires
+<code>http</code>, and trusted HTTP adapters currently require <code>[http]</code>; see
+<a href="../docs/API/#transport-extensions">transport selection</a>.</p>
+<h3 id="local-example-catalogue">Local example catalogue</h3>
+<p>Start with <a href="#client-lifecycle">Client lifecycle</a>: <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/api_key.erl">api_key:run/0</a> needs no server
 or real key. For a first real request use the <a href="../#usage">README usage</a>.
 The commands below run from the repository checkout root. Fixture scenarios need
 this checkout, its test profile and repository test data; they are not standalone
@@ -1152,178 +3032,296 @@ and any additional prerequisites. Real endpoints require explicit configuration.
 </thead>
 <tbody>
 <tr>
+<td>Run the same Chat prompt across servers and gateways</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/local_inference.erl">local_inference.erl</a></td>
+<td>Local HTTP</td>
+<td>One configured server or gateway and a loaded chat model</td>
+<td><a href="#local-servers-and-gateways">Run</a></td>
+</tr>
+<tr>
+<td>Local inference</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/ollama.erl">ollama.erl</a></td>
+<td>Local HTTP</td>
+<td>Ollama and two local models</td>
+<td><a href="#local-ollama">Run</a></td>
+</tr>
+<tr>
 <td>Client configuration (start here)</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/api_key.erl">api_key.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/api_key_provider.erl">api_key_provider.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/api_key.erl">api_key.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/api_key_provider.erl">api_key_provider.erl</a></td>
 <td>Local; no HTTP</td>
 <td>None</td>
 <td><a href="#client-lifecycle">Run</a></td>
 </tr>
 <tr>
 <td>Organization administration</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/admin_organization.erl">admin_organization.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/admin_organization.erl">admin_organization.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#organization-administration">Run</a></td>
 </tr>
 <tr>
 <td>Platform resources</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/platform_resources.erl">platform_resources.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/platform_resources.erl">platform_resources.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#platform-resources">Run</a></td>
 </tr>
 <tr>
 <td>Vector stores</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/vector_stores.erl">vector_stores.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/vector_stores.erl">vector_stores.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#vector-stores">Run</a></td>
 </tr>
 <tr>
 <td>Audio, images and uploads</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/audio_media.erl">audio_media.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/images_stream.erl">images_stream.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/uploads_chunked.erl">uploads_chunked.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/audio_media.erl">audio_media.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/images_stream.erl">images_stream.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/uploads_chunked.erl">uploads_chunked.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/repository media data</td>
 <td><a href="#media-resources">Run</a></td>
 </tr>
 <tr>
+<td>Capture/WAV upload and speech playback</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/audio_http_sources.erl">audio_http_sources.erl</a></td>
+<td>Local public API/TLS fixture; synthetic audio callbacks</td>
+<td>Current checkout/test profile/Cowboy; no device</td>
+<td><a href="#local-audio-http-roundtrip">Run</a></td>
+</tr>
+<tr>
 <td>Structured parsing</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/structured_parse.erl">structured_parse.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/structured_parse.erl">structured_parse.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#buffered-structured-parsing">Run</a></td>
 </tr>
 <tr>
 <td>Files, Models, Embeddings, Moderations</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/basic_resources.erl">basic_resources.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/basic_resources.erl">basic_resources.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#basic-resources">Run</a></td>
 </tr>
 <tr>
 <td>Multipart sources</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/multipart_upload.erl">multipart_upload.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/multipart_upload.erl">multipart_upload.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/repository data</td>
 <td><a href="#multipart-upload">Run</a></td>
 </tr>
 <tr>
 <td>Lazy pagination</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/pagination.erl">pagination.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/pagination.erl">pagination.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#pagination">Run</a></td>
 </tr>
 <tr>
 <td>HTTP body reads/files</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/http_body.erl">http_body.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/http_body.erl">http_body.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/writable output directory</td>
 <td><a href="#lazy-http-body">Run</a></td>
 </tr>
 <tr>
 <td>Chat and typed streams</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/chat_completions.erl">chat_completions.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/chat_completions_stream.erl">chat_completions_stream.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/chat_completions.erl">chat_completions.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/chat_completions_stream.erl">chat_completions_stream.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#chat-completions">Run</a></td>
 </tr>
 <tr>
 <td>Responses SSE</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/responses_stream.erl">responses_stream.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/responses_stream.erl">responses_stream.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#responses-sse">Run</a></td>
 </tr>
 <tr>
 <td>Webhook signatures</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/webhook_signature.erl">webhook_signature.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/webhook_signature.erl">webhook_signature.erl</a></td>
 <td>Local; no HTTP</td>
 <td>None</td>
 <td><a href="#local-webhook-verification">Run</a></td>
 </tr>
 <tr>
 <td>Raw WSS</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/realtime_raw.erl">realtime_raw.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/realtime_raw.erl">realtime_raw.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/TLS fixture</td>
 <td><a href="#local-raw-realtime-wss">Run</a></td>
 </tr>
 <tr>
+<td>Typed WSS, Responses lane and transcript display</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/websocket_workflows.erl">websocket_workflows.erl</a></td>
+<td>Local public API/TLS fixture; no inference/device</td>
+<td>Current checkout/test profile/Cowboy</td>
+<td><a href="#local-typed-websocket-workflows">Run</a></td>
+</tr>
+<tr>
 <td>Credential providers</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/providers.erl">providers.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/providers.erl">providers.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#local-provider-and-subject-authentication">Run</a></td>
 </tr>
 <tr>
+<td>Azure/legacy Bedrock adapters</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/providers.erl">providers:run_clients/2</a></td>
+<td>Local public API fixture</td>
+<td>Current checkout/test profile/Cowboy</td>
+<td><a href="#provider-client-adapters">Run</a></td>
+</tr>
+<tr>
 <td>X.509 and Google file flow</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/workload_identity.erl">workload_identity.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/workload_identity.erl">workload_identity.erl</a></td>
 <td>Local constructors/fixture</td>
 <td>Test profile; generated test PEMs</td>
 <td><a href="#local-protected-x509-and-google-file-flow">Run</a></td>
 </tr>
 <tr>
 <td>Sequential/concurrent requests</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/public_requests.erl">public_requests.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/public_requests.erl">public_requests.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#sequential-and-concurrent-public-requests">Run</a></td>
 </tr>
 <tr>
 <td>Stored Responses</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/responses_create.erl">responses_create.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/responses_create.erl">responses_create.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#stored-responses-lifecycle">Run</a></td>
 </tr>
 <tr>
 <td>Load your own TLS files (optional)</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/api_key.erl">api_key.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/api_key.erl">api_key.erl</a></td>
 <td>Local; no HTTP</td>
 <td>Client lifecycle build steps and your three PEM paths</td>
 <td><a href="#using-your-own-pem-files">Run</a></td>
 </tr>
 <tr>
 <td>Admin request security</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/public_requests.erl">public_requests.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/public_requests.erl">public_requests.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#local-admin-security">Run</a></td>
 </tr>
 <tr>
 <td>Count, compact, cancel</td>
-<td><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/response_operations.erl">response_operations.erl</a></td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/response_operations.erl">response_operations.erl</a></td>
 <td>Local public API fixture</td>
 <td>Test profile/Cowboy</td>
 <td><a href="#count-compaction-and-background-cancellation">Run</a></td>
 </tr>
+<tr>
+<td>Agents workflows</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/agents.erl">agents.erl</a></td>
+<td>Local public API fixture</td>
+<td>Test profile and repository reference data</td>
+<td><a href="#agents-workflows">Run</a></td>
+</tr>
+<tr>
+<td>Browser callbacks</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/browser_callbacks.erl">browser_callbacks.erl</a></td>
+<td>Local callback driver</td>
+<td>No browser or credentials</td>
+<td><a href="#browser-callbacks">Run</a></td>
+</tr>
+<tr>
+<td>Capture and playback</td>
+<td><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/audio_callbacks.erl">audio_callbacks.erl</a></td>
+<td>Synthetic audio callbacks</td>
+<td>No audio device</td>
+<td><a href="#application-audio-callbacks">Run</a></td>
+</tr>
 </tbody>
 </table>
-<h2 id="organization-administration">Organization administration</h2>
-<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/admin_organization.erl">admin_organization.erl</a> uses fake credentials and controlled
+<h3 id="local-servers-and-gateways">Local servers and gateways</h3>
+<p>Follow the <a href="../docs/integrations/overview/">integration guides</a> to start a server on the same private Docker network as Erlang. Compile <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/local_inference.erl">local_inference.erl</a> from the repository root.</p>
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/local
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/local<span class="w"> </span>examples/sdk/local_inference.erl
+erl<span class="w"> </span>-pa<span class="w"> </span>_checkout/tmp/local<span class="w"> </span>_build/default/lib/*/ebin
+</code></pre></div>
+<p>Run only the call for the server you started. Switch routes by changing the URL and model name.</p>
+<div class="highlight"><pre><span></span><code><span class="c">% Ollama</span>
+<span class="nn">local_inference</span><span class="p">:</span><span class="nf">ask</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"http://ollama:11434/v1"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"qwen2.5:0.5b"</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+
+<span class="c">% llama.cpp</span>
+<span class="nn">local_inference</span><span class="p">:</span><span class="nf">ask</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"http://llama:8080/v1"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"local-chat"</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+
+<span class="c">% LiteLLM with Ollama</span>
+<span class="nn">local_inference</span><span class="p">:</span><span class="nf">ask</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"http://lite:4000/v1"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"local-chat"</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+
+<span class="c">% Bifrost with Ollama</span>
+<span class="nn">local_inference</span><span class="p">:</span><span class="nf">ask</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"http://bifrost:8080/openai"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"ollama/qwen2.5:0.5b"</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+
+<span class="c">% vLLM</span>
+<span class="nn">local_inference</span><span class="p">:</span><span class="nf">ask</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"http://vllm:8000/v1"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"local-chat"</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+
+<span class="c">% LM Studio</span>
+<span class="nn">local_inference</span><span class="p">:</span><span class="nf">ask</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"http://studio:1234/v1"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"local-chat"</span><span class="o">&gt;&gt;</span><span class="p">).</span>
+</code></pre></div>
+<p>The Chat prompt returned <code>&lt;&lt;"4"&gt;&gt;</code> on all six routes with Qwen2.5 0.5B. The example uses a placeholder key, disables retries and closes the client even on failure.</p>
+<h3 id="local-ollama">Local Ollama</h3>
+<p>Start Ollama and <a href="../docs/integrations/ollama/#prerequisites">pull the two models</a>. The example uses the placeholder <code>ollama</code> and defaults to <code>http://localhost:11434/v1</code>. For a separate container on the same private network, set <code>OLLAMA_BASE_URL=http://ollama:11434/v1</code> before starting Erlang, replacing <code>ollama</code> with the server's service name. Use a trusted endpoint because HTTP exposes prompts and responses.</p>
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/ollama
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/ollama<span class="w"> </span>examples/sdk/ollama.erl
+erl<span class="w"> </span>-pa<span class="w"> </span>_checkout/tmp/ollama<span class="w"> </span>_build/default/lib/*/ebin
+</code></pre></div>
+<p>Run these calls in the Erlang shell. Each opens and closes its own client.</p>
+<div class="highlight"><pre><span></span><code><span class="nn">ollama</span><span class="p">:</span><span class="nf">models</span><span class="p">().</span>
+<span class="nn">ollama</span><span class="p">:</span><span class="nf">chat</span><span class="p">().</span>
+<span class="nn">ollama</span><span class="p">:</span><span class="nf">stream</span><span class="p">().</span>
+<span class="nn">ollama</span><span class="p">:</span><span class="nf">responses</span><span class="p">().</span>
+<span class="c">% Deprecated Legacy Completions</span>
+<span class="nn">ollama</span><span class="p">:</span><span class="nf">completions</span><span class="p">().</span>
+<span class="nn">ollama</span><span class="p">:</span><span class="nf">embeddings</span><span class="p">().</span>
+</code></pre></div>
+<p>With Ollama 0.40.26 the server listed <code>all-minilm:22m</code> and <code>qwen2.5:0.5b</code>. Chat, Responses and Legacy Completions returned <code>&lt;&lt;"4"&gt;&gt;</code>. Streaming printed <code>4</code> and returned <code>ok</code>. The embedding vector had 384 elements.</p>
+<h3 id="local-typed-websocket-workflows">Local typed WebSocket workflows</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/websocket_workflows.erl">websocket_workflows.erl</a> uses the public typed Realtime builder, a Responses
+session/lane and timed Live display grouper against local Cowboy with generated
+OTP TLS certificates. No real credentials, cloud requests, devices or model
+inference are used. Requires the current checkout and test profile. All owned
+connections, groupers, sessions and fixtures close in <code>after</code>; compiled example
+BEAM remains under <code>_checkout/tmp/websocket-example</code>.</p>
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/websocket-example
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/websocket-example<span class="w"> </span>examples/sdk/websocket_workflows.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>_checkout/tmp/websocket-example<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">ok = websocket_workflows:run_local(),</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+<p>See <a href="../docs/API/#typed-websocket-protocols">protocol API</a> and
+<a href="../docs/HELPERS/#websocket-workflows">workflows/lifecycle</a>.</p>
+<h3 id="organization-administration">Organization administration</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/admin_organization.erl">admin_organization.erl</a> uses fake credentials and controlled
 local Cowboy: own Group create/rename/readback/delete/404, next-cursor Pages,
 preexisting read-only composite binding and a usage Body parsed after <code>openai:close/1</code>
 and finally released. It reads no admin key and makes no real grants/org changes.</p>
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/admin-example
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/admin-example<span class="w"> </span>examples/admin_organization.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/admin-example<span class="w"> </span>examples/sdk/admin_organization.erl
 erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>_checkout/tmp/admin-example<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">ok = admin_organization:run_local(),</span>
 <span class="s1">halt().</span>
 <span class="s1">'</span>
 </code></pre></div>
-<h2 id="platform-resources">Platform resources</h2>
-<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/platform_resources.erl">platform_resources.erl</a> uses public Conversation/Page,
+<h3 id="platform-resources">Platform resources</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/platform_resources.erl">platform_resources.erl</a> uses public Conversation/Page,
 repeated raw parse and Container binary Body APIs against local trusted Cowboy.
 It creates no remote objects. Run it with fake credentials:</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/platform-example
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/platform-example<span class="w"> </span>examples/platform_resources.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/platform-example<span class="w"> </span>examples/sdk/platform_resources.erl
 erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>_checkout/tmp/platform-example<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
@@ -1372,8 +3370,8 @@ erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> <
 
 </details>
 
-<h2 id="vector-stores">Vector stores</h2>
-<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/vector_stores.erl">vector_stores.erl</a> demonstrates a Page, repeated raw parse,
+<h3 id="vector-stores">Vector stores</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/vector_stores.erl">vector_stores.erl</a> demonstrates a Page, repeated raw parse,
 metadata and a search Body retained after <code>openai:close/1</code> and released in <code>after</code>.
 Upload helpers validate parent IDs before opening the source and preserve the
 calling process's application messages/monitors. Keep acknowledged File IDs from
@@ -1382,9 +3380,9 @@ Run against local Cowboy with fake credentials; it does not create remote object
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/vector-example
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/vector-example<span class="w"> </span>examples/vector_stores.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/vector-example<span class="w"> </span>examples/sdk/vector_stores.erl
 erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>_checkout/tmp/vector-example<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
@@ -1428,9 +3426,9 @@ erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> <
 
 </details>
 
-<h2 id="media-resources">Media resources</h2>
-<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/audio_media.erl">audio_media.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/images_stream.erl">images_stream.erl</a>,
-<a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/uploads_chunked.erl">uploads_chunked.erl</a> use only
+<h3 id="media-resources">Media resources</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/audio_media.erl">audio_media.erl</a>, <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/images_stream.erl">images_stream.erl</a>,
+<a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/uploads_chunked.erl">uploads_chunked.erl</a> use only
 public resources, a fake key and a local trusted Cowboy fixture. Audio records and voice consent are not fabricated for
 real service use. Raw binary parse is repeatable; SSE raw parse shares one cursor;
 Body is always released, streams closed, and Client closed after operations.</p>
@@ -1438,9 +3436,9 @@ Body is always released, streams closed, and Client closed after operations.</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/media-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/media-examples<span class="w"> </span>examples/audio_media.erl<span class="w"> </span>examples/images_stream.erl<span class="w"> </span>examples/uploads_chunked.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/media-examples<span class="w"> </span>examples/sdk/audio_media.erl<span class="w"> </span>examples/sdk/images_stream.erl<span class="w"> </span>examples/sdk/uploads_chunked.erl
 erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>_checkout/tmp/media-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
@@ -1513,17 +3511,17 @@ erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> <
 <a href="../docs/CONTRACTS/#resource-specific-behavior">contract/mapping</a>. The convenience
 chunked helper is covered by public CT; it has no automatic remote cancel on
 failure. The low-level example retains IDs for explicit cleanup attempts.</p>
-<h2 id="buffered-structured-parsing">Buffered structured parsing</h2>
-<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/structured_parse.erl">structured_parse.erl</a> shows normal Chat, beta lazy Body
+<h3 id="buffered-structured-parsing">Buffered structured parsing</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/structured_parse.erl">structured_parse.erl</a> shows normal Chat, beta lazy Body
 and Responses parsed-raw with explicit schema/application validation, separate
 derived values and repeated cached parse. New parsed-raw returns Body: release
 it in try/after. It never executes tools. Run this local fake-key example:</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/structured_parse.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/structured_parse.erl
 erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
@@ -1574,8 +3572,8 @@ erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> <
 
 <p>See <a href="../docs/HELPERS/#buffered-structured-parsing">parsing helpers</a> and
 <a href="../docs/CONTRACTS/#structured-parsing">cache/validation contracts</a>.</p>
-<h2 id="basic-resources">Basic resources</h2>
-<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/basic_resources.erl">basic_resources.erl</a> runs read-only Models, a tiny embedding,
+<h3 id="basic-resources">Basic resources</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/basic_resources.erl">basic_resources.erl</a> runs read-only Models, a tiny embedding,
 harmless moderation and an owned Files lifecycle using public resource methods.
 It shows explicit native map serialization, repeatable raw parse and a Body file
 download. The recipe below uses a fake key and controlled Cowboy only; it is not
@@ -1583,9 +3581,9 @@ a cloud smoke and never deletes a model or submits a batch.</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/basic_resources.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/basic_resources.erl
 <span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span><span class="nv">ERL_CRASH_DUMP_SECONDS</span><span class="o">=</span><span class="m">0</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
@@ -1654,8 +3652,8 @@ erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </
 
 </details>
 
-<h2 id="multipart-upload">Multipart upload</h2>
-<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/multipart_upload.erl">multipart_upload.erl</a> sends an SDK-owned file through
+<h3 id="multipart-upload">Multipart upload</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/multipart_upload.erl">multipart_upload.erl</a> sends an SDK-owned file through
 <code>openai:post/3</code>, parses the raw JSON twice, then confirms DELETE and GET404.
 It also provides <code>producer/1</code>, an explicit callback/reset/close alternative.
 The example uses a fake key and the local fixture through the generic Client;
@@ -1664,9 +3662,9 @@ it does not assume that an upload purpose permits content downloads.</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/multipart_upload.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/multipart_upload.erl
 <span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
@@ -1715,8 +3713,8 @@ erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </
 
 </details>
 
-<h2 id="pagination">Pagination</h2>
-<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/pagination.erl">pagination.erl</a> uses public Chat list/next Page calls, an early
+<h3 id="pagination">Pagination</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/pagination.erl">pagination.erl</a> uses public Chat list/next Page calls, an early
 item fold and repeated raw parse without HTTP replay. This local example uses
 two synthetic pages and a fake key; it does not create or modify stored objects.
 Its metadata and items remain ordinary immutable values. No tool/framework is required.</p>
@@ -1724,9 +3722,9 @@ Its metadata and items remain ordinary immutable values. No tool/framework is re
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/pagination.erl<span class="w"> </span>test/openai_https_fixture.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/pagination.erl<span class="w"> </span>test/openai_https_fixture.erl
 <span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
@@ -1776,16 +3774,16 @@ erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </
 
 <p>See <a href="../docs/API/#pagination-and-list-resources">Page API</a> and
 <a href="../docs/CONTRACTS/#pagination">pagination rules</a>.</p>
-<h2 id="lazy-http-body">Lazy HTTP body</h2>
-<p><code>http_body:run/3</code> shows cached read/parse, line iteration, decoded file writing,
+<h3 id="lazy-http-body">Lazy HTTP body</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/http_body.erl">http_body:run/3</a> shows cached read/parse, line iteration, decoded file writing,
 Page values after release and an early byte fold. Only public API, fake key,
 local synthetic JSON; no OpenAI calls. Run from the repository root:</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/http_body.erl<span class="w"> </span>test/openai_https_fixture.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/http_body.erl<span class="w"> </span>test/openai_https_fixture.erl
 <span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
@@ -1836,10 +3834,10 @@ erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </
 
 <p>See <a href="../docs/API/#lazy-http-bodies">Body API</a> and
 <a href="../docs/CONTRACTS/#body-cache-close-and-release">ownership/cache rules</a>.</p>
-<h2 id="chat-completions">Chat Completions</h2>
-<p><code>chat_completions:run/2</code> demonstrates public create/retrieve/update/delete against
+<h3 id="chat-completions">Chat Completions</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/chat_completions.erl">chat_completions:run/2</a> demonstrates public create/retrieve/update/delete against
 a controlled local stored object. This fixture is not evidence that a real
-account stores Chat Completions. <code>chat_completions_stream:run/2</code> demonstrates
+account stores Chat Completions. <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/chat_completions_stream.erl">chat_completions_stream:run/2</a> demonstrates
 raw cursor identity, typed response_format and strict function arguments;
 callbacks validate values but no function is executed. The SSE fixtures are
 sanitized captures. Both examples use fake keys and close clients/cursors.
@@ -1851,9 +3849,9 @@ flow to explicit Erlang schemas and application validators.</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/chat_completions.erl<span class="w"> </span>examples/chat_completions_stream.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/chat_completions.erl<span class="w"> </span>examples/sdk/chat_completions_stream.erl
 erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>test/openai_https_fixture.erl
 erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
@@ -1927,8 +3925,8 @@ erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> <
 <p>See <a href="../docs/API/#chat-completions">Chat API</a> for signatures and result handling,
 and <a href="../docs/CONTRACTS/#chat-and-media-streams">CONTRACTS</a> for
 partial JSON, validation and EOF distinctions.</p>
-<h2 id="responses-sse">Responses SSE</h2>
-<p><code>responses_stream:run/2</code> makes four local public API requests: ordinary helper,
+<h3 id="responses-sse">Responses SSE</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/responses_stream.erl">responses_stream:run/2</a> makes four local public API requests: ordinary helper,
 raw stream with repeated parse of the same cursor, typed text_format with an
 application validator, and high-level retrieve with starting_after=5. The
 fixture supplies a pre-existing stored response and a keepalive preamble; no
@@ -1937,9 +3935,9 @@ This command uses a fake key, with no external requests or paid generations:</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/responses_stream.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/responses_stream.erl
 erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
@@ -2001,29 +3999,33 @@ erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> <
 fake keys and only public Client functions. Lifecycle examples make no network
 requests; the public request and Responses examples below contact only a local Cowboy fixture.
 No environment key is required. Each example closes its Client in <code>try/after</code>.</p>
-<h2 id="local-webhook-verification">Local webhook verification</h2>
+<h3 id="local-webhook-verification">Local webhook verification</h3>
+<p>The checkout example also exercises <code>openai_webhooks:unwrap/3</code> and retains
+original bytes in an immutable Response. It signs synthetic data locally;
+no public receiver, real key or authentic
+OpenAI delivery is involved. No remote objects are created.</p>
 <p>This example signs synthetic bytes and verifies them through the public API,
 including an override, tampering and verification after Client close. It makes
 no network request and is not evidence of an authentic OpenAI webhook delivery.
 In an HTTP receiver, pass the original body bytes and received signature headers.
 No JSON parse/re-encode is needed. See <a href="../docs/API/#webhooks">API</a>.</p>
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/webhook_signature.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/webhook_signature.erl
 erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/default/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-s<span class="w"> </span>webhook_signature<span class="w"> </span>run<span class="w"> </span>-s<span class="w"> </span>init<span class="w"> </span>stop
 </code></pre></div>
-<h2 id="local-raw-realtime-wss">Local raw Realtime WSS</h2>
+<h3 id="local-raw-realtime-wss">Local raw Realtime WSS</h3>
 <p>This uses the existing Cowboy HTTPS/WSS fixture, a fake model/key and its local
 CA. It performs raw text/binary echo, including after HTTP Client close, then
 closes the Connection. It does not contact OpenAI, parse typed events or generate
 content. <a href="../docs/API/#realtime-raw-wss">Public API</a>,
-<a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/realtime_raw.erl">example</a>.</p>
+<a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/realtime_raw.erl">example</a>.</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/realtime_raw.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/realtime_raw.erl
 erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
@@ -2047,9 +4049,9 @@ erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> <
 
 </details>
 
-<h2 id="local-provider-and-subject-authentication">Local provider and subject authentication</h2>
-<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/providers.erl">providers.erl</a> uses supplied Vertex/Bedrock bearer and Bedrock
-SigV4 credentials. <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/workload_identity.erl">workload_identity.erl</a> demonstrates
+<h3 id="local-provider-and-subject-authentication">Local provider and subject authentication</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/providers.erl">providers.erl</a> uses supplied Vertex/Bedrock bearer and Bedrock
+SigV4 credentials. <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/workload_identity.erl">workload_identity.erl</a> demonstrates
 deferred subject evaluation, explicit shared Auth, cached use, invalidation and
 independent Auth/Client close. All credentials, IDs, token responses and API data
 below are synthetic. This runs six local GETs and two local token-exchange POSTs;
@@ -2058,9 +4060,9 @@ coverage is not demonstrated by these examples.</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/providers.erl<span class="w"> </span>examples/workload_identity.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/providers.erl<span class="w"> </span>examples/sdk/workload_identity.erl
 <span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
@@ -2108,7 +4110,49 @@ erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </
 
 </details>
 
-<h2 id="local-protected-x509-and-google-file-flow">Local protected X.509 and Google file flow</h2>
+<h3 id="provider-client-adapters">Provider client adapters</h3>
+<p>This current-checkout example sends two local Responses requests, using
+<code>openai_azure:new/1</code> and <code>openai_bedrock:new/1</code>. It requires the repository test
+profile and HTTPS fixture. It does not require cloud credentials or demonstrate
+Azure/AWS service access.</p>
+<p>The command creates its output directory and test CA PEM before use; the fixture
+generates the certificates with Erlang/OTP. The PEM is deleted in <code>after</code>;
+compiled example BEAM files remain in <code>_checkout/tmp/provider-client-example</code>.</p>
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/provider-client-example
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/provider-client-example<span class="w"> </span>examples/sdk/providers.erl
+<span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>_build/test/lib/openai/test<span class="w"> </span>_checkout/tmp/provider-client-example<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
+<span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
+<span class="s1">{ok, _} = application:ensure_all_started(cowboy),</span>
+<span class="s1">ResponseStep = #{</span>
+<span class="s1">    response =&gt; #{</span>
+<span class="s1">        status =&gt; 200,</span>
+<span class="s1">        headers =&gt; #{&lt;&lt;"content-type"&gt;&gt; =&gt; &lt;&lt;"application/json"&gt;&gt;},</span>
+<span class="s1">        body =&gt; &lt;&lt;"{\"id\":\"fixture-response\",\"object\":\"response\",\"output\":[]}"&gt;&gt;</span>
+<span class="s1">    }</span>
+<span class="s1">},</span>
+<span class="s1">Fixture = openai_https_fixture:start(#{</span>
+<span class="s1">    routes =&gt; #{&lt;&lt;"/v1/responses"&gt;&gt; =&gt; [ResponseStep, ResponseStep]}</span>
+<span class="s1">}),</span>
+<span class="s1">CAFile = &lt;&lt;"_checkout/tmp/provider-client-example/ca.pem"&gt;&gt;,</span>
+<span class="s1">try</span>
+<span class="s1">    PEM = public_key:pem_encode([</span>
+<span class="s1">        {list_to_existing_atom("Certificate"), Certificate, not_encrypted}</span>
+<span class="s1">     || Certificate &lt;- maps:get(cacerts, Fixture)</span>
+<span class="s1">    ]),</span>
+<span class="s1">    ok = file:write_file(CAFile, PEM),</span>
+<span class="s1">    ok = providers:run_clients(&lt;&lt;(maps:get(url, Fixture))/binary, "v1"&gt;&gt;, CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:assert_complete(Fixture)</span>
+<span class="s1">after</span>
+<span class="s1">    ok = file:delete(CAFile),</span>
+<span class="s1">    ok = openai_https_fixture:stop(Fixture)</span>
+<span class="s1">end,</span>
+<span class="s1">ok = application:stop(openai),</span>
+<span class="s1">halt().</span>
+<span class="s1">'</span>
+</code></pre></div>
+<h3 id="local-protected-x509-and-google-file-flow">Local protected X.509 and Google file flow</h3>
 <p>This command uses the same Cowboy fixture and controlled CONNECT relay. Eight
 HTTP requests stay on loopback: X.509 exchange/API, Google service-account
 exchange/API, a shared Google Auth exchange with two independent HTTP clients
@@ -2121,9 +4165,9 @@ request. These are local examples, not authentic cloud evidence.</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/providers.erl<span class="w"> </span>examples/workload_identity.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/providers.erl<span class="w"> </span>examples/sdk/workload_identity.erl
 <span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
@@ -2273,19 +4317,19 @@ erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </
 
 </details>
 
-<h2 id="client-lifecycle">Client lifecycle</h2>
+<h3 id="client-lifecycle">Client lifecycle</h3>
 <p>See also <a href="#local-provider-and-subject-authentication">local provider and subject authentication</a>.</p>
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/api_key.erl<span class="w"> </span>examples/api_key_provider.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/api_key.erl<span class="w"> </span>examples/sdk/api_key_provider.erl
 erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/default/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-s<span class="w"> </span>api_key<span class="w"> </span>run<span class="w"> </span>-s<span class="w"> </span>init<span class="w"> </span>stop
 erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/default/lib/*/ebin<span class="w"> </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-s<span class="w"> </span>api_key_provider<span class="w"> </span>run<span class="w"> </span>-s<span class="w"> </span>init<span class="w"> </span>stop
 </code></pre></div>
-<p>If rebar3 is available only as a local executable, use <code>./rebar3 compile</code>.
+<p>If rebar3 is available only as a local executable, use <code>rebar3 compile</code>.
 Compiled examples stay in the ignored directory; dependencies come from the
 existing rebar3 build.</p>
 <ul>
-<li><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/api_key.erl">api_key.erl</a>: supply a ready binary key, derive immutable options, and close
+<li><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/api_key.erl">api_key.erl</a>: supply a ready binary key, derive immutable options, and close
   the shared context through the derived Client; repeated close is safe.
   It also sets a fake admin key and derives a replacement; these are values only,
   without credential evaluation or administration requests.
@@ -2305,11 +4349,11 @@ existing rebar3 build.</p>
   the example makes no request and does not demonstrate expiry.
   It also sets <code>max_retries</code> and disables retries on the derived handle; actual
   attempt/replay behavior will be demonstrated with a public resource method.</li>
-<li><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/api_key_provider.erl">api_key_provider.erl</a>: supply a user callback. Creating
+<li><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/api_key_provider.erl">api_key_provider.erl</a>: supply a user callback. Creating
   the Client does not evaluate it; this lifecycle-only example makes no request.</li>
 </ul>
-<h2 id="sequential-and-concurrent-public-requests">Sequential and concurrent public requests</h2>
-<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/public_requests.erl">public_requests.erl</a> makes five GETs against the existing
+<h3 id="sequential-and-concurrent-public-requests">Sequential and concurrent public requests</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/public_requests.erl">public_requests.erl</a> makes five GETs against the existing
 local models fixture: sequential JSON, same-origin absolute generic/raw plus parse, a fake-key 401,
 and two concurrent successful GETs. It prints safe result summaries, waits for
 worker termination, and closes the shared Client afterwards, including on error.
@@ -2318,9 +4362,9 @@ There are no real credentials or OpenAI calls. The fixture is test-only.</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/public_requests.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/public_requests.erl
 <span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
@@ -2346,8 +4390,8 @@ erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </
 </details>
 
 <p>See the <a href="../docs/API/">API reference</a> and <a href="../docs/CONTRACTS/">contracts</a>.</p>
-<h2 id="stored-responses-lifecycle">Stored Responses lifecycle</h2>
-<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/responses_create.erl">responses_create.erl</a> makes a local create, parsed/raw
+<h3 id="stored-responses-lifecycle">Stored Responses lifecycle</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/responses_create.erl">responses_create.erl</a> makes a local create, parsed/raw
 retrieve and raw delete/parse. Deletion is attempted in after even if retrieval
 fails, then Client is closed. A fake key/local CA and sanitized captured bodies
 are used; replay is not a new OpenAI generation. The stored ID is never printed.
@@ -2358,9 +4402,9 @@ unknown resource outcome; do not automatically repeat it or claim deletion.
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/responses_create.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/responses_create.erl
 <span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
@@ -2413,7 +4457,7 @@ erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </
 <p>This command sends nothing to OpenAI. A real store=true POST can be billed and
 persists a response: HTTP Client close does not delete it. Streaming and other
 resource methods are not demonstrated.</p>
-<h3 id="using-your-own-pem-files">Using your own PEM files</h3>
+<h4 id="using-your-own-pem-files">Using your own PEM files</h4>
 <p>This optional configuration-only example does <strong>not</strong> generate certificates.
 First perform the build and <code>erlc</code> steps in <a href="#client-lifecycle">Client lifecycle</a>,
 so <code>_build/default/lib/*/ebin</code> and <code>_checkout/tmp/client-examples/api_key.beam</code>
@@ -2459,17 +4503,17 @@ With all three variables set, run:</p>
 </code></pre></div>
 <p>This loads and validates material and closes the Client. It makes no request;
 client-certificate acceptance by a server is covered by the local HTTPS tests.</p>
-<h2 id="local-admin-security">Local admin security</h2>
-<p>The existing <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/public_requests.erl">public_requests.erl</a> also exports <code>run_admin/2</code>:
+<h3 id="local-admin-security">Local admin security</h3>
+<p>The existing <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/public_requests.erl">public_requests.erl</a> also exports <code>run_admin/2</code>:
 one generic public GET with explicit admin-only security. Both credentials are
 fake; the strict Cowboy scenario verifies the selected Authorization without
 printing it. This is not a live admin call, dedicated admin resource or Page API.</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/public_requests.erl<span class="w"> </span>examples/api_key.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/public_requests.erl<span class="w"> </span>examples/sdk/api_key.erl
 <span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
@@ -2513,8 +4557,8 @@ erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </
 
 </details>
 
-<h2 id="count-compaction-and-background-cancellation">Count, compaction and background cancellation</h2>
-<p><a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/response_operations.erl">response_operations.erl</a> uses public methods with a fake
+<h3 id="count-compaction-and-background-cancellation">Count, compaction and background cancellation</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/response_operations.erl">response_operations.erl</a> uses public methods with a fake
 key/local CA. It counts, parses raw CompactedResponse, creates a local background
 Response and requests server cancellation. It prints the actual state, then
 attempts deletion in <code>after</code> and closes Client. IDs/encrypted content are not
@@ -2522,9 +4566,9 @@ printed. This replay makes no OpenAI calls.</p>
 <details>
 <summary>Local setup and run command</summary>
 
-<div class="highlight"><pre><span></span><code>./rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
 mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/tmp/client-examples
-erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/response_operations.erl
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>examples/sdk/response_operations.erl
 <span class="nv">OPENAI_CUSTOM_HEADERS</span><span class="o">=</span><span class="s1">''</span><span class="w"> </span>erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-pa<span class="w"> </span>_checkout/tmp/client-examples<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{ok, _} = application:ensure_all_started(openai),</span>
@@ -2570,12 +4614,12 @@ erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </
 
 </details>
 
-<h2 id="fixture-inputs-and-cleanup">Fixture inputs and cleanup</h2>
+<h3 id="fixture-inputs-and-cleanup">Fixture inputs and cleanup</h3>
 <p>Fixture commands require this checkout, the test profile's Cowboy dependencies,
 and the repository test helpers on the shown <code>-pa</code> paths. In particular,
-<code>openai_https_fixture</code> comes from <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/test/openai_https_fixture.erl">test/openai_https_fixture.erl</a>;
-WSS also uses <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/test/openai_wss_fixture_handler.erl">openai_wss_fixture_handler</a>,
-and the protected X.509 relay uses <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/test/openai_connect_fixture.erl">openai_connect_fixture</a>.
+<code>openai_https_fixture</code> comes from <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/test/openai_https_fixture.erl">test/openai_https_fixture.erl</a>;
+WSS also uses <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/test/openai_wss_fixture_handler.erl">openai_wss_fixture_handler</a>,
+and the protected X.509 relay uses <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/test/openai_connect_fixture.erl">openai_connect_fixture</a>.
 Where a command compiles a fixture explicitly, it uses that output directory;
 otherwise its compiled helpers must be available in <code>_build/test/lib/openai/test</code>.
 These test modules and data are checkout prerequisites, not part of Hex usage.</p>
@@ -2592,35 +4636,35 @@ the commands, including multipart/basic-resource upload files and fake AWS files
 <tbody>
 <tr>
 <td>Default models fixture (sequential/concurrent requests)</td>
-<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_http_SUITE_data">test/openai_http_SUITE_data</a>: <code>success.body.json</code>, <code>invalid-key.body.json</code>, <code>fixture-headers.json</code>; the fixture resolves this directory beside its compiled module</td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.2.0/test/openai_http_SUITE_data">test/openai_http_SUITE_data</a>: <code>success.body.json</code>, <code>invalid-key.body.json</code>, <code>fixture-headers.json</code>; the fixture resolves this directory beside its compiled module</td>
 </tr>
 <tr>
 <td>Media</td>
-<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_media_SUITE_data">test/openai_media_SUITE_data</a>: <code>speech.wav</code>, <code>03-transcription.json</code>, <code>07-image-sse.json</code></td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.2.0/test/openai_media_SUITE_data">test/openai_media_SUITE_data</a>: <code>speech.wav</code>, <code>03-transcription.json</code>, <code>07-image-sse.json</code></td>
 </tr>
 <tr>
 <td>Buffered parsing</td>
-<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_parsing_SUITE_data">test/openai_parsing_SUITE_data</a>: <code>chat-text.json</code>, <code>responses-tool.json</code></td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.2.0/test/openai_parsing_SUITE_data">test/openai_parsing_SUITE_data</a>: <code>chat-text.json</code>, <code>responses-tool.json</code></td>
 </tr>
 <tr>
 <td>Basic resources</td>
-<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_basic_resources_SUITE_data">test/openai_basic_resources_SUITE_data</a>: <code>models.json</code>, <code>model.json</code>, <code>embedding.json</code>, <code>moderation.json</code>, <code>file.json</code></td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.2.0/test/openai_basic_resources_SUITE_data">test/openai_basic_resources_SUITE_data</a>: <code>models.json</code>, <code>model.json</code>, <code>embedding.json</code>, <code>moderation.json</code>, <code>file.json</code></td>
 </tr>
 <tr>
 <td>Chat</td>
-<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_chat_SUITE_data">test/openai_chat_SUITE_data</a>: <code>buffered.json</code>, <code>text.sse</code>, <code>structured.sse</code>, <code>function.sse</code></td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.2.0/test/openai_chat_SUITE_data">test/openai_chat_SUITE_data</a>: <code>buffered.json</code>, <code>text.sse</code>, <code>structured.sse</code>, <code>function.sse</code></td>
 </tr>
 <tr>
 <td>Responses SSE</td>
-<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_sse_SUITE_data">test/openai_sse_SUITE_data</a>: <code>text.sse</code>, <code>structured.sse</code>, <code>keepalive.sse</code></td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.2.0/test/openai_sse_SUITE_data">test/openai_sse_SUITE_data</a>: <code>text.sse</code>, <code>structured.sse</code>, <code>keepalive.sse</code></td>
 </tr>
 <tr>
 <td>Stored Responses</td>
-<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_responses_SUITE_data">test/openai_responses_SUITE_data</a>: <code>retrieve.body.json</code>, <code>delete.body.json</code></td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.2.0/test/openai_responses_SUITE_data">test/openai_responses_SUITE_data</a>: <code>retrieve.body.json</code>, <code>delete.body.json</code></td>
 </tr>
 <tr>
 <td>Count/compact/cancel</td>
-<td><a href="https://github.com/scalicon/openai-erlang/tree/0.1.0/test/openai_response_operations_SUITE_data">test/openai_response_operations_SUITE_data</a>: <code>count.body.json</code>, <code>compact.body.json</code>, <code>cancel.body.json</code></td>
+<td><a href="https://github.com/scalicon/openai-erlang/tree/0.2.0/test/openai_response_operations_SUITE_data">test/openai_response_operations_SUITE_data</a>: <code>count.body.json</code>, <code>compact.body.json</code>, <code>cancel.body.json</code></td>
 </tr>
 </tbody>
 </table>
@@ -2671,6 +4715,128 @@ earlier Client lifecycle build and the three existing input files described abov
 leave files if setup fails before reaching its <code>after</code>, cleanup itself fails, or
 the VM is interrupted. Compiled <code>_build</code> artifacts also remain. Local teardown
 does not establish cloud cleanup; these fixture commands create no real API objects.</p>
+<h3 id="agents-workflows">Agents workflows</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/agents.erl">agents:run_local/0</a> uses the repository HTTPS fixture, fake credentials and saved
+offline reference event data. Run from the checkout root after test-profile compile;
+no cloud permission or API key is needed. <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/agents.erl">agents:run/2</a> instead requires a caller-owned
+idle Agents session and can submit billable work; it is not run by the local command.
+Local close does not delete or cancel remote resources.</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/examples/agents
+rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/examples/agents<span class="w"> </span>examples/sdk/agents.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>_checkout/examples/agents<span class="w"> </span>-eval<span class="w"> </span><span class="s1">'ok = agents:run_local(), halt().'</span>
+</code></pre></div>
+<p>Test certificates are generated in memory by the existing fixture; no manual PEM
+or OpenSSL step is required. Compiled example BEAM remains in <code>_checkout/examples/agents</code>.
+See <a href="../docs/HELPERS/#agents-workflows">Agents helper contracts</a>.</p>
+<h3 id="browser-callbacks">Browser callbacks</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/browser_callbacks.erl">browser_callbacks:run/0</a> is a standalone local callback example. It uses fake
+credentials and a synthetic <code>state/0</code> callback: no browser, HTTP, script, device
+or file transfer runs. Commands are from the checkout root; compiled BEAM stays
+in the directory created below. The example closes its toolset and Client and
+leaves application shutdown to the embedding caller.</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/examples/browser-callbacks
+rebar3<span class="w"> </span>compile
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/examples/browser-callbacks<span class="w"> </span>examples/sdk/browser_callbacks.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/default/lib/*/ebin<span class="w"> </span>_checkout/examples/browser-callbacks<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-eval<span class="w"> </span><span class="s1">'Output = browser_callbacks:run(), io:format("~p~n", [Output]), halt().'</span>
+</code></pre></div>
+<p>See <a href="../docs/HELPERS/#browser-callback-toolsets">Browser callback contracts</a>.</p>
+<h3 id="application-audio-callbacks">Application audio callbacks</h3>
+<p>The local module <code>examples/sdk/audio_callbacks.erl</code> captures two synthetic PCM16 frames,
+encodes WAV and acknowledges padded float32 playback through application callbacks.
+It opens no device and makes no HTTP request. Run from the checkout root with the
+SDK compiled locally; no credentials or PEM files are needed:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/example-beam
+rebar3<span class="w"> </span>compile
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/example-beam<span class="w"> </span>examples/sdk/audio_callbacks.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/default/lib/*/ebin<span class="w"> </span>_checkout/example-beam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-eval<span class="w"> </span><span class="s1">'io:format("~p~n", [audio_callbacks:run()]), halt().'</span>
+</code></pre></div>
+<p>The example releases both handles and the Client. Its compiled BEAM remains in
+<code>_checkout/example-beam</code>; no audio file is written. These callbacks demonstrate
+the <a href="../docs/API/#audio-application-drivers">application-driver contract</a>,
+not native microphone/speaker integration.</p>
+<h3 id="local-audio-http-roundtrip">Local audio HTTP roundtrip</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/audio_http_sources.erl">audio_http_sources:run/0</a> records two synthetic PCM frames, uploads the WAV tuple
+through the public transcription API and plays public speech normal/raw/Body
+results through the public audio API. Four HTTPS requests go only to the local
+fixture with fake credentials. This needs the checkout and test profile, not a
+device, real API key or external service. Test TLS certificates are generated by
+Erlang/OTP in memory; no PEM input or OpenSSL preparation is needed.</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>_checkout/examples/audio-http
+rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span>compile
+erlc<span class="w"> </span>-Werror<span class="w"> </span>-o<span class="w"> </span>_checkout/examples/audio-http<span class="w"> </span>examples/sdk/audio_http_sources.erl
+erl<span class="w"> </span>-noshell<span class="w"> </span>-pa<span class="w"> </span>_build/test/lib/*/ebin<span class="w"> </span>_build/test/lib/openai/test<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>_checkout/examples/audio-http<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-eval<span class="w"> </span><span class="s1">'Result = audio_http_sources:run(), io:format("~p~n", [Result]), ok = application:stop(cowboy), ok = application:stop(openai), halt().'</span>
+</code></pre></div>
+<p>The example closes audio handles, releases its Body and closes the Client and
+fixture listener. No audio or PEM file is written; only the compiled example
+BEAM remains in <code>_checkout/examples/audio-http</code>. These are local integration
+results; native microphone/speaker and cloud E2E remain separate.</p>
+<h3 id="embeddings">embeddings</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/embeddings.erl">embeddings.erl</a> · Embed two short inputs and check the vector dimensions. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/embeddings.erl"</span><span class="p">).</span>
+<span class="nn">embeddings</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="image_understanding">image_understanding</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/image_understanding.erl">image_understanding.erl</a> · Describe the PNG produced by picture:run/0. Requires OPENAI_API_KEY and access to the selected model or resource. Generate picture.png with picture first. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/image_understanding.erl"</span><span class="p">).</span>
+<span class="nn">image_understanding</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="synthesize">synthesize</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/synthesize.erl">synthesize.erl</a> · Create a short AI-generated WAV sample for transcription. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/synthesize.erl"</span><span class="p">).</span>
+<span class="nn">synthesize</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h3 id="tool_result">tool_result</h3>
+<p><a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/tool_result.erl">tool_result.erl</a> · Return a simulated weather observation for the exact requested call ID. Requires OPENAI_API_KEY and access to the selected model or resource. See the source for recorded output.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">_}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">application</span><span class="p">:</span><span class="nf">ensure_all_started</span><span class="p">(</span><span class="n">openai</span><span class="p">).</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"examples/sdk/tool_result.erl"</span><span class="p">).</span>
+<span class="nn">tool_result</span><span class="p">:</span><span class="nf">run</span><span class="p">().</span>
+</code></pre></div>
+<h2 id="planned-examples">Planned examples</h2>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>Erlang module</th>
+<th>Purpose</th>
+<th>Missing requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/81c165b9793f72bc6d5f1d55ba318b2adde8a27f/examples/browser-use-demo/runner.py">browser-use-demo/runner.py</a></td>
+<td><code>browser_use_demo</code></td>
+<td>Book through a browser UI</td>
+<td>Requires a browser driver and the interactive booking application.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/81c165b9793f72bc6d5f1d55ba318b2adde8a27f/examples/computer-desktop/run.py">computer-desktop/run.py</a></td>
+<td><code>computer_desktop</code></td>
+<td>Control a guest desktop</td>
+<td>Requires an isolated guest and desktop driver.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/81c165b9793f72bc6d5f1d55ba318b2adde8a27f/examples/responses/client_side_video_understanding/__main__.py">responses/client_side_video_understanding/<strong>main</strong>.py</a></td>
+<td><code>client_side_video_understanding</code></td>
+<td>Extract media for analysis</td>
+<td>Requires a source video and local media decoding tools.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-python/blob/81c165b9793f72bc6d5f1d55ba318b2adde8a27f/examples/realtime/push_to_talk_app.py">realtime/push_to_talk_app.py</a></td>
+<td><code>push_to_talk_app</code></td>
+<td>Talk interactively</td>
+<td>Requires microphone, playback driver and interactive terminal UI.</td>
+</tr>
+</tbody>
+</table>
 
 
 

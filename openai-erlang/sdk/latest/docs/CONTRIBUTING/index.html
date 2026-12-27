@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/CONTRIBUTING/">
+        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.2.0/docs/CONTRIBUTING/">
       
       
       
@@ -172,7 +172,7 @@
     GitHub
     <ul class="md-source__facts">
       
-      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.2.0</li>
       
       
       <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
@@ -226,7 +226,7 @@
     GitHub
     <ul class="md-source__facts">
       
-      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.2.0</li>
       
       
       <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
@@ -544,6 +544,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#build-and-verify-hexdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Build and verify HexDocs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#review-and-maintenance" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -658,6 +669,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#build-and-verify-hexdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Build and verify HexDocs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#review-and-maintenance" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -726,8 +748,15 @@ behavioral reference documented in <a href="../../#compatibility">README</a>.</p
 <h2 id="development-checks">Development checks</h2>
 <p>Use Erlang/OTP 27 or later and rebar3. Run commands from the repository root.
 CI checks OTP 27, 28 and 29.</p>
-<p>Format changed Erlang files with <code>rebar3 fmt</code>. The current CI checks are:</p>
-<div class="highlight"><pre><span></span><code>rebar3<span class="w"> </span>fmt<span class="w"> </span>--check
+<p>Unicode filesystem paths require UTF-8 filename mode. If
+<code>file:native_name_encoding/0</code> returns <code>latin1</code>, use <code>+fnu</code> when Unicode paths are
+needed. ASCII paths work without it. If the VM already reports <code>utf8</code>, no extra
+configuration is required. The full test suite includes a Unicode filesystem
+regression, so CI explicitly sets <code>ERL_FLAGS: "+fnu"</code> for the entire job.</p>
+<p>Format changed Erlang files with <code>rebar3 fmt</code>. To run the full checks locally:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Needed for Unicode paths only if the VM otherwise selects latin1.</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ERL_FLAGS</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ERL_FLAGS</span><span class="k">:-</span><span class="si">}</span><span class="s2"> +fnu"</span>
+rebar3<span class="w"> </span>fmt<span class="w"> </span>--check
 rebar3<span class="w"> </span>as<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>check,<span class="w"> </span>ct
 escript<span class="w"> </span>tools/test_inventory.escript
 escript<span class="w"> </span>tools/test_http_comparison.escript
@@ -739,6 +768,16 @@ Markdown, links and static example checks; explain when code checks were not run
 create remote resources. Do not put real credentials or private captures in a
 pull request. Keep local reference checkouts and audit artifacts under the
 ignored <code>_checkout/</code> directory.</p>
+<h2 id="build-and-verify-hexdocs">Build and verify HexDocs</h2>
+<p>From the repository root, use Erlang/OTP 28, Git and rebar3. The ExDoc plugin includes its executable. No separate Elixir installation is needed.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ERL_FLAGS</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ERL_FLAGS</span><span class="k">:-</span><span class="si">}</span><span class="s2"> +fnu"</span>
+escript<span class="w"> </span>tools/hexdocs.escript<span class="w"> </span>prepare
+rebar3<span class="w"> </span>hex<span class="w"> </span>build<span class="w"> </span>docs
+escript<span class="w"> </span>tools/hexdocs.escript<span class="w"> </span>check
+escript<span class="w"> </span>tools/hexdocs.escript<span class="w"> </span>test-checker
+</code></pre></div>
+<p>Open <code>doc/index.html</code> in a browser. The archive is under <code>_build/default/lib/openai/hex/</code>. Preview links use the checkout's HEAD. Leave <code>RELEASE_TAG</code> unset for previews.</p>
+<p>Add new guides to the <a href="../">documentation index</a> and to both <code>extras</code> and <code>groups_for_extras</code> in <a href="../../tools/hexdocs.config">tools/hexdocs.config</a>. Keep the API reference and mapping last. The preparation step writes the generated configuration to <code>_build/hexdocs.config</code>. Only the release workflow publishes the package and documentation.</p>
 <h2 id="review-and-maintenance">Review and maintenance</h2>
 <p>The Scalicon Erlang SDK maintainers review contributions. They may request
 changes or discuss an alternative approach before merging. Not every feature

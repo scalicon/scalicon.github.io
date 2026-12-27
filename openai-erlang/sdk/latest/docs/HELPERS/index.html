@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/HELPERS/">
+        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.2.0/docs/HELPERS/">
       
       
       
@@ -172,7 +172,7 @@
     GitHub
     <ul class="md-source__facts">
       
-      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.2.0</li>
       
       
       <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
@@ -226,7 +226,7 @@
     GitHub
     <ul class="md-source__facts">
       
-      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.2.0</li>
       
       
       <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
@@ -381,10 +381,65 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#websocket-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        WebSocket workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#query-and-tool-builders" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Query and tool builders
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#application-tool-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Application tool workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webhook-unwrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Webhook unwrap
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#shared-rules" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Shared rules
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#embedding-billing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Embedding billing
       </span>
     </span>
   </a>
@@ -523,6 +578,61 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Runnable examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agents workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#provider-client-copies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Provider client copies
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#browser-callback-toolsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Browser callback toolsets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#foreground-responses-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Foreground Responses runner
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#application-audio-capture-and-playback" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Application audio capture and playback
       </span>
     </span>
   </a>
@@ -730,10 +840,65 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#websocket-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        WebSocket workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#query-and-tool-builders" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Query and tool builders
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#application-tool-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Application tool workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webhook-unwrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Webhook unwrap
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#shared-rules" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Shared rules
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#embedding-billing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Embedding billing
       </span>
     </span>
   </a>
@@ -878,6 +1043,61 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#agents-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agents workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#provider-client-copies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Provider client copies
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#browser-callback-toolsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Browser callback toolsets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#foreground-responses-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Foreground Responses runner
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#application-audio-capture-and-playback" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Application audio capture and playback
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -906,6 +1126,11 @@ and Page accessors remain in API.md. A name containing <code>parse</code>, <code
 <code>fold</code> alone does not determine the classification: <code>files:retrieve_content</code>
 performs one direct HTTP operation.</p>
 <ul>
+<li><a href="#websocket-workflows">WebSocket workflows</a></li>
+<li><a href="#query-and-tool-builders">Query and tool builders</a></li>
+<li><a href="#application-tool-workflows">Application tool workflows</a></li>
+<li><a href="#webhook-unwrap">Webhook unwrap</a></li>
+<li><a href="#embedding-billing">Embedding billing</a></li>
 <li><a href="#buffered-structured-parsing">Buffered structured parsing</a></li>
 <li><a href="#responses-sse-streams">Responses SSE streams</a></li>
 <li><a href="#chat-streaming-helpers">Chat streaming helpers</a></li>
@@ -915,7 +1140,360 @@ performs one direct HTTP operation.</p>
 <li><a href="#vector-store-workflows">Vector-store workflows</a></li>
 <li><a href="#iteration-and-lifetime-helpers">Iteration and lifetime helpers</a></li>
 <li><a href="#pure-accumulators">Pure accumulators</a></li>
+<li><a href="#agents-workflows">Agents workflows</a></li>
+<li><a href="#provider-client-copies">Provider client copies</a></li>
+<li><a href="#browser-callback-toolsets">Browser callback toolsets</a></li>
+<li><a href="#foreground-responses-runner">Foreground Responses runner</a></li>
+<li><a href="#application-audio-capture-and-playback">Application audio capture and playback</a></li>
 </ul>
+<h2 id="websocket-workflows">WebSocket workflows</h2>
+<p><code>openai_responses_connection_content_part_buffer</code> and
+<code>openai_beta_responses_connection_content_part_buffer</code> provide <code>create/2</code>,
+<code>append/2</code> and <code>delete/2</code>. Wait for the matching server acknowledgement.
+Pass pre-encoded base64 as a binary or supply <code>{bytes, Binary}</code>,
+<code>{path, Filename}</code> or <code>{io, BinaryFilePid}</code> for local encoding. A borrowed file
+is read from its current position and stays open. File input is synchronous.
+The 1 MiB frame ceiling includes base64 expansion and the JSON envelope.
+Named lanes scope buffer commands. An outstanding unscoped steering reply
+can temporarily prevent a default-lane create with <code>busy</code>.</p>
+<p>The <a href="../API/#typed-websocket-protocols">typed connections</a> perform the actual WSS
+operations. Helpers add explicit lifecycle/projection; they make no extra HTTP
+requests, run no tools/devices and never replay an attempted frame.</p>
+<table>
+<thead>
+<tr>
+<th>Helper</th>
+<th>Purpose / result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai_realtime_connection_manager:new/2,open/1</code> and the matching Responses, Beta Responses, Live, forks, sideband and realtime translations manager modules</td>
+<td><code>{ok, Manager}</code> snapshots valid options without I/O; <code>{ok, Connection}</code> opens and flushes known never-attempted frames FIFO. The creator owns entry/reads.</td>
+</tr>
+<tr>
+<td>Manager <code>send/2,send_raw/2,on/3,off/3,once/3</code></td>
+<td>Queue messages/register callbacks before entry; after entry use the same Connection actor. The deferred queue holds at most 8 frames, including the active flush frame; empty frames count. Count/byte overflow is <code>capacity_exceeded</code>; a rejected frame is not queued.</td>
+</tr>
+<tr>
+<td>Manager <code>unsent_frames/1,close/1</code></td>
+<td>Inspect immutable pending frames without I/O; explicit close confirms owned transport cleanup, leaving Client open.</td>
+</tr>
+<tr>
+<td><code>openai_websocket_error:unsent_frames/1,unsent_messages/1</code></td>
+<td>Explicit recovery from Error maps. Frames retain text/binary kind; messages include text and decodable UTF-8 binary, omitting opaque binary. Attempted frames are separately <code>unknown_frames</code>, never replay instructions.</td>
+</tr>
+<tr>
+<td><code>openai_responses_ws_accumulator:new/0,add_event/2,reset/1</code></td>
+<td>Pure caller-threaded progress. <code>add_event/2</code> returns <code>{ok, NewState}</code> or <code>{error, Error, NewState}</code> so sticky terminal/protocol errors are retained without mutable objects.</td>
+</tr>
+<tr>
+<td>Accumulator <code>snapshot/1,detailed_snapshot/1,get_final_response/1</code></td>
+<td>Immutable selected/rich projection and exact terminal Response. Failed/incomplete are final values; absence of a terminal is <code>response_not_completed</code>. No socket reads.</td>
+</tr>
+<tr>
+<td><code>openai_responses_ws_session:new/2,lane/1,2,close/1</code></td>
+<td>Claim one stable Responses Connection and route buffered events. <code>lane/1</code> returns the initial default lane; <code>lane/2</code> reserves a unique named lane. Session close owns physical cleanup.</td>
+</tr>
+<tr>
+<td><code>openai_responses_ws_lane:send/2,recv/1,2,get_final_response/1,2,close/1</code></td>
+<td>A routed pull consumer; final drains with one receive budget, in milliseconds/null. Lane close detaches only that lane.</td>
+</tr>
+<tr>
+<td><code>openai_realtime_translation:new/1,send/2,recv/1,2,close/1</code></td>
+<td>Wrap an open translation Connection. Send <code>session.close</code> once, then keep trailing output until a valid <code>session.closed</code>. Duplicate finish is harmless; later input fails. Uncertain writes close without replay.</td>
+</tr>
+<tr>
+<td><code>openai_transcript_grouper:new/0,1,push/2,on/3,off/3,once/3,close/1</code></td>
+<td>Session-local display segments from public Live transcript events; no lossless transcript, VAD or playback claim. Duplicate/empty/unrelated events do not reset inactivity.</td>
+</tr>
+</tbody>
+</table>
+<p>Pinned Python value classes map to immutable Erlang values, without constructors
+or network handles of their own:</p>
+<table>
+<thead>
+<tr>
+<th>Python value</th>
+<th>Erlang representation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TranscriptSegment</code></td>
+<td>Binary-key map: <code>id</code>, nullable <code>previous_id</code>, <code>speaker</code> (<code>&lt;&lt;"user"&gt;&gt;</code> or <code>&lt;&lt;"assistant"&gt;&gt;</code>), <code>text</code>, integer <code>start_ms</code> and <code>end_ms</code>.</td>
+</tr>
+<tr>
+<td><code>TranscriptSegmentCloseReason</code></td>
+<td>Binary <code>&lt;&lt;"speaker_change"&gt;&gt;</code>, <code>&lt;&lt;"inactivity"&gt;&gt;</code>, <code>&lt;&lt;"timestamp_reset"&gt;&gt;</code>, <code>&lt;&lt;"session_closed"&gt;&gt;</code> or <code>&lt;&lt;"manual"&gt;&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>TranscriptSegmentClosedEvent</code></td>
+<td>Binary-key map containing <code>segment</code> and <code>reason</code>.</td>
+</tr>
+<tr>
+<td><code>ResponsesWebSocketOutput</code></td>
+<td>Atom-key map: <code>output_index</code>, nullable <code>item_id</code>/<code>type</code>/<code>name</code>/<code>call_id</code>, binary <code>arguments</code>/<code>input</code>, and <code>text</code> as ordered <code>{ContentIndex, Text}</code> pairs.</td>
+</tr>
+<tr>
+<td><code>ResponsesWebSocketSnapshot</code></td>
+<td>Atom-key map: nullable <code>stream_id</code>/<code>response_id</code>/<code>terminal_type</code>, ordered <code>output</code> list, and computed binary <code>output_text</code>.</td>
+</tr>
+<tr>
+<td><code>ResponsesWebSocketLimits</code></td>
+<td>The five positive atom-key budgets below, plus nullable <code>max_response_bytes</code>; configuration creates no buffers in advance.</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Session</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses_ws_session</span><span class="p">:</span><span class="nf">new</span><span class="p">(</span><span class="nv">Connection</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
+<span class="w">    </span><span class="n">limits</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">max_lanes</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">        </span><span class="n">max_events_per_lane</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span>
+<span class="w">        </span><span class="n">max_events</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span>
+<span class="w">        </span><span class="n">max_bytes_per_lane</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">65536</span><span class="p">,</span>
+<span class="w">        </span><span class="n">max_bytes</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">131072</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}),</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Lane</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses_ws_session</span><span class="p">:</span><span class="nf">lane</span><span class="p">(</span><span class="nv">Session</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"answer"</span><span class="o">&gt;&gt;</span><span class="p">),</span>
+<span class="k">try</span>
+<span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses_ws_lane</span><span class="p">:</span><span class="nb">send</span><span class="p">(</span><span class="nv">Lane</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">type</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"response.create"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.4-mini"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">,</span>
+<span class="w">        </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Reply briefly."</span><span class="o">&gt;&gt;</span>
+<span class="w">    </span><span class="p">}),</span>
+<span class="w">    </span><span class="nn">openai_responses_ws_lane</span><span class="p">:</span><span class="nf">get_final_response</span><span class="p">(</span><span class="nv">Lane</span><span class="p">,</span><span class="w"> </span><span class="mi">15000</span><span class="p">)</span>
+<span class="k">after</span>
+<span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses_ws_session</span><span class="p">:</span><span class="nf">close</span><span class="p">(</span><span class="nv">Session</span><span class="p">)</span>
+<span class="k">end</span><span class="p">.</span>
+</code></pre></div>
+<p>The five positive limits are required application budgets, not server defaults.
+<code>max_response_bytes</code> defaults to <code>null</code>; <code>isolate_lane_overflow</code> defaults to
+<code>false</code>. Byte accounting uses received complete-message bytes before parsing,
+not VM overhead. Default overflow ends the session; opt-in isolation fails a
+lane and relieves global pressure by the largest pre-existing backlog, ties in
+registration order. Unknown stream IDs remain visible on the default lane without
+changing its accumulator. IDs/capacity stay reserved after detach until recovery.
+No state/command is restored on recovery; sends pin the physical socket across
+serialization. Raw Connection reads/dispatch cannot compete with the session.
+Use one active consumer per lane; a waiting competing pull returns <code>busy</code>.
+Timeout/death removes its waiter without consuming later events.
+Local send-admission rejection preserves a lane's cached final and does not
+reserve a create; admitted writes keep the existing known/unknown recovery
+boundary. See the <a href="../CONTRACTS/#raw-realtime-websockets">queue/admission contract</a>.
+JSON-native default-lane values remain visible, including the explicit
+<a href="../CONTRACTS/#raw-realtime-websockets">null adaptation</a> from pinned Python.</p>
+<p>Accumulator state binds lane/response identity, retires replaced item IDs, keeps
+unknown fields, rich reasoning/code/shell progress and sparse indexed parts.
+It never executes those projected commands. A full terminal output list replaces
+progress, including <code>[]</code>; omitted/null output retains progress while the exact
+server final remains independently available. Reset starts a new caller-owned
+state. Session final accumulation instead reuses the existing compatible SSE
+final-item mechanism, accepting failed/incomplete terminals. Previously returned
+Response/snapshot values remain usable after helper close.</p>
+<p>The transcript grouper defaults are 500ms turn separation, 2000ms assistant
+silence, 1000ms maximum backchannel duration and 2000ms backchannel isolation;
+<code>additional_acknowledgments</code> defaults to <code>[]</code>. Null timing options inherit the
+pinned defaults; finite values from 0 through 2147483647ms are accepted. Set the
+backchannel duration to zero to disable suppression. Events deduplicate by ID,
+timestamps must be nonnegative safe integers, overlap batches wait up to 50ms,
+and timestamp resets finalize existing segments. Callback names are
+<code>'segment.updated'</code> and <code>'segment.closed'</code>; snapshots have binary JSON keys and
+local IDs, unrelated to remote conversation items. Ordinary callbacks run in the
+push/close caller; a timer callback runs in a bounded owned dispatcher. All are
+serialized outside the state owner. Exceptions return <code>callback_failed</code>; timer
+exceptions notify the creator as <code>{openai_transcript_error, Grouper, Error}</code>.
+Close cancels timers and drains already-running/reentrant callbacks; creator
+death cleans the owner/timer/owned dispatcher, without closing any transport.
+These result/error/thread mappings are Erlang-specific; grouping and handler
+ordering follow pinned sync/async behavior. Caller termination can interrupt
+caller-executed callbacks; creator death closes the grouper rather than applying
+Python's <code>asyncio.shield</code> to callback delivery. Local fixtures do not establish
+service or device E2E coverage.</p>
+<h2 id="query-and-tool-builders">Query and tool builders</h2>
+<p>These are local operations: no HTTP, retries, polling, processes or remote
+resources are created.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Query</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_query</span><span class="p">:</span><span class="nf">stringify</span><span class="p">(</span>
+<span class="w">    </span><span class="p">#{</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"tags"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span><span class="o">&lt;&lt;</span><span class="s">"first"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"second"</span><span class="o">&gt;&gt;</span><span class="p">],</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"filter"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"active"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">true</span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">array_format</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">repeat</span><span class="p">,</span>
+<span class="w">        </span><span class="n">nested_format</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">brackets</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">),</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">ParsedQuery</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_query</span><span class="p">:</span><span class="nf">parse</span><span class="p">(</span><span class="nv">Query</span><span class="p">).</span>
+</code></pre></div>
+<p><code>openai_query:stringify/1,2</code> returns <code>{ok, Binary}</code>;
+<code>openai_query:stringify_items/1,2</code> returns <code>{ok, [{BinaryKey, BinaryValue}]}</code>.
+Array formats are <code>repeat</code> (default), <code>comma</code>, <code>indices</code> and <code>brackets</code>; nested
+formats are <code>brackets</code> (default) and <code>dots</code>. Maps are ordered by Erlang key order,
+not Python insertion order. Null/undefined/omit values are omitted; false, zero
+and empty strings are retained when encoding. Parsing returns lists of nonempty
+values per decoded key, discarding blank values and bare flags like the pinned
+query helper. Comma arrays accept scalar items; invalid UTF-8, unsupported formats
+and unsupported values return <code>invalid_argument</code>. Existing resource methods keep
+their own query encoding; these helpers do not change those defaults.</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Result / intentional mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai_tools:chat_function(Descriptor)</code> and <code>/2</code> with options</td>
+<td><code>{ok, ToolMap}</code> with a nested function definition; default <code>strict =&gt; true</code>.</td>
+</tr>
+<tr>
+<td><code>openai_tools:response_function(Descriptor)</code> and <code>/2</code></td>
+<td><code>{ok, ToolMap}</code> with a flat function definition; optional boolean <code>defer_loading</code>.</td>
+</tr>
+<tr>
+<td><code>openai_tools:agent_function(Descriptor, Handler)</code> and <code>/3</code></td>
+<td><code>{ok, AgentTool}</code> for explicit registration with existing Agents helpers. The parameters must resolve to an object schema; no strict-schema rewrite is performed.</td>
+</tr>
+<tr>
+<td><code>openai_tools:text_format(Descriptor)</code></td>
+<td><code>{ok, Descriptor}</code> after validating the explicit descriptor.</td>
+</tr>
+</tbody>
+</table>
+<p>A descriptor contains a binary <code>name</code>, JSON <code>schema</code> map and application
+<code>parse =&gt; fun(Bytes) -&gt; {ok, ParsedValue} end</code>. Optional <code>description</code> is binary;
+Chat/Responses builders also accept boolean <code>strict</code>. Agent builders accept
+description/deferral, not <code>strict</code>. The application supplies schema and parser:
+these are explicit Erlang interfaces, not Python model reflection. Building a
+tool does not execute it. Ordinary Responses/Chat never run handlers automatically.
+Local object-schema references decode JSON Pointer <code>~1</code> and <code>~0</code> segments;
+missing, malformed and cyclic targets return <code>invalid_argument</code>.</p>
+<h2 id="application-tool-workflows">Application tool workflows</h2>
+<p>These helpers use the existing Client context and borrowed application
+callbacks. They do not provide a browser, computer device, shell, OS process or
+native backend. Constructor and local fixture checks are not external backend
+or model live verification.</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Result / basic operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai_decisions_runner:new(Client, Definition)</code></td>
+<td><code>{ok, Runner}</code>; Definition requires zero-argument <code>observe</code> and one-argument <code>candidates</code>, with optional one-argument <code>verify</code>. No HTTP.</td>
+</tr>
+<tr>
+<td><code>openai_decisions_runner:run(Runner, #{model =&gt; &lt;&lt;"model-id"&gt;&gt;, input =&gt; &lt;&lt;"Complete the task"&gt;&gt;}, Options)</code></td>
+<td><code>{ok, Result}</code> with <code>status</code>, immutable <code>decisions</code>, attempted/completed candidate IDs. Uses <code>openai_decisions:create/2,3</code> when an actual selection is needed.</td>
+</tr>
+<tr>
+<td><code>openai_decisions_runner:close(Runner)</code></td>
+<td><code>{ok, #{status =&gt; closed \| draining}}</code>; local only.</td>
+</tr>
+<tr>
+<td><code>openai_computer_tools:new(Client, #{driver =&gt; Driver})</code></td>
+<td><code>{ok, Toolset}</code>; Driver supplies click/double_click/drag/keypress/move/scroll/type/wait callbacks of arity one and a screenshot callback of arity zero. No backend is discovered or opened.</td>
+</tr>
+<tr>
+<td><code>openai_computer_tools:execute(Toolset, ComputerCall, Options)</code></td>
+<td><code>{ok, FunctionOutputMap}</code> after explicit application approvals and callbacks; no HTTP. A selector <code>#{response =&gt; Response, call_id =&gt; &lt;&lt;"call-id"&gt;&gt;}</code> selects the original call from an immutable Response.</td>
+</tr>
+<tr>
+<td><code>openai_computer_tools:run(Toolset, Params, Options)</code></td>
+<td><code>{ok, FinalResponse}</code>; a foreground, nonstreaming Responses loop sending the complete accumulated history and explicit tool outputs.</td>
+</tr>
+<tr>
+<td><code>openai_computer_tools:close(Toolset)</code></td>
+<td><code>{ok, #{status =&gt; closed \| draining}}</code>; never closes the borrowed driver.</td>
+</tr>
+</tbody>
+</table>
+<p>For a Decisions runner, each candidate contains binary <code>id</code> and <code>description</code>,
+and either <code>done =&gt; true</code> or a zero-argument <code>execute</code> callback. Exactly one done
+candidate is required. A sole done candidate needs no model request. Verification
+uses a fresh observation; false verification of a sole done candidate fails.
+Default <code>max_steps</code> is 20; exhaustion, cancellation, invalid callback data and
+action failures stop the loop. <code>cancelled</code> is a zero-argument predicate;
+<code>request_options</code> applies existing HTTP options, without raw/Body result modes.
+<code>on_diagnostic/1</code> observes request, selection, action, verification and step-limit
+stages. Token usage is projected to validated numeric counts; callback state and
+private exception values are excluded.
+The exported <code>openai_tool_diagnostics:event()</code> and
+<code>openai_tool_diagnostics:observer()</code> types describe detached snapshots; they
+introduce no HTTP endpoint or callback registry.</p>
+<p>Computer execution validates call/action structure, invokes explicitly supplied
+<code>approve_safety_checks</code> and <code>before_action</code> predicates where required, then obtains
+a final screenshot after the action batch. Driver callbacks run synchronously in
+the calling application process. A Response selector is resolved once; safety
+approval receives the selected validated computer call, just as for a direct call.
+A screenshot supplies a computer_screenshot JSON
+map with a nonempty image URL or File ID; the SDK does not capture a device itself.
+<code>max_steps</code> defaults to 20. <code>cancelled</code>, <code>before_action</code>, <code>approve_safety_checks</code>,
+<code>on_diagnostic</code> and normal-mode <code>request_options</code> are explicit options. Diagnostic
+events cover approval, action and final screenshot outcomes. Background, streaming, conversation
+and previous_response_id workflows are not supported by this loop.</p>
+<p>There is no workflow retry, hidden overall deadline or remote rollback. Each
+underlying HTTP operation still uses its configured HTTP retry/timeout policy;
+set <code>max_retries =&gt; 0</code> when no HTTP repeats are wanted. An effective caller
+Idempotency-Key is rotated between logical steps, not between HTTP retries.
+Failures retain attempted/completed/unknown IDs and partial immutable Responses,
+without private callback exception data. Remote objects, if requested by the
+payload, remain application-owned and require explicit resource deletion.</p>
+<p>One operation is admitted per handle: concurrent run/execute returns <code>busy</code>.
+Each helper accepts only its own opaque handle kind. Passing a Decisions Runner
+to computer helpers, or a computer Toolset to Decisions helpers, returns
+<code>invalid_argument</code> before admission or close, without callbacks, HTTP or changes
+to the other handle's stored data, active operation or monitors.
+Close prevents new operations, returning <code>draining</code> while admitted work completes;
+it does not cancel that work or close a borrowed driver. Repeated close is
+idempotent while the context exists. Closed idle records, completed draining
+records and records whose active owner died are removed, together with their
+monitor index entries; no closed-handle tombstones accumulate. A well-shaped
+absent handle is treated as stale/closed: run/execute returns <code>closed</code>, and close
+returns <code>{ok, #{status =&gt; closed}}</code>. A mismatched live handle is invalid. Once
+the Client context itself is gone, handle operations return the safe <code>closed</code>
+error rather than a new cleanup confirmation.</p>
+<p>Client close terminates owned HTTP work but does not forcibly interrupt an
+application callback already running. After that callback returns, Client status
+gates the next action, observation, screenshot and HTTP request. Errors preserve
+partial Responses and attempted/completed/unknown IDs. This differs from closing
+the Toolset/Runner itself, whose admitted work still drains. The SDK cannot
+certify cleanup of application-owned devices. Returned immutable results survive close.
+Browser tools and the general Responses runner/pull cursor are still unfinished;
+these helpers do not substitute for those contracts.</p>
+<h2 id="webhook-unwrap">Webhook unwrap</h2>
+<p><code>openai_webhooks:unwrap(Client, OriginalBytes, Headers)</code> and <code>/4</code> with
+<code>#{secret =&gt; Secret}</code> verify the original signed UTF-8 bytes <strong>before</strong> JSON
+parsing. They return <code>{ok, Response}</code> or a safe error. No HTTP requests, callbacks,
+polling, retries, additional processes or remote resources are involved.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Event</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_webhooks</span><span class="p">:</span><span class="nf">unwrap</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="nv">OriginalBytes</span><span class="p">,</span><span class="w"> </span><span class="nv">IncomingHeaders</span><span class="p">),</span>
+<span class="nn">openai_response</span><span class="p">:</span><span class="nf">to_map</span><span class="p">(</span><span class="nv">Event</span><span class="p">).</span>
+</code></pre></div>
+<p>The receiver supplies the untouched body and ordered header pairs. The only unwrap
+option is <code>secret</code>; absent/null/undefined inherits the Client snapshot, and an
+explicit binary overrides it. There is no tolerance override here; the existing
+<code>openai_webhooks:verify_signature/4</code> separately supports tolerance in seconds.
+Invalid signatures retain the verifier's safe errors and take precedence over
+malformed JSON. Signed malformed JSON returns <code>invalid_response</code>, intentionally
+mapping Python's JSON decoding exception to an SDK error tuple.</p>
+<p>Response is immutable, needs no close, retains the original bytes via
+<code>openai_response:body/1</code>, and remains usable after Client close. Its metadata has
+undefined status/request_id and empty HTTP response headers: an inbound event is
+not an outbound API response. Repeating unwrap does local verification/parsing,
+not an HTTP request or a shared cache. Do not call the raw-response parser on this
+already-parsed Response. The local helper also works after Client close.</p>
+<p>The pinned event model union preserves extras, including passive events from
+deprecated producers. Event support is independent of HTTP availability. Unknown
+events and JSON values follow pinned construction behavior without strict Pydantic
+validation or automatic tool execution. Webhook receiver hosting and persistent
+event-ID deduplication are application responsibilities, not provided helpers.
+For a signed non-object JSON value, <code>openai_response:to_map/1</code> returns that value
+(including false, zero, empty or null). Python can return the bare scalar/list;
+Erlang keeps it inside the agreed immutable Response, with its original bytes.</p>
 <h2 id="shared-rules">Shared rules</h2>
 <p>Examples require a started <code>openai</code> application and an open <code>Client</code>
 created as shown in <a href="../API/#openainew1">Client setup</a>. <code>Params</code> means a
@@ -923,7 +1501,7 @@ caller-supplied valid parameter map for that method; IDs must name accessible
 resources, paths must exist, and download directories must already exist.
 Examples are independent, not one sequence to run against the same objects.
 They can create chargeable remote resources; local cleanup never implies
-remote deletion. No examples execute tools automatically.</p>
+remote deletion. Tools execute only when the application explicitly registers handlers.</p>
 <p>Helpers return safe <code>{error, openai:error()}</code> tuples for SDK failures unless
 otherwise stated. Application iteration callback exceptions propagate when
 cleanup succeeds; Body cleanup failure has the exception behavior described
@@ -944,7 +1522,35 @@ workflows, iteration helpers and accumulators separately from direct operations
 and common SDK primitives. The pinned Python SDK is an external
 behavioral reference, not an Erlang runtime dependency. Implementation,
 local/reference coverage and positive live coverage are distinct.</p>
+<h2 id="embedding-billing">Embedding billing</h2>
+<p><code>openai_embedding_billing:new(Model)</code> creates a private owner-local pool.
+Use <code>bind(Pool, Client, #{key_alias =&gt; Alias})</code> with a fixed API key, verified
+organization and project, the standard OpenAI endpoint, redirects disabled
+and no transport hooks or custom headers. Only supply <code>verified_funding_source</code>
+and <code>verified_organization_name</code> after independent verification. Never use a
+credential as an alias. Both constructors return <code>{ok, Handle}</code>.</p>
+<p>Each worker holds its own borrowed Client. Matching bindings share billing state.
+The pool retains neither workers nor pending issues. Keep the original worker
+and issue together until confirmation. Repeated ambiguous denials with the
+same worker, scope generation and code share an opaque confirmation token.
+Changing a scope invalidates its outstanding confirmations. Replacing a
+binding invalidates its previous workers and their confirmations.</p>
+<p><code>create(Worker, #{input =&gt; Input, timeout_ms =&gt; Timeout})</code> sends at most one
+request. A <code>{paused, Issue}</code> result requires application handling. Confirm
+an ambiguous denial with <code>confirm_issue(Worker, Issue)</code> only after checking
+its scope. Read <code>{ok, States}</code> from <code>snapshot(Worker)</code> before verifying a
+billing change, then use <code>confirm_change(Worker, Before)</code>. A current pause may
+be supplied as <code>probe</code> for one unsent job. Reconcile uncertain outcomes before
+resubmission. <code>close(Pool)</code> removes local state and leaves borrowed Clients open.</p>
 <h2 id="buffered-structured-parsing">Buffered structured parsing</h2>
+<p>Responses parsing and streaming apply developer <code>additional_tools</code> and
+<code>configuration_update.tools</code> history to parser selection. A replacement
+clears active tools while retaining definitions for later references, including
+namespace members. Explicit <code>extra_body</code> input or tools take precedence.
+A stream stops using a text parser after a different format replaces it.
+The Computer and Responses runners do not execute dynamic tool updates.
+The service may reject tool updates when the organization lacks access.
+This also applies to input token counting.</p>
 <table>
 <thead>
 <tr>
@@ -992,10 +1598,19 @@ inference or hidden JSON-type conversion is installed.</p>
 <span class="w">        </span><span class="p">_</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="n">invalid</span><span class="p">}</span>
 <span class="w">    </span><span class="k">end</span>
 <span class="k">end</span><span class="p">,</span>
-<span class="nv">TextFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">#{</span><span class="n">name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"flag"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">schema</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">Schema</span><span class="p">,</span><span class="w"> </span><span class="n">parse</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">Validate</span><span class="p">},</span>
+<span class="nv">TextFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">#{</span>
+<span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"flag"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">schema</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">Schema</span><span class="p">,</span>
+<span class="w">    </span><span class="n">parse</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">Validate</span>
+<span class="p">},</span>
 <span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Response</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">parse</span><span class="p">(</span>
 <span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
-<span class="w">    </span><span class="p">#{</span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-6-luna"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Return ok=true."</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">text_format</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">TextFormat</span><span class="p">}</span>
+<span class="w">    </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-6-luna"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Return ok=true."</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">,</span>
+<span class="w">        </span><span class="n">text_format</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">TextFormat</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">),</span>
 <span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">values</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="nv">Values</span><span class="p">}}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">parsed</span><span class="p">(</span><span class="nv">Response</span><span class="p">).</span>
 <span class="c">%% Example Values: [{[&lt;&lt;"output"&gt;&gt;,0,&lt;&lt;"content"&gt;&gt;,0,&lt;&lt;"text"&gt;&gt;],</span>
@@ -1020,10 +1635,13 @@ invalid or truncated sequences also return <code>validator_failed</code> and are
 Paths use binary keys/zero-based array positions identifying original text or
 arguments. Derived false/0/empty/null values are retained. <code>to_map</code>/<code>to_json</code>
 retain original server extras, not injected parsed members.</p>
-<p><strong>New parsed-raw differs from older raw methods:</strong> <code>{raw, parsed_responses}</code> or
+<p><strong>Parsed raw responses:</strong> <code>{raw, parsed_responses}</code> or
 <code>{raw, parsed_chat_completion}</code> returns Body with fully buffered bytes and lazy
 validation. Chat also has <code>{body, parsed_chat_completion}</code> for lazy HTTP reading.
-There is no <code>openai_responses:parse/2,3</code> Body wrapper or typed SSE parse helper.</p>
+<code>openai_responses:parse/2,3</code> has no lazy HTTP Body mode. For typed SSE,
+use <code>openai_responses:stream/2</code> with <code>text_format</code>. In the following example,
+<code>Params</code> is the same map of model, input, storage and format options passed to
+<code>openai_responses:parse/2</code> above.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">ParsedRawBody</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">parse</span><span class="p">(</span>
 <span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
 <span class="w">    </span><span class="nv">Params</span><span class="p">,</span>
@@ -1046,7 +1664,7 @@ The <code>raw_bytes</code> and <code>decoded_bytes</code> keys in the request <c
 and to parsed-raw selected by the exact <code>true</code> raw header, including gzip bodies.
 Invalid limits return <code>invalid_argument</code> before credential callbacks or HTTP.
 See <a href="../CONTRACTS/#structured-parsing">contracts</a> and the
-<a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/structured_parse.erl">runnable example</a>.</p>
+<a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/structured_parse.erl">runnable example</a>.</p>
 <h2 id="responses-sse-streams">Responses SSE streams</h2>
 <p><code>openai_responses:stream(Client, Params)</code> and <code>stream(Client, Params, Options)</code>
 return <code>{ok, openai_stream:stream()} | {error, openai:error()}</code>. This call opens
@@ -1059,7 +1677,11 @@ with <code>response_id</code>. The helper filters its cursor locally after accum
 ordinary streaming <code>retrieve</code> sends <code>starting_after</code> to the server. Neither reconnects.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Stream</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">stream</span><span class="p">(</span>
 <span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
-<span class="w">    </span><span class="p">#{</span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-6-luna"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Reply briefly."</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">}</span>
+<span class="w">    </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-6-luna"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Reply briefly."</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">),</span>
 <span class="k">try</span>
 <span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nn">openai_responses_stream</span><span class="p">:</span><span class="nf">get_final_response</span><span class="p">(</span><span class="nv">Stream</span><span class="p">)</span><span class="w"> </span><span class="k">of</span>
@@ -1117,8 +1739,8 @@ not a generic unknown-event filter.</p>
 <code>stream_limits</code> optionally sets nonnegative <code>line_bytes</code>, <code>event_bytes</code>,
 <code>snapshot_bytes</code> or <code>null</code>, with no default byte cap. See
 <a href="../CONTRACTS/#event-streams">stream contracts</a> for limits, errors and lifecycle.
-Python counterparts: <a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/_streaming.py">raw Stream</a>,
-<a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/lib/streaming/responses/_responses.py">Responses stream/state</a>.</p>
+Python counterparts: <a href="https://github.com/openai/openai-python/blob/81c165b9793f72bc6d5f1d55ba318b2adde8a27f/src/openai/_streaming.py">raw Stream</a>,
+<a href="https://github.com/openai/openai-python/blob/81c165b9793f72bc6d5f1d55ba318b2adde8a27f/src/openai/lib/streaming/responses/_responses.py">Responses stream/state</a>.</p>
 <h3 id="typed-text-format">Typed text format</h3>
 <p>The application validates the decoded value; supplying a schema alone does not
 install a validator.</p>
@@ -1155,11 +1777,17 @@ install a validator.</p>
 <span class="k">end</span><span class="p">.</span>
 </code></pre></div>
 <h3 id="streaming-retrieve">Streaming retrieve</h3>
-<p>Use an accessible stored Response ID. This helper accumulates first, then
-filters events locally; it still needs the original lifecycle events.</p>
+<p>Use the ID of a background response created with streaming and storage enabled.
+This helper accumulates events before filtering them locally. It needs the
+original lifecycle events. A successful connection does not guarantee a
+complete response. Check both return values for errors, including
+<code>response_not_completed</code>, before using the result.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Stream</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">stream</span><span class="p">(</span>
 <span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
-<span class="w">    </span><span class="p">#{</span><span class="n">response_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">StoredID</span><span class="p">,</span><span class="w"> </span><span class="n">starting_after</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">}</span>
+<span class="w">    </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">response_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nv">StoredID</span><span class="p">,</span>
+<span class="w">        </span><span class="n">starting_after</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">),</span>
 <span class="k">try</span>
 <span class="w">    </span><span class="nv">NextEvent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_stream</span><span class="p">:</span><span class="nf">next</span><span class="p">(</span><span class="nv">Stream</span><span class="p">),</span>
@@ -1272,7 +1900,10 @@ than assuming indexing succeeded. It does not create or delete a File.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">File</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_files</span><span class="p">:</span><span class="nf">wait_for_processing</span><span class="p">(</span>
 <span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
 <span class="w">    </span><span class="nv">FileID</span><span class="p">,</span>
-<span class="w">    </span><span class="p">#{</span><span class="n">poll_interval_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span><span class="w"> </span><span class="n">max_wait_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1800000</span><span class="p">}</span>
+<span class="w">    </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">poll_interval_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span>
+<span class="w">        </span><span class="n">max_wait_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1800000</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">),</span>
 <span class="nv">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">maps</span><span class="p">:</span><span class="nb">get</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"status"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="nn">openai_response</span><span class="p">:</span><span class="nf">to_map</span><span class="p">(</span><span class="nv">File</span><span class="p">)).</span>
 </code></pre></div>
@@ -1282,7 +1913,7 @@ returns immediately. Otherwise the helper waits, retrieves, then checks elapsed
 time; this is not an added HTTP deadline. Exhaustion returns <code>timeout</code> with
 <code>phase =&gt; file_processing</code>. Client close interrupts waiting. See
 <a href="../CONTRACTS/#resource-specific-behavior">polling and binary details</a>.
-Counterpart: pinned <a href="https://github.com/openai/openai-python/blob/311924f055110122991cc23b988a1836793551a1/src/openai/resources/files.py">Files</a>.</p>
+Counterpart: pinned <a href="https://github.com/openai/openai-python/blob/81c165b9793f72bc6d5f1d55ba318b2adde8a27f/src/openai/resources/files.py">Files</a>.</p>
 <p>Both options accept nonnegative integers only; this helper has no per-request
 raw/Body or HTTP-extra options. After a nonterminal initial result it sleeps,
 retrieves, checks retrieval errors, then elapsed time, then the new status.
@@ -1317,7 +1948,7 @@ The finite source forms here are bytes, <code>{path, Path}</code> (eager snapsho
 Binary source requires filename and bytes; <code>{file,Path}</code> infers basename/stat size,
 explicit metadata wins. The helper does not retry the whole workflow or automatically
 cancel a remote Upload. For explicit finally cleanup of IDs, use the low-level
-methods as in <a href="https://github.com/scalicon/openai-erlang/blob/0.1.0/examples/uploads_chunked.erl">uploads_chunked.erl</a>.
+methods as in <a href="https://github.com/scalicon/openai-erlang/blob/0.2.0/examples/sdk/uploads_chunked.erl">uploads_chunked.erl</a>.
 Completed Upload contains a File; delete that File separately when no longer needed.</p>
 <p>Explicit <code>response_mode</code> is rejected by this helper. Request extras and
 timeout/retry overrides apply to each request; a legacy raw header is parsed
@@ -1408,7 +2039,10 @@ The batch maximum is an Erlang extension.</p>
 <span class="w">        </span><span class="n">files</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[{</span><span class="o">&lt;&lt;</span><span class="s">"a.txt"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"a"</span><span class="o">&gt;&gt;</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="o">&lt;&lt;</span><span class="s">"b.txt"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"b"</span><span class="o">&gt;&gt;</span><span class="p">}],</span>
 <span class="w">        </span><span class="n">file_ids</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span><span class="o">&lt;&lt;</span><span class="s">"already_uploaded"</span><span class="o">&gt;&gt;</span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="p">#{</span><span class="n">max_concurrency</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">max_wait_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5000</span><span class="p">}</span>
+<span class="w">    </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">max_concurrency</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">        </span><span class="n">max_wait_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5000</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">).</span>
 </code></pre></div>
 <p>Uploads use purpose <code>assistants</code>; the caller owns every created remote File.
@@ -1566,11 +2200,403 @@ and <a href="#chat-streaming-helpers">Chat helpers</a> for parser/validator beha
 ownership or local cleanup and cannot prove transport EOF, metadata or live
 completion. Preserve each returned state; do not use it as a second live cursor.</p>
 <h2 id="runnable-examples">Runnable examples</h2>
-<p>See <a href="../../examples/">example commands</a> for structured_parse,
-responses_stream, chat_completions_stream, pagination, http_body,
-uploads_chunked and vector_stores. Controlled fixtures and pinned comparisons
-are local evidence, not live E2E. Service availability and existing live gaps
-remain recorded separately; a live NOT RUN does not mean unimplemented.</p>
+<p>With an OpenAI API key, try <a href="../../examples/#responses_streaming">streaming a structured answer</a>, <a href="../../examples/#tool_result">returning a tool result</a> or <a href="../../examples/#responses_websocket">continuing a conversation over WebSocket</a>.</p>
+<p>The <a href="../../examples/#local-example-catalogue">local SDK recipes</a> cover <a href="../../examples/#buffered-structured-parsing">structured parsing</a>, <a href="../../examples/#responses-sse">Responses SSE</a>, <a href="../../examples/#chat-completions">Chat streams</a>, <a href="../../examples/#pagination">pagination</a>, <a href="../../examples/#lazy-http-body">lazy bodies</a>, <a href="../../examples/#media-resources">chunked uploads</a> and <a href="../../examples/#vector-stores">vector stores</a>. These fixtures run without cloud credentials.</p>
+<h2 id="agents-workflows">Agents workflows</h2>
+<p>These helpers use the resource methods in the
+<a href="../API/#agents-chatkit-and-beta-responses">API catalogue</a> and the existing
+Client, HTTP, multipart, Page, Body and Stream mechanisms.</p>
+<table>
+<thead>
+<tr>
+<th>Helper</th>
+<th>Base operations and ownership</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai_beta_agents_environments_files:prepare/2,3</code></td>
+<td>Destination-to-local-path map; one Files create per entry, sequentially. Returns <code>#{files := [...], uploaded_file_ids := [...]}</code>. Stops on the first error; successful uploads remain caller-owned.</td>
+</tr>
+<tr>
+<td><code>openai_beta_agents_environments_files:prepare_directory/2,3</code></td>
+<td><code>#{root := Path, destination := &lt;&lt;"/workspace/input"&gt;&gt;, include := [&lt;&lt;"*.txt"&gt;&gt;]}</code>; <code>Path</code> accepts a string or binary filesystem path, including Unicode names. Explicit relative include patterns select regular files, then prepare; symlinks are rejected and source identity is checked before upload. No implicit recursive inclusion or new count cap.</td>
+</tr>
+<tr>
+<td><code>openai_beta_agents_environments_files:upload/3,4</code></td>
+<td>Environment ID and <code>#{file := Part, path := &lt;&lt;"/workspace/input.txt"&gt;&gt;}</code>. Files create followed by environment files create; returns <code>#{uploaded_file_id := ID, file := Response}</code>. No automatic deletion.</td>
+</tr>
+<tr>
+<td><code>openai_beta_agents_sessions:stream/3,4</code></td>
+<td>Existing idle Session ID and <code>#{input := BinaryOrMessages}</code>. GET session, subscribe GET events, then POST input. Requires a single input writer. No polling or reconnect.</td>
+</tr>
+<tr>
+<td><code>openai_beta_agents_sessions_artifacts:for_result/2,3</code></td>
+<td>Local immutable selector from <code>#{turn := #{&lt;&lt;"id"&gt;&gt; := TurnID, &lt;&lt;"session_id"&gt;&gt; := SessionID}}</code>. No HTTP and no new process.</td>
+</tr>
+<tr>
+<td><code>openai_beta_agents_result_artifacts:content/2,3</code></td>
+<td>Selector plus exact path: scan all artifact list pages, require exactly one session/turn/path match, then one content GET. Binary/raw/Body follow content options.</td>
+</tr>
+<tr>
+<td><code>openai_beta_agents_result_artifacts:download/3,4</code></td>
+<td>Selector, exact path and explicit destination: same full-page lookup, then Body streaming to file. Returns the artifact Response. Destination remains caller-owned, including partial files on failure.</td>
+</tr>
+<tr>
+<td><code>openai_agent_stream:with_result_collection/1</code></td>
+<td>Enable collection before consuming events; no HTTP. Enabling after iteration started fails with <code>collection_started_late</code>.</td>
+</tr>
+<tr>
+<td><code>openai_agent_stream:get_final_result/1</code></td>
+<td>Drain the current turn, executing only explicitly registered callbacks; return immutable <code>#{turn, messages, output_text, parsed}</code>. Successful results are cached in the existing cursor; no HTTP/validation on a cache hit.</td>
+</tr>
+<tr>
+<td><code>openai_agent_stream:parse/2</code></td>
+<td>Parse an immutable result with an application descriptor. No HTTP or handle is needed; each explicit call runs the validator again, including after Stream close. Corresponds to the reference result object's <code>parse</code> method.</td>
+</tr>
+</tbody>
+</table>
+<p>Artifact download returns the selected artifact value from a Page, not the content
+HTTP response. Its per-item HTTP metadata may be absent. Use explicit raw/Body
+content when content-response metadata is needed; release a returned Body.</p>
+<p>Preparation validates targets under <code>/workspace/</code>, reserved/conflicting paths,
+regular files, symlinks and selected-file identity/size. It snapshots bytes for
+upload and closes local files before returning. Multiple uploads cannot reuse one
+effective Idempotency-Key. The Files purpose is <code>user_data</code>. Parent IDs and targets
+are checked before opening sources, credentials or HTTP. A preparation error retains
+the original safe error, <code>prepared</code>, and <code>upload_summary</code> with confirmed File IDs,
+unknown outcomes and local cleanup status. A staging error preserves its uploaded
+File ID. No helper performs remote rollback; use Files delete explicitly when safe.
+Do not infer remote success from an unknown outcome.
+An unreadable successful upload response or a server-side 5xx can leave the File ID
+unknown; its destination remains in <code>unknown_outcomes</code> alongside the original error.
+An explicit 4xx rejection is reported as failure rather than an unknown upload.
+Erlang maps have no insertion-order contract: preparation uploads in sorted
+destination order. Each file is snapshotted just before its upload, rather than
+retaining the reference implementation's open file objects across the workflow.
+Request overrides follow the underlying Files method's buffered-body rules;
+these file preparation/upload workflows reject the <code>response_mode</code> option.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Prepared</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_beta_agents_environments_files</span><span class="p">:</span><span class="nf">prepare</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"/workspace/input.txt"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"input.txt"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+<span class="p">).</span>
+</code></pre></div>
+<p>Session create accepts <code>text_format =&gt; #{name := Binary, schema := Map, parse := Fun}</code>
+as the Erlang mapping for reference output types. It writes the nested <code>format</code> key
+inside <code>text</code> inside <code>agent</code>
+with a JSON schema and rejects an existing non-null format. It does not parse a
+nonstream Session into a turn result. On an existing session, stream's text_format
+only parses final output; it does not change remote configuration. Validators
+return JSON-native values, including false/0/empty/null, with valid UTF-8 keys and
+strings. Derived values occupy the result's <code>parsed</code> sidecar, separate from the
+original turn/messages and their extras. Validation errors are safe and not cached;
+a later success is cached without revalidation.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Stream</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_beta_agents_sessions</span><span class="p">:</span><span class="nf">stream</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"session_example"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Summarize the supplied document."</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+<span class="p">),</span>
+<span class="k">try</span>
+<span class="w">    </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Result</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_agent_stream</span><span class="p">:</span><span class="nf">get_final_result</span><span class="p">(</span><span class="nv">Stream</span><span class="p">),</span>
+<span class="w">    </span><span class="nv">Text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">maps</span><span class="p">:</span><span class="nb">get</span><span class="p">(</span><span class="n">output_text</span><span class="p">,</span><span class="w"> </span><span class="nv">Result</span><span class="p">),</span>
+<span class="w">    </span><span class="p">{</span><span class="nv">Text</span><span class="p">,</span><span class="w"> </span><span class="nn">openai_stream</span><span class="p">:</span><span class="nf">metadata</span><span class="p">(</span><span class="nv">Stream</span><span class="p">)}</span>
+<span class="k">after</span>
+<span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_stream</span><span class="p">:</span><span class="nf">close</span><span class="p">(</span><span class="nv">Stream</span><span class="p">)</span>
+<span class="k">end</span><span class="p">.</span>
+</code></pre></div>
+<p>Only completed, non-commentary messages of the root turn are collected, ordered
+by output index. Initial idle and subagent terminal events do not end the turn.
+Failure, cancellation, unhandled required actions and premature EOF retain available
+partial data in safe errors. Premature EOF gives <code>incomplete</code> for creation streams
+and <code>observation_failed</code> for the existing-session helper; an observation failure
+does not establish backend failure.
+Local close does not cancel the backend turn. No hidden HTTP deadline is added.
+Timeout overrides remain per HTTP request, rather than adding a turn-wide deadline.</p>
+<p>Optional <code>tool_handlers</code> maps binary names to <code>fun(ArgumentsMap)</code>. Callbacks run
+sequentially in the consumer process after yielding the call event and resuming
+iteration. Closing before resumption does not execute the pending callback.
+Unknown tools remain caller-owned. Outputs may be binary, JSON-native map, finite
+content list or null. Maps become compact JSON strings using the Erlang serializer;
+Unicode escaping, key order and float spelling need not be byte-identical to
+Python json.dumps. No Python object framework or tool introspection is provided.
+Callback argument/execution/output errors submit only <code>Tool handler failed.</code>.
+Callbacks are application code in the consuming process; closing the Client
+does not forcibly interrupt a running callback. The helper checks the cursor
+again before submitting its result, and closed Clients reject new HTTP work.
+The high-level stream's explicit <code>on_tool_error</code> observer may inspect the original
+local failure; observer failures do not replace the result. HTTP errors propagate.</p>
+<p>Tool-result registration has at most four POST attempts, with 100/300/600 ms delays
+only for the exact matching <code>Unknown pending tool call: ID</code> HTTP400 race. One result
+idempotency key is retained across those attempts and transport retries, distinct
+from input and other calls. These are tool-result attempts, not HTTP max_retries;
+max_retries=0 does not disable this pinned bounded rule. No other HTTP400 is retried.
+Dispatcher subrequests inherit headers/timeouts and explicit Erlang transport
+overrides; input extra_body/extra_query and raw-marker/idempotency headers are not
+copied into tool results. No automatic backend cancellation is added.
+Internal existing-session and tool-result requests also suppress an inherited
+Client raw-marker header, so their acknowledgement parsing cannot change into a
+raw wrapper. Outer session creation still honors its requested raw/Body mode.
+Artifact helpers likewise force ordinary Page parsing for lookup; content retains
+the caller's raw/Body selection, while download always owns and releases a Body.</p>
+<p>Unlike the reference object's finalizer, <code>openai_agent_stream:get_final_result/1</code> releases I/O and request
+admission but retains successful cache in the existing cursor until explicit
+<code>openai_stream:close/1</code> (or owner/application termination). It remains readable after
+Client close. The immutable returned map remains usable after Stream close.
+Body-backed cursors additionally require <code>openai_body:release/1</code>; no new process
+type or registry is introduced. Cleanup failures are errors, not confirmed success.
+Artifact download reports release failure with the original result retained; the
+older general Body helper exception contract is unchanged.</p>
+<h2 id="provider-client-copies">Provider client copies</h2>
+<p><code>openai_azure:copy/2</code>, <code>openai_bedrock:copy/2</code> and their <code>with_options/2</code> aliases
+preserve the existing Client context. General <code>openai:copy/2</code> dispatches these
+provider-specific overrides too. Construction/copy creates no remote object and
+makes no HTTP request; profile region discovery can read local configuration.
+Requests through the new view use the ordinary resource API and request retry
+budget, not an extra adapter retry loop. Closing any view closes the shared context.
+Used auth views follow the existing cache/refresh ownership rules; copy does not
+transfer ownership of an application-supplied callback's external resources.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">DerivedClient</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai</span><span class="p">:</span><span class="nf">copy</span><span class="p">(</span><span class="nv">AzureClient</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
+<span class="w">    </span><span class="n">azure_ad_token_provider</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">fun</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nv">GetAzureToken</span><span class="p">()</span><span class="w"> </span><span class="k">end</span><span class="p">,</span>
+<span class="w">    </span><span class="n">default_headers</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[{</span><span class="o">&lt;&lt;</span><span class="s">"x-purpose"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"example"</span><span class="o">&gt;&gt;</span><span class="p">}]</span>
+<span class="p">}),</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Response</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">DerivedClient</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span>
+<span class="w">    </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"OWNER-DEPLOYMENT"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Say exactly OK."</span><span class="o">&gt;&gt;</span>
+<span class="p">}).</span>
+</code></pre></div>
+<p>Prerequisites: an existing Azure Client and a noninteractive <code>GetAzureToken/0</code>
+application callback bound as <code>GetAzureToken</code>. The Response is an immutable value;
+close the shared Client context after all its users finish, not after each copy.
+This is pinned constructor/copy behavior mapped to immutable Erlang handles,
+without mutable Python client properties or a separate async API. Azure rejects
+non-null workload identity instead of silently ignoring it. See
+<a href="../API/#azure-and-legacy-bedrock-clients">options and construction</a>.</p>
+<p>MFA for native AWS AssumeRole is opt-in:
+<code>mfa_token_provider =&gt; fun(DeviceARN) -&gt; ApplicationTokenCallback(DeviceARN) end</code>
+is accepted by <code>openai_providers:bedrock/1</code> and <code>openai_bedrock:new/1</code>. It takes the
+binary device ARN and must return a nonempty UTF-8 token binary. Never print that
+value. It runs in the existing owned auth job, not the request caller or a terminal.
+The callback attempt is consumed before application code/STS; errors and
+cancellation do not silently invoke it again on the same view. Cached credentials
+can serve later requests; refresh after this attempt cannot reprompt. A new copy
+has an independent auth view. Each source exchange still has its existing native
+retry policy; those HTTP attempts are distinct from another MFA callback or an API
+inference retry. No remote credential rollback/revocation is implied by local close.</p>
+<h2 id="browser-callback-toolsets">Browser callback toolsets</h2>
+<p><code>openai_browser_tools:new/2</code> binds a borrowed <code>driver</code> map to a Client. It does
+not start a browser or perform HTTP. The driver supplies <code>state/0</code> as a callback
+and each selected action as a one-argument callback taking binary-key JSON data.
+<code>openai_browser_tools:tools/1</code> returns strict Responses function definitions;
+<code>openai_browser_tools:execute/3</code> returns <code>{ok, FunctionCallOutput}</code> or a safe
+error. <code>openai_browser_tools:close/1</code> returns <code>{ok, #{status := closed | draining}}</code>.
+The complete local callback example is described in the
+<a href="../../examples/#browser-callbacks">examples guide</a>.</p>
+<p>The default selection includes implemented non-explicit members. <code>members</code>
+selects an exact list; <code>additional_members</code> extends defaults. These keys are
+mutually exclusive. Duplicate, unknown or unimplemented names are rejected.
+The following names describe callbacks, not additional HTTP endpoints:</p>
+<table>
+<thead>
+<tr>
+<th>Members</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>navigate</code>, <code>new_tab</code>, <code>list_tabs</code>, <code>switch_tab</code>, <code>close_tab</code></td>
+<td>Navigation and tab state.</td>
+</tr>
+<tr>
+<td><code>read_page</code>, <code>get_page_text</code>, <code>find</code>, <code>read_page_scoped</code>, <code>read_diagnostics</code></td>
+<td>Projected page reports, scopes and diagnostics.</td>
+</tr>
+<tr>
+<td><code>click</code>, <code>type</code>, <code>key</code>, <code>scroll</code>, <code>select_option</code>, <code>hover</code>, <code>scroll_to</code>, <code>wait_for</code></td>
+<td>Semantic controls and bounded waits.</td>
+</tr>
+<tr>
+<td><code>screenshot</code>, <code>zoom</code>, <code>hover_at</code>, <code>click_at</code>, <code>drag_path</code>, <code>hold_keys</code>, <code>set_checked</code></td>
+<td>Explicit image, coordinate and control actions.</td>
+</tr>
+<tr>
+<td><code>run_script</code>, <code>upload_file</code>, <code>download_file</code></td>
+<td>Explicit opt-in callbacks for application-controlled effects.</td>
+</tr>
+</tbody>
+</table>
+<p>The ten explicit-only members are <code>click_at</code>, <code>download_file</code>, <code>drag_path</code>,
+<code>hold_keys</code>, <code>hover_at</code>, <code>read_diagnostics</code>, <code>read_page_scoped</code>, <code>run_script</code>,
+<code>set_checked</code> and <code>upload_file</code>. Selecting an action requires its callback;
+<code>list_tabs</code> is derived from <code>state</code>. Changing actions require <code>confirm/1</code>;
+navigation also requires <code>url_policy/2</code>. The confirmation context contains
+<code>member</code>, <code>arguments</code>, <code>state</code> and <code>call_id</code>. Members listed in <code>confirm_reads</code>
+require approval before any state/read callback, with <code>phase =&gt; before_read</code>
+and <code>state =&gt; null</code>. Refusal and policy exceptions do not run the action.</p>
+<p>All declared argument fields are required; nullable fields use JSON <code>null</code>.
+Null selection/callback options retain defaults or disable optional callbacks;
+unknown option names remain errors even when their value is null.
+Extra fields, invalid Unicode, enum/range violations and malformed JSON do not
+reach the driver. Wait timeouts are milliseconds, bounded to 1–30000; held-key
+duration is 1–3000. A drag path contains 2–100 points; coordinates remain relative
+to the full viewport after zoom. Grants are nonempty task-scoped opaque strings,
+not paths: the application owns their authorization, transfer and revocation.
+File outcomes distinguish completed/refused/unknown/interrupted effects and
+not_started/pending/completed cleanup; local close does not undo an effect.</p>
+<p>V1 state validates unique tabs, one active tab, observation sequence/history and
+UTF-8 title bounds. URLs are reduced to origins and private report fields are
+discarded. The driver must bind DOM/control/scope refs to the current tab and
+version and refuse stale or cross-scope refs; the SDK does not invent a DOM cache.
+The current V1 hostname validator accepts ASCII DNS labels/A-labels and canonical
+IP literals; it does not perform the pinned backend's Unicode IDNA conversion.
+Supply an ASCII A-label in driver state for internationalized hosts.</p>
+<p><code>cancelled/0</code> and <code>on_diagnostic/1</code> are local options. Cancellation is checked
+around callbacks; arbitrary callback I/O cannot be preempted. Safe failures
+retain <code>attempted_call_ids</code>, <code>completed_call_ids</code>, <code>unknown_call_ids</code> and
+<code>partial_browser_state</code>, without private exception values. Browser, Computer and
+Decisions handles cannot substitute for one another. There are no HTTP retries,
+polling, automatic driver close or native-backend integration in this helper.</p>
+<h2 id="foreground-responses-runner">Foreground Responses runner</h2>
+<p><code>openai_responses_runner:registered_function/3</code> takes a binary-key Responses
+function definition (or an explicit local parsing descriptor), an <code>Execute/1</code>
+callback and <code>#{allow_output_override =&gt; false, independent =&gt; false}</code> options.
+The callback receives a JSON argument map and returns UTF-8 text or allowed
+<code>input_text</code>/<code>input_image</code>/<code>input_file</code> blocks. Arbitrary maps are not silently
+serialized as tool output.</p>
+<p><code>openai_responses_runner:new/2</code> accepts optional borrowed <code>browser</code>, <code>computer</code>,
+<code>functions</code> and <code>early_execution</code>. It returns <code>{ok, Runner}</code> without HTTP.
+<code>openai_responses_runner:run/3</code> returns a final immutable Response or a partial
+error. <code>openai_responses_runner:iterate/3</code> returns an owner-bound pull cursor;
+<code>openai_responses_runner:next/1</code> returns <code>{ok, Turn, NextCursor}</code>, <code>eos</code> or an
+error. Turn contains <code>response</code>, <code>pending</code>, <code>final</code> and an opaque cursor reference.
+Advancing executes pending approved callbacks and makes the next Responses call.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Echo</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses_runner</span><span class="p">:</span><span class="nf">registered_function</span><span class="p">(</span>
+<span class="w">    </span><span class="p">#{</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"function"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"name"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"echo"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="o">&lt;&lt;</span><span class="s">"parameters"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">#{</span><span class="o">&lt;&lt;</span><span class="s">"type"</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"object"</span><span class="o">&gt;&gt;</span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="k">fun</span><span class="p">(</span><span class="nv">Arguments</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="nn">maps</span><span class="p">:</span><span class="nb">get</span><span class="p">(</span><span class="o">&lt;&lt;</span><span class="s">"text"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="nv">Arguments</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;&gt;&gt;</span><span class="p">)</span>
+<span class="w">    </span><span class="k">end</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{}</span>
+<span class="p">),</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">Runner</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses_runner</span><span class="p">:</span><span class="nf">new</span><span class="p">(</span><span class="nv">Client</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">functions</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">[</span><span class="nv">Echo</span><span class="p">]}),</span>
+<span class="k">try</span>
+<span class="w">    </span><span class="nn">openai_responses_runner</span><span class="p">:</span><span class="nf">run</span><span class="p">(</span>
+<span class="w">        </span><span class="nv">Runner</span><span class="p">,</span>
+<span class="w">        </span><span class="p">#{</span>
+<span class="w">            </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-5.4-mini"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">store</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">false</span><span class="p">,</span>
+<span class="w">            </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Say OK."</span><span class="o">&gt;&gt;</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">#{}</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="k">after</span>
+<span class="w">    </span><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">status</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="n">closed</span><span class="p">}}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_responses_runner</span><span class="p">:</span><span class="nf">close</span><span class="p">(</span><span class="nv">Runner</span><span class="p">)</span>
+<span class="k">end</span><span class="p">.</span>
+</code></pre></div>
+<p>Prerequisite: an open Client; this example makes real API requests. Ordinary
+Responses/Chat resource calls still execute no tools. Only explicitly registered
+handlers or borrowed Browser/Computer callbacks can run here.</p>
+<p>The runner requires parsed Responses internally. It removes the raw-response
+header from its requests, including a marker inherited from Client defaults;
+ordinary resource API raw modes are unchanged. A successful scalar, null or list
+JSON fallback is an <code>invalid_response</code> workflow error, and releases cursor
+admission so the Runner can be reused or closed. Cancellation callbacks cannot
+authorize work after closing Client: lifecycle is checked again after the callback
+returns, before the next driver/tool callback.</p>
+<p>Run options default to <code>max_steps =&gt; null</code> (20 new requests, or the checkpoint's
+limit), <code>stream =&gt; false</code>, <code>eager =&gt; false</code>, <code>max_concurrent_calls =&gt; 2</code>.
+Optional callbacks are <code>on_event</code>, <code>cancelled</code>, <code>approve_safety_checks</code>,
+<code>before_action</code>, <code>on_diagnostic</code>, <code>approve_mcp</code> and <code>before_early_call</code>.
+<code>request_options</code> uses existing HTTP override rules. With a ledger or MCP tool,
+the runner forces HTTP <code>max_retries =&gt; 0</code>; otherwise Client/request retries apply.
+Before a retry wait and again before resuming, the HTTP driver consults the
+cursor owner. An exception from the cancellation predicate stops the run with
+<code>cancelled</code> and preserves the runner's partial results. Predicate details
+are private. The predicate does not interrupt a blocking socket operation.
+Logical steps rotate an effective idempotency key; failed functions are never
+automatically retried. No hidden callback deadline or WSS fallback is added.</p>
+<p>The runner owns foreground explicit history: background, conversation,
+previous-response continuation and conflicting <code>extra_body</code> fields are rejected.
+Complete non-eager turns are preflighted before effects. SSE uses the existing
+Responses accumulator. Eager mode requires streaming and explicit selected
+<code>early_execution</code> functions/computer permission; <code>before_early_call</code> returns
+<code>execute | defer</code>. A server-tool declaration defers early effects. An early
+effect may precede a later malformed streamed item, so errors retain receipts.</p>
+<p><code>openai_responses_runner:supply_outputs/2</code> replaces the entire supplied set for
+the current Turn, only for registered functions allowing overrides.
+<code>openai_responses_runner:append_user_text/2</code> appends nonblank UTF-8 text at the
+next boundary. Stale generations, foreign owners and duplicate/unknown output IDs
+are rejected before state changes. <code>openai_responses_runner:cancel/1</code> signals
+owned work; <code>openai_responses_runner:close_cursor/1</code> releases idle iteration.
+<code>openai_responses_runner:close/1</code> denies new work and drains active iteration;
+it never closes borrowed toolsets/drivers. Final Responses remain usable after close.</p>
+<p>An optional <code>ledger</code> is <code>#{run_id := Binary, save := Save, resume_from =&gt; Checkpoint}</code>.
+<code>Save/1</code> must durably acknowledge with <code>ok</code>; the SDK writes no file. Checkpoints
+contain full history, revision, consumed requests and attempted/returned IDs.
+MCP credentials are removed and server URLs fingerprinted. Only a validated
+boundary checkpoint with a fresh user observation can resume. Pending/unknown
+effects and final checkpoints require application reconciliation, never replay.
+Save failure stops work and preserves partial receipts.
+The consumed-request count is reserved and acknowledged before each HTTP call,
+including a failed call. Pending checkpoints retain model items and returned tool
+outputs separately from settled history; final checkpoints keep the final Response
+separately. Cancellation targets the cursor's admitted requests and workers, rather
+than unrelated Body/Stream handles owned by the same Erlang process.
+Errors preserve the underlying safe API/helper error in <code>original_result</code> and known
+tool receipts in <code>returned_outputs</code>, alongside attempted/completed/unknown IDs.</p>
+<p><code>context_budget</code> requires <code>max_input_bytes</code> and <code>max_input_images</code>; optional
+<code>keep_recent_screenshots</code> defaults to 1. Its <code>compact/1</code> callback receives a
+detached history/eligible-ID snapshot and returns <code>#{drop_call_ids := IDs,
+summary =&gt; Text}</code>. Only eligible completed local call/output pairs may be removed;
+recent screenshots, latest Browser/Computer calls and safety evidence are protected.
+The projected next input must fit both limits. Full history/ledger is retained;
+automatic server truncation/context management is rejected.</p>
+<h2 id="application-audio-capture-and-playback">Application audio capture and playback</h2>
+<p>Application audio callbacks perform no implicit SDK HTTP requests, retries,
+discovery or remote cleanup. Capture returns a WAV tuple usable by the existing
+transcription upload API; playback accepts bytes, buffered Response or a borrowed
+Body returned by the existing speech API with <code>response_format =&gt; &lt;&lt;"pcm"&gt;&gt;</code>.
+Native microphone/playback integration is not supplied. See
+<a href="../API/#audio-application-drivers">audio driver API</a> and its
+<a href="../CONTRACTS/#application-audio-drivers">resource contract</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">PCM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">#{</span>
+<span class="w">    </span><span class="n">data</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;-</span><span class="mi">32768</span><span class="p">:</span><span class="mi">16</span><span class="o">/</span><span class="n">little</span><span class="o">-</span><span class="n">signed</span><span class="p">,</span><span class="w"> </span><span class="mi">32767</span><span class="p">:</span><span class="mi">16</span><span class="o">/</span><span class="n">little</span><span class="o">-</span><span class="n">signed</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">dtype</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">int16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">channels</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">sample_rate</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">24000</span>
+<span class="p">},</span>
+<span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="o">&lt;&lt;</span><span class="s">"audio.wav"</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="nv">WavBytes</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"audio/wav"</span><span class="o">&gt;&gt;</span><span class="p">}}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_audio_input</span><span class="p">:</span><span class="nf">to_wav</span><span class="p">(</span><span class="nv">PCM</span><span class="p">),</span>
+<span class="nb">byte_size</span><span class="p">(</span><span class="nv">WavBytes</span><span class="p">).</span>
+</code></pre></div>
+<p><code>openai_audio_input:record/2</code> and <code>openai_audio_player:play/2,3</code> use an explicit borrowed application driver;
+<code>openai_audio_input:close/1</code> and <code>openai_audio_player:close/1</code> do not close that driver. Errors retain safe frame-count partial results,
+without session tokens or callback data. A cleanup failure is unconfirmed and
+prevents handle reuse. Pull playback does not fetch another item while a write
+is unacknowledged. It does not execute native programs or open devices itself.</p>
+<p>The <a href="../../examples/#application-audio-callbacks">synthetic callback example</a>
+performs local capture/conversion/playback without a device or HTTP request.</p>
+<p>For an already created Player and Client, the explicit speech→play path is:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">ResponseBody</span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_audio_speech</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span>
+<span class="w">    </span><span class="nv">Client</span><span class="p">,</span>
+<span class="w">    </span><span class="p">#{</span>
+<span class="w">        </span><span class="n">model</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"gpt-4o-mini-tts"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">input</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"Hello."</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">voice</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"coral"</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">response_format</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="s">"pcm"</span><span class="o">&gt;&gt;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">#{</span><span class="n">response_mode</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="n">body</span><span class="p">,</span><span class="w"> </span><span class="n">binary</span><span class="p">}}</span>
+<span class="p">),</span>
+<span class="k">try</span>
+<span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_audio_player</span><span class="p">:</span><span class="nf">play</span><span class="p">(</span><span class="nv">Player</span><span class="p">,</span><span class="w"> </span><span class="nv">ResponseBody</span><span class="p">,</span><span class="w"> </span><span class="p">#{</span><span class="n">timeout_ms</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5000</span><span class="p">})</span>
+<span class="k">after</span>
+<span class="w">    </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">openai_body</span><span class="p">:</span><span class="nf">release</span><span class="p">(</span><span class="nv">ResponseBody</span><span class="p">)</span>
+<span class="k">end</span><span class="p">.</span>
+</code></pre></div>
+<p>Prerequisites: a Client, a Player with application callbacks and authorization
+for the explicit speech request. WAV/MP3 response bytes are not PCM samples;
+request PCM or decode the file format outside this helper. No native device
+backend is bundled. The <a href="../../examples/#local-audio-http-roundtrip">local HTTP audio example</a>
+executes capture→transcription and speech normal/raw/Body→play with fake credentials.</p>
 
 
 

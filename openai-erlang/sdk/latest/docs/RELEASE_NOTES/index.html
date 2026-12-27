@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/RELEASE_NOTES/">
+        <link rel="canonical" href="https://scalicon.github.io/openai-erlang/sdk/0.2.0/docs/RELEASE_NOTES/">
       
       
       
@@ -172,7 +172,7 @@
     GitHub
     <ul class="md-source__facts">
       
-      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.2.0</li>
       
       
       <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
@@ -226,7 +226,7 @@
     GitHub
     <ul class="md-source__facts">
       
-      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.1.0</li>
+      <li class="md-source__fact md-source__fact--version" title="Documentation version">0.2.0</li>
       
       
       <li class="md-source__fact md-source__fact--stars" title="Stars" aria-label="18 stars">18</li>
@@ -485,6 +485,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#020" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.2.0
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#api-and-client-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        API and client changes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-inference-and-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local inference and examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Compatibility
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deprecated-apis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deprecated APIs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#010" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -664,6 +725,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#020" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.2.0
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#api-and-client-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        API and client changes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-inference-and-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local inference and examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Compatibility
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deprecated-apis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deprecated APIs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#010" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -767,132 +889,134 @@
 
 
 <h1 id="release-notes">Release notes</h1>
+<h2 id="020">0.2.0</h2>
+<h3 id="api-and-client-changes">API and client changes</h3>
+<p>The SDK adds Agents sessions and artifacts, Browser and Computer callbacks, ChatKit, webhook subscriptions and signed event parsing. Stable Realtime and Responses WebSocket helpers support typed events, deferred connections and independent response lanes. Responses runners execute only registered handlers. Audio playback accepts buffered responses and borrowed HTTP bodies through application drivers.</p>
+<p>Azure and Bedrock clients reuse the resource APIs. Transport options include configurable pool limits, cookies, HTTP/2, HTTP CONNECT, environment proxy selection, request observers and trusted HTTP adapters. Gun moves from 2.8.0 to 2.9.0 and Cowlib from 2.22.0 to 2.24.0. Connection retirement respects HTTP/2 draining. WebSocket queues bound pending frames, and rejected local sends preserve the previous result. Billing workers share billing state while retaining their own borrowed clients.</p>
+<p>Dedicated clients can use direct HTTP/1.1 for <a href="../integrations/ollama/">local Ollama inference</a> and compatible gateways. HTTPS remains the default. Plaintext requires an explicit endpoint and key, with same-origin requests and redirects.</p>
+<p>The Python reference is now <a href="https://github.com/openai/openai-python/tree/81c165b9793f72bc6d5f1d55ba318b2adde8a27f">v3.76.1</a>. The reference update adds 41 HTTP operations and aligns request and response schemas with the bundled OpenAPI specification. New resources cover organization webhooks, health alerts and rules, text watermarking, Agent history and memory stores, and outcome evaluations.</p>
+<p>Responses parsing follows tool selection in input history. Clock and video items are supported in response models. Webhook verification rejects secrets that decode to an empty key.</p>
+<p>HTTP Clients can observe retries and completed calls. A derived Client can bound rate-limit waits with a shared deadline. Embeddings workers can pause after billing errors and resume after explicit application confirmation.</p>
+<p>Responses WebSocket connections support content part buffers. Token pagination can continue through an empty page when the server supplies both a positive continuation flag and a next token.</p>
+<h3 id="local-inference-and-examples">Local inference and examples</h3>
+<p>The <a href="../integrations/overview/#tested-configurations">integration matrix</a> covers Ollama, llama.cpp, LiteLLM, Bifrost, vLLM and LM Studio. Tests exercised model listing, Chat Completions, streaming, Responses, Legacy Completions, embeddings and tool calling with the documented models and routes. Check each guide before switching models or assuming support for other endpoints.</p>
+<p>The <a href="../../examples/">examples</a> include real OpenAI requests, structured outputs, image and audio workflows, interactive Realtime, browser callbacks and multi-agent streaming. Existing Erlang-specific modules moved to <code>examples/sdk/</code>. Update source paths in scripts that compile these modules. The <a href="../">guides</a> and HexDocs cover setup, resource ownership, production settings and integrations.</p>
+<h3 id="compatibility">Compatibility</h3>
+<p>Review compiler deprecation warnings when building with warnings as errors. Webhook verification now rejects an empty decoded signing key. Background stream resumption can return an SSE error even after HTTP 200. Both the Python and Erlang examples encountered this on separate requests. Check the terminal event before using the result. Native device drivers and third-party platform credentials are not bundled.</p>
+<h3 id="deprecated-apis">Deprecated APIs</h3>
+<p>The 14 operations below retain their 0.1.0 signatures and public types, including the checkpoint permissions <code>retrieve/3,4</code> alias. All 30 exported arities carry Erlang deprecation attributes. Calls still target their original routes without runtime warnings or automatic redirects. See <a href="../API/#deprecated-apis">Deprecated APIs</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Deprecated endpoint</th>
+<th>Retained Erlang functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /completions</code></td>
+<td><code>openai_completions:create/2,3</code></td>
+</tr>
+<tr>
+<td><code>POST /fine_tuning/alpha/graders/run</code></td>
+<td><code>openai_fine_tuning_alpha_graders:run/2,3</code></td>
+</tr>
+<tr>
+<td><code>POST /fine_tuning/alpha/graders/validate</code></td>
+<td><code>openai_fine_tuning_alpha_graders:validate/2,3</code></td>
+</tr>
+<tr>
+<td><code>GET /fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions</code></td>
+<td><code>openai_fine_tuning_checkpoints_permissions:list/3,4</code>, <code>retrieve/3,4</code></td>
+</tr>
+<tr>
+<td><code>POST /fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions</code></td>
+<td><code>openai_fine_tuning_checkpoints_permissions:create/3,4</code></td>
+</tr>
+<tr>
+<td><code>DELETE /fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions/{permission_id}</code></td>
+<td><code>openai_fine_tuning_checkpoints_permissions:delete/2,3</code></td>
+</tr>
+<tr>
+<td><code>POST /fine_tuning/jobs</code></td>
+<td><code>openai_fine_tuning_jobs:create/2,3</code></td>
+</tr>
+<tr>
+<td><code>GET /fine_tuning/jobs</code></td>
+<td><code>openai_fine_tuning_jobs:list/2,3</code></td>
+</tr>
+<tr>
+<td><code>GET /fine_tuning/jobs/{fine_tuning_job_id}</code></td>
+<td><code>openai_fine_tuning_jobs:retrieve/2,3</code></td>
+</tr>
+<tr>
+<td><code>POST /fine_tuning/jobs/{fine_tuning_job_id}/cancel</code></td>
+<td><code>openai_fine_tuning_jobs:cancel/2,3</code></td>
+</tr>
+<tr>
+<td><code>POST /fine_tuning/jobs/{fine_tuning_job_id}/pause</code></td>
+<td><code>openai_fine_tuning_jobs:pause/2,3</code></td>
+</tr>
+<tr>
+<td><code>POST /fine_tuning/jobs/{fine_tuning_job_id}/resume</code></td>
+<td><code>openai_fine_tuning_jobs:resume/2,3</code></td>
+</tr>
+<tr>
+<td><code>GET /fine_tuning/jobs/{fine_tuning_job_id}/checkpoints</code></td>
+<td><code>openai_fine_tuning_jobs_checkpoints:list/3,4</code></td>
+</tr>
+<tr>
+<td><code>GET /fine_tuning/jobs/{fine_tuning_job_id}/events</code></td>
+<td><code>openai_fine_tuning_jobs:list_events/3,4</code></td>
+</tr>
+</tbody>
+</table>
+<p>Deprecation is recorded in the <a href="https://github.com/openai/openai-python/blob/81c165b9793f72bc6d5f1d55ba318b2adde8a27f/api_reference/openapi.transformed.yml">OpenAPI bundled with Python v3.76.1</a>. For legacy Completions, upstream recommends <a href="https://developers.openai.com/api/docs/guides/migrate-to-responses">migration to Responses</a>; <code>suffix</code> has no direct equivalent. For self-serve fine-tuning, consult the <a href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning">official deprecation notice</a>. The SDK does not invent substitute fine-tuning endpoints or promise service availability. Responses, Chat Completions, Batches, Vector Stores, shared usage models and passive webhook event schemas remain supported.</p>
 <h2 id="010">0.1.0</h2>
-<p>OpenAI Erlang SDK is an unofficial library from <strong>Scalicon (SCALICON INC.)</strong>
-for Erlang/OTP applications using the OpenAI API.</p>
+<p>OpenAI Erlang SDK is an unofficial library from <strong>Scalicon (SCALICON INC.)</strong> for Erlang/OTP applications using the OpenAI API.</p>
 <h3 id="main-features">Main features</h3>
 <ul>
-<li><strong>Responses and Chat Completions:</strong> request/response APIs, stored-resource
-  operations, conversation input and output access, plus the legacy Completions
-  resource. Availability and mode support are documented per method.</li>
-<li><strong>Streaming and parsing:</strong> SSE event streams, response accumulators, structured
-  parsing with schema descriptors and application validators, and tool-call
-  arguments/results interfaces. Tool calls are exposed to the application;
-  the SDK does not execute tools automatically or provide built-in Pydantic
-  validation.</li>
-<li><strong>Basic resources:</strong> Models, Embeddings, Moderations and Files, including
-  decoded binary content and optional raw/Body access where supported.</li>
-<li><strong>Media and uploads:</strong> speech generation, audio transcription, custom voices
-  and voice consents, image generation and editing, multipart sources, and chunked
-  Upload workflows.</li>
-<li><strong>Batch and retrieval workflows:</strong> Batches, fine-tuning, Vector Stores, file
-  batches, search, and explicit polling/upload helpers.</li>
-<li><strong>Platform resources:</strong> Containers and their files, Conversations and items,
-  Decisions, Skills and versions, content-provenance checks, grader interfaces,
-  Live/session operations, Realtime client secrets and Safety resources.</li>
-<li><strong>Organization administration:</strong> organization/project resources, users, groups,
-  roles, credentials, settings and usage endpoints through the documented
-  resource methods. Access depends on credentials and permissions.</li>
-<li><strong>Realtime and webhooks:</strong> raw Realtime WebSocket connections, HTTP SDP
-  signaling and call-control operations, and verification of webhook signatures
-  against the original payload bytes. No media engine is included.</li>
-<li><strong>Shared SDK facilities:</strong> immutable Client configuration, API-key callbacks,
-  admin authentication, supported AWS/Google HTTP providers and workload identity
-  flows, phase timeouts, retries, lazy pagination, metadata and serialization.
-  Response is an immutable buffered value and does not need closing. Body and
-  Stream are resource handles with ownership and cleanup rules. Public helpers
-  compose parsing, polling, upload and iteration workflows.</li>
+<li><strong>Responses and Chat Completions:</strong> request/response APIs, stored-resource operations, conversation input and output access, plus the legacy Completions resource. Availability and mode support are documented per method.</li>
+<li><strong>Streaming and parsing:</strong> SSE event streams, response accumulators, structured parsing with schema descriptors and application validators, and tool-call arguments/results interfaces. Tool calls are exposed to the application; the SDK does not execute tools automatically or provide built-in Pydantic validation.</li>
+<li><strong>Basic resources:</strong> Models, Embeddings, Moderations and Files, including decoded binary content and optional raw/Body access where supported.</li>
+<li><strong>Media and uploads:</strong> speech generation, audio transcription, custom voices and voice consents, image generation and editing, multipart sources, and chunked Upload workflows.</li>
+<li><strong>Batch and retrieval workflows:</strong> Batches, fine-tuning, Vector Stores, file batches, search, and explicit polling/upload helpers.</li>
+<li><strong>Platform resources:</strong> Containers and their files, Conversations and items, Decisions, Skills and versions, content-provenance checks, grader interfaces, Live/session operations, Realtime client secrets and Safety resources.</li>
+<li><strong>Organization administration:</strong> organization/project resources, users, groups, roles, credentials, settings and usage endpoints through the documented resource methods. Access depends on credentials and permissions.</li>
+<li><strong>Realtime and webhooks:</strong> raw Realtime WebSocket connections, HTTP SDP signaling and call-control operations, and verification of webhook signatures against the original payload bytes. No media engine is included.</li>
+<li><strong>Shared SDK facilities:</strong> immutable Client configuration, API-key callbacks, admin authentication, supported AWS/Google HTTP providers and workload identity flows, phase timeouts, retries, lazy pagination, metadata and serialization. Response is an immutable buffered value and does not need closing. Body and Stream are resource handles with ownership and cleanup rules. Public helpers compose parsing, polling, upload and iteration workflows.</li>
 </ul>
-<p>See the <a href="../API/">API reference</a>, <a href="../HELPERS/">public helpers</a>,
-<a href="../PYTHON-ERLANG-API-MAPPING/">Python/Erlang mapping</a> and
-<a href="../../examples/">runnable examples</a> for supported methods and usage.</p>
+<p>See the <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/API/">API reference</a>, <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/HELPERS/">public helpers</a>, <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/PYTHON-ERLANG-API-MAPPING/">Python/Erlang mapping</a> and <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/examples/">runnable examples</a> for supported methods and usage.</p>
 <h3 id="installation-and-requirements">Installation and requirements</h3>
-<p>Erlang/OTP <strong>27 or later</strong> is required, including the built-in <code>json</code> module.
-The configured CI matrix covers <strong>OTP 27, 28 and 29</strong>.</p>
-<p>The Hex package name is <strong><code>openai_erlang</code></strong>; the OTP application is <strong><code>openai</code></strong>
-and the module prefix is <strong><code>openai</code></strong>. See <a href="../../#installation">installation</a>
-for rebar3, Erlang.mk and Mix configuration.</p>
+<p>Erlang/OTP <strong>27 or later</strong> is required, including the built-in <code>json</code> module. The configured CI matrix covers <strong>OTP 27, 28 and 29</strong>.</p>
+<p>The Hex package name is <strong><code>openai_erlang</code></strong>; the OTP application is <strong><code>openai</code></strong> and the module prefix is <strong><code>openai</code></strong>. See <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/#installation">installation</a> for rebar3, Erlang.mk and Mix configuration.</p>
 <h3 id="compatibility-and-verification">Compatibility and verification</h3>
-<p>The behavioral reference is the official OpenAI Python SDK <strong>3.52.0</strong>, pinned to
-<a href="https://github.com/openai/openai-python/tree/311924f055110122991cc23b988a1836793551a1"><code>311924f055110122991cc23b988a1836793551a1</code></a>.
-Verification combines local integration tests, comparisons against that reference,
-and live end-to-end requests through the public Erlang API. Live comparisons use
-curl and the Python SDK where applicable; offline comparisons also process the
-same captured responses. These checks have distinct coverage and do not establish
-positive live verification of every method, mode or provider.</p>
-<p>Speech generation and audio transcriptions have been checked live. This does not
-establish positive live coverage of all custom voice/consent methods or a complete
-Realtime voice conversation.</p>
-<p>See <a href="../../#compatibility">Compatibility</a> and
-<a href="../CONTRACTS/#reference-scope-and-openapi-differences">contracts</a> for intentional
-differences and the limits of the OpenAPI comparison.</p>
+<p>The behavioral reference is the official OpenAI Python SDK <strong>3.52.0</strong>, pinned to <a href="https://github.com/openai/openai-python/tree/311924f055110122991cc23b988a1836793551a1"><code>311924f055110122991cc23b988a1836793551a1</code></a>. Verification combines local integration tests, comparisons against that reference, and live end-to-end requests through the public Erlang API. Live comparisons use curl and the Python SDK where applicable; offline comparisons also process the same captured responses. These checks have distinct coverage and do not establish positive live verification of every method, mode or provider.</p>
+<p>Speech generation and audio transcriptions have been checked live. This does not establish positive live coverage of all custom voice/consent methods or a complete Realtime voice conversation.</p>
+<p>See <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/#compatibility">Compatibility</a> and <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/CONTRACTS/#reference-scope-and-openapi-differences">contracts</a> for intentional differences and the limits of the OpenAPI comparison.</p>
 <h3 id="significant-limitations">Significant limitations</h3>
 <ul>
-<li><strong>Fixed HTTP-context capacity:</strong> each shared HTTP context admits up to 8 ordinary
-  requests and tracks up to 8 connection entries (<code>MAX_LEASES = 8</code>). Exhaustion
-  returns <code>capacity_exceeded</code>; there is no waiting queue. Body/Stream handles can
-  retain request admission while they own network resources; a completed cache
-  or cursor alone does not retain it after confirmed network cleanup. Idle
-  connections still count toward the separate connection-entry budget. This is
-  not a limit of eight chats or eight Clients across an application. See
-  <a href="../CONTRACTS/#http-context-capacity">HTTP context capacity</a> for sharing,
-  cleanup and connection-reuse rules.</li>
-<li><strong>Shared Client lifetime:</strong> <code>openai:copy/2</code> and <code>openai:with_options/2</code> share
-  their originating HTTP context. Closing one of these handles closes that shared
-  context. Use <code>openai:new/1</code> for an independent context; see
-  <a href="../CONTRACTS/#lifetime-ownership-and-cleanup">lifetime and ownership</a>.</li>
-<li><strong>Buffered-body boundaries:</strong> legacy buffered normal/raw paths, including
-  Responses create and generic buffered list Pages, retain an internal <strong>1 MiB</strong>
-  body/decoder limit. Explicit <code>body_limits</code> do not behave identically on every
-  path. Supported Body paths allow progressive reads without a default aggregate
-  byte cap; full read/parse still materializes the body. Media paths can use Body
-  internally. See <a href="../CONTRACTS/#bytes-decoding-and-limits">bytes and limits</a> rather
-  than assuming one limit for all modes.</li>
-<li><strong>Realtime scope:</strong> raw WSS has no typed event models/helpers or automatic
-  reconnect. HTTP signaling does not provide a WebRTC media engine or a complete
-  typed Realtime/WebRTC/SIP workflow. See <a href="../API/#realtime-raw-wss">raw WSS</a> and
-  <a href="../API/#platform-resources">platform operations</a>.</li>
-<li><strong>Webhook scope:</strong> signature verification is available; <code>unwrap</code> and typed
-  webhook event models are not. See <a href="../API/#webhooks">webhooks</a>.</li>
-<li><strong>Authentication and providers:</strong> executable AWS <code>credential_process</code> and
-  Google executable sources, AWS AssumeRole with MFA, and automatic provider/
-  workload authentication for WebSocket connections are not implemented.
-  Application credential callbacks, ordinary AssumeRole and the documented
-  Kubernetes/Azure/GCP workload identity flows are separate supported facilities.
-  A dedicated Azure OpenAI client with deployment/API-version routing is absent.
-  See <a href="../CONTRACTS/#authentication">authentication</a> and
-  <a href="../../#microsoft-azure-openai">Azure OpenAI</a>.</li>
-<li><strong>Service coverage:</strong> implementation and local tests do not guarantee account
-  access or positive live coverage. Some operations require administrative scopes,
-  cloud infrastructure, consent recordings or an available service. See
-  <a href="../CONTRACTS/#remaining-limitations">remaining limitations</a>.</li>
+<li><strong>Fixed HTTP-context capacity:</strong> each shared HTTP context admits up to 8 ordinary requests and tracks up to 8 connection entries (<code>MAX_LEASES = 8</code>). Exhaustion returns <code>capacity_exceeded</code>; there is no waiting queue. Body/Stream handles can retain request admission while they own network resources; a completed cache or cursor alone does not retain it after confirmed network cleanup. Idle connections still count toward the separate connection-entry budget. This is not a limit of eight chats or eight Clients across an application. See <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/CONTRACTS/#http-context-capacity">HTTP context capacity</a> for sharing, cleanup and connection-reuse rules.</li>
+<li><strong>Shared Client lifetime:</strong> <code>openai:copy/2</code> and <code>openai:with_options/2</code> share their originating HTTP context. Closing one of these handles closes that shared context. Use <code>openai:new/1</code> for an independent context; see <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/CONTRACTS/#lifetime-ownership-and-cleanup">lifetime and ownership</a>.</li>
+<li><strong>Buffered-body boundaries:</strong> legacy buffered normal/raw paths, including Responses create and generic buffered list Pages, retain an internal <strong>1 MiB</strong> body/decoder limit. Explicit <code>body_limits</code> do not behave identically on every path. Supported Body paths allow progressive reads without a default aggregate byte cap; full read/parse still materializes the body. Media paths can use Body internally. See <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/CONTRACTS/#bytes-decoding-and-limits">bytes and limits</a> rather than assuming one limit for all modes.</li>
+<li><strong>Realtime scope:</strong> raw WSS has no typed event models/helpers or automatic reconnect. HTTP signaling does not provide a WebRTC media engine or a complete typed Realtime/WebRTC/SIP workflow. See <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/API/#realtime-raw-wss">raw WSS</a> and <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/API/#platform-resources">platform operations</a>.</li>
+<li><strong>Webhook scope:</strong> signature verification is available; <code>unwrap</code> and typed webhook event models are not. See <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/API/#webhooks">webhooks</a>.</li>
+<li><strong>Authentication and providers:</strong> executable AWS <code>credential_process</code> and Google executable sources, AWS AssumeRole with MFA, and automatic provider/ workload authentication for WebSocket connections are not implemented. Application credential callbacks, ordinary AssumeRole and the documented Kubernetes/Azure/GCP workload identity flows are separate supported facilities. A dedicated Azure OpenAI client with deployment/API-version routing is absent. See <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/CONTRACTS/#authentication">authentication</a> and <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/#microsoft-azure-openai">Azure OpenAI</a>.</li>
+<li><strong>Service coverage:</strong> implementation and local tests do not guarantee account access or positive live coverage. Some operations require administrative scopes, cloud infrastructure, consent recordings or an available service. See <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/CONTRACTS/#remaining-limitations">remaining limitations</a>.</li>
 </ul>
 <h3 id="010-scope-deprecated-api-exclusion">0.1.0 scope — deprecated API exclusion</h3>
-<p>The first release excludes 24 HTTP operations marked <code>deprecated: true</code> in the
-OpenAI OpenAPI specification reviewed on 2026-12-01:</p>
+<p>The first release excludes 24 HTTP operations marked <code>deprecated: true</code> in the OpenAI OpenAPI specification reviewed on 2026-12-01:</p>
 <ul>
 <li>Audio translations: create (1 operation).</li>
 <li>Evals, Eval Runs and Run output items (12 operations).</li>
 <li>Image variations: create_variation (1 operation).</li>
 <li>Videos/Sora (10 operations), plus the dependent poll and create_and_poll helpers.</li>
 </ul>
-<p>These APIs are excluded from the scope of the first public release, not breaking
-changes relative to a previously published version. Complete reproduction of
-deprecated parts of the pinned Python SDK is not a goal of this release.
-No replacement or request redirection is introduced.</p>
-<p>Speech, audio transcriptions, image editing/generation, legacy completions and
-Files content remain in scope. This scope decision does not resolve unrelated
-service-availability or live-verification limitations.</p>
+<p>These APIs are excluded from the scope of the first public release, not breaking changes relative to a previously published version. Complete reproduction of deprecated parts of the pinned Python SDK is not a goal of this release. No replacement or request redirection is introduced.</p>
+<p>Speech, audio transcriptions, image editing/generation, legacy completions and Files content remain in scope. This scope decision does not resolve unrelated service-availability or live-verification limitations.</p>
 <h3 id="documentation-and-contributions">Documentation and contributions</h3>
-<p>Start with the <a href="../../">README</a> and
-<a href="../../examples/">examples guide</a>, then consult the <a href="../API/">API</a>,
-<a href="../HELPERS/">helpers</a>, <a href="../CONTRACTS/">contracts</a> and
-<a href="../PYTHON-ERLANG-API-MAPPING/">mapping</a>.</p>
-<p>Scalicon welcomes bug reports and community contributions. Read the
-<a href="../CONTRIBUTING/">contribution guide</a> and use
-<a href="https://github.com/scalicon/openai-erlang/issues">GitHub Issues</a> to report bugs or
-request features. Scalicon is committed to reviewing issues and pull requests
-and merging suitable contributions.</p>
+<p>Start with the <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/">README</a> and <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/examples/">examples guide</a>, then consult the <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/API/">API</a>, <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/HELPERS/">helpers</a>, <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/CONTRACTS/">contracts</a> and <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/PYTHON-ERLANG-API-MAPPING/">mapping</a>.</p>
+<p>Scalicon welcomes bug reports and community contributions. Read the <a href="https://scalicon.github.io/openai-erlang/sdk/0.1.0/docs/CONTRIBUTING/">contribution guide</a> and use <a href="https://github.com/scalicon/openai-erlang/issues">GitHub Issues</a> to report bugs or request features. Scalicon is committed to reviewing issues and pull requests and merging suitable contributions.</p>
 
 
 
